@@ -12,10 +12,10 @@ jobs:
       issues: write
     steps:
       - name: Check out source code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         
       - name: Synchronize labels
-        uses: julb/action-manage-label@6ab8797f08ad692a9c1983de9b7c70fecaa927cf # v1
+        uses: julb/action-manage-label@1.0.1
         with:
           from: .github/config/labels.yml
           skip_delete: true
