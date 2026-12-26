@@ -27,8 +27,6 @@ jobs:
               os: windows-latest
             - platform: linux
               os: ubuntu-latest
-            - platform: macos
-              os: macos-15-intel
     steps:
 
     - name: 'Checking out repo code'
