@@ -2,6 +2,7 @@ import * as core from '@actions/core';
 import * as crypto from "crypto";
 
 import { Utils } from  "./Utils";
+import { getPreviews, reportPreviews } from "./DryRun";
 import { AzureAppService } from 'azure-actions-appservice-rest/Arm/azure-app-service';
 import { AzureAppServiceUtility } from 'azure-actions-appservice-rest/Utilities/AzureAppServiceUtility';
 import { AzureResourceFilterUtility } from 'azure-actions-appservice-rest/Utilities/AzureResourceFilterUtility';
@@ -26,7 +27,12 @@ export async function main() {
         let ConfigurationSettings: string = core.getInput('general-settings-json', {required: false});
         const maskInputs: string = core.getInput('mask-inputs', { required: false }).toLowerCase();
         const treatEmptyAsNotSet: string = core.getInput('treat-empty-as-not-set', { required: false });
+        const dryRun: boolean = Utils.parseDryRun(core.getInput('dry-run', { required: false }));
         let applicationURL: string;
+
+        const parseAppSettings = () => Utils.validateSettings(AppSettings, maskInputs, treatEmptyAsNotSet, 'app-settings-json');
+        const parseConnectionStrings = () => Utils.validateSettings(ConnectionStrings, maskInputs, treatEmptyAsNotSet, 'connection-strings-json');
+        const parseConfigurationSettings = () => Utils.validateSettings(ConfigurationSettings, undefined, treatEmptyAsNotSet, 'general-settings-json', 'object');
 
         if(!AppSettings && !ConnectionStrings && !ConfigurationSettings) {
             throw Error('App Service Settings is not enabled. Please provide one of the following : App Settings or General Settings or Connection Strings.');
@@ -43,19 +49,27 @@ export async function main() {
         let appService: AzureAppService = new AzureAppService(endpoint, resourceGroupName, webAppName, slotName);
         let appServiceUtility: AzureAppServiceUtility = new AzureAppServiceUtility(appService);
 
-        if(AppSettings) {
-            let customApplicationSettings = Utils.validateSettings(AppSettings, maskInputs, treatEmptyAsNotSet);
-            await appServiceUtility.updateAndMonitorAppSettings(customApplicationSettings, null);
+        if(dryRun) {
+            const previews = await getPreviews(
+                appService,
+                AppSettings ? parseAppSettings() : undefined,
+                ConnectionStrings ? parseConnectionStrings() : undefined,
+                ConfigurationSettings ? parseConfigurationSettings() : undefined
+            );
+            await reportPreviews(previews);
         }
+        else {
+            if(AppSettings) {
+                await appServiceUtility.updateAndMonitorAppSettings(parseAppSettings(), null);
+            }
 
-        if(ConnectionStrings) {
-            let customConnectionStrings = Utils.validateSettings(ConnectionStrings, maskInputs, treatEmptyAsNotSet);
-            await appServiceUtility.updateConnectionStrings(customConnectionStrings);
-        }
-        
-        if(ConfigurationSettings) {
-            let customConfigurationSettings = Utils.validateSettings(ConfigurationSettings, undefined, treatEmptyAsNotSet);
-            await appServiceUtility.updateConfigurationSettings(customConfigurationSettings);
+            if(ConnectionStrings) {
+                await appServiceUtility.updateConnectionStrings(parseConnectionStrings());
+            }
+
+            if(ConfigurationSettings) {
+                await appServiceUtility.updateConfigurationSettings(parseConfigurationSettings());
+            }
         }
 
         applicationURL = await appServiceUtility.getApplicationURL();

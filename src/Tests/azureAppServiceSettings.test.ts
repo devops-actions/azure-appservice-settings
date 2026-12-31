@@ -68,7 +68,7 @@ describe('Test Azure App Service Settings', () => {
             console.log(e);
         }
 
-        expect(getInputSpy).toHaveBeenCalledTimes(7);
+        expect(getInputSpy).toHaveBeenCalledTimes(8);
         expect(appDetails).toHaveBeenCalled();
         expect(getApplicationURLSpy).toHaveBeenCalled();
     });
@@ -114,7 +114,7 @@ describe('Test Azure App Service Settings', () => {
             console.log(e);
         }
 
-        expect(getInputSpy).toHaveBeenCalledTimes(7);
+        expect(getInputSpy).toHaveBeenCalledTimes(8);
         expect(appDetails).toHaveBeenCalled();
         expect(getApplicationURLSpy).toHaveBeenCalled();
         expect(validateSettingsSpy).toHaveBeenCalled();
