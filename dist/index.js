@@ -19735,12 +19735,12 @@ var require_lib = __commonJS({
             throw new Error("Client has already been disposed.");
           }
           const parsedUrl = new URL(requestUrl);
-          let info2 = this._prepareRequest(verb, parsedUrl, headers);
+          let info3 = this._prepareRequest(verb, parsedUrl, headers);
           const maxTries = this._allowRetries && RetryableHttpVerbs.includes(verb) ? this._maxRetries + 1 : 1;
           let numTries = 0;
           let response;
           do {
-            response = yield this.requestRaw(info2, data);
+            response = yield this.requestRaw(info3, data);
             if (response && response.message && response.message.statusCode === HttpCodes.Unauthorized) {
               let authenticationHandler;
               for (const handler of this.handlers) {
@@ -19750,7 +19750,7 @@ var require_lib = __commonJS({
                 }
               }
               if (authenticationHandler) {
-                return authenticationHandler.handleAuthentication(this, info2, data);
+                return authenticationHandler.handleAuthentication(this, info3, data);
               } else {
                 return response;
               }
@@ -19773,8 +19773,8 @@ var require_lib = __commonJS({
                   }
                 }
               }
-              info2 = this._prepareRequest(verb, parsedRedirectUrl, headers);
-              response = yield this.requestRaw(info2, data);
+              info3 = this._prepareRequest(verb, parsedRedirectUrl, headers);
+              response = yield this.requestRaw(info3, data);
               redirectsRemaining--;
             }
             if (!response.message.statusCode || !HttpResponseRetryCodes.includes(response.message.statusCode)) {
@@ -19803,7 +19803,7 @@ var require_lib = __commonJS({
        * @param info
        * @param data
        */
-      requestRaw(info2, data) {
+      requestRaw(info3, data) {
         return __awaiter(this, void 0, void 0, function* () {
           return new Promise((resolve, reject) => {
             function callbackForResult(err, res) {
@@ -19815,7 +19815,7 @@ var require_lib = __commonJS({
                 resolve(res);
               }
             }
-            this.requestRawWithCallback(info2, data, callbackForResult);
+            this.requestRawWithCallback(info3, data, callbackForResult);
           });
         });
       }
@@ -19825,12 +19825,12 @@ var require_lib = __commonJS({
        * @param data
        * @param onResult
        */
-      requestRawWithCallback(info2, data, onResult) {
+      requestRawWithCallback(info3, data, onResult) {
         if (typeof data === "string") {
-          if (!info2.options.headers) {
-            info2.options.headers = {};
+          if (!info3.options.headers) {
+            info3.options.headers = {};
           }
-          info2.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
+          info3.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
         }
         let callbackCalled = false;
         function handleResult(err, res) {
@@ -19839,7 +19839,7 @@ var require_lib = __commonJS({
             onResult(err, res);
           }
         }
-        const req = info2.httpModule.request(info2.options, (msg) => {
+        const req = info3.httpModule.request(info3.options, (msg) => {
           const res = new HttpClientResponse(msg);
           handleResult(void 0, res);
         });
@@ -19851,7 +19851,7 @@ var require_lib = __commonJS({
           if (socket) {
             socket.end();
           }
-          handleResult(new Error(`Request timeout: ${info2.options.path}`));
+          handleResult(new Error(`Request timeout: ${info3.options.path}`));
         });
         req.on("error", function(err) {
           handleResult(err);
@@ -19887,27 +19887,27 @@ var require_lib = __commonJS({
         return this._getProxyAgentDispatcher(parsedUrl, proxyUrl);
       }
       _prepareRequest(method, requestUrl, headers) {
-        const info2 = {};
-        info2.parsedUrl = requestUrl;
-        const usingSsl = info2.parsedUrl.protocol === "https:";
-        info2.httpModule = usingSsl ? https : http;
+        const info3 = {};
+        info3.parsedUrl = requestUrl;
+        const usingSsl = info3.parsedUrl.protocol === "https:";
+        info3.httpModule = usingSsl ? https : http;
         const defaultPort = usingSsl ? 443 : 80;
-        info2.options = {};
-        info2.options.host = info2.parsedUrl.hostname;
-        info2.options.port = info2.parsedUrl.port ? parseInt(info2.parsedUrl.port) : defaultPort;
-        info2.options.path = (info2.parsedUrl.pathname || "") + (info2.parsedUrl.search || "");
-        info2.options.method = method;
-        info2.options.headers = this._mergeHeaders(headers);
+        info3.options = {};
+        info3.options.host = info3.parsedUrl.hostname;
+        info3.options.port = info3.parsedUrl.port ? parseInt(info3.parsedUrl.port) : defaultPort;
+        info3.options.path = (info3.parsedUrl.pathname || "") + (info3.parsedUrl.search || "");
+        info3.options.method = method;
+        info3.options.headers = this._mergeHeaders(headers);
         if (this.userAgent != null) {
-          info2.options.headers["user-agent"] = this.userAgent;
+          info3.options.headers["user-agent"] = this.userAgent;
         }
-        info2.options.agent = this._getAgent(info2.parsedUrl);
+        info3.options.agent = this._getAgent(info3.parsedUrl);
         if (this.handlers) {
           for (const handler of this.handlers) {
-            handler.prepareRequest(info2.options);
+            handler.prepareRequest(info3.options);
           }
         }
-        return info2;
+        return info3;
       }
       _mergeHeaders(headers) {
         if (this.requestOptions && this.requestOptions.headers) {
@@ -21960,9 +21960,9 @@ var require_core = __commonJS({
     exports2.isDebug = isDebug;
     exports2.debug = debug;
     exports2.error = error;
-    exports2.warning = warning;
+    exports2.warning = warning3;
     exports2.notice = notice;
-    exports2.info = info2;
+    exports2.info = info3;
     exports2.startGroup = startGroup;
     exports2.endGroup = endGroup;
     exports2.group = group;
@@ -22053,13 +22053,13 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
     function error(message, properties = {}) {
       (0, command_1.issueCommand)("error", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
     }
-    function warning(message, properties = {}) {
+    function warning3(message, properties = {}) {
       (0, command_1.issueCommand)("warning", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
     }
     function notice(message, properties = {}) {
       (0, command_1.issueCommand)("notice", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
     }
-    function info2(message) {
+    function info3(message) {
       process.stdout.write(message + os.EOL);
     }
     function startGroup(name) {
@@ -25235,13 +25235,13 @@ var require_HttpClient = __commonJS({
             throw new Error("Client has already been disposed.");
           }
           let parsedUrl = url.parse(requestUrl);
-          let info2 = this._prepareRequest(verb, parsedUrl, headers);
+          let info3 = this._prepareRequest(verb, parsedUrl, headers);
           let maxTries = this._allowRetries && RetryableHttpVerbs.indexOf(verb) != -1 ? this._maxRetries + 1 : 1;
           let numTries = 0;
           let response;
           while (numTries < maxTries) {
             try {
-              response = yield this.requestRaw(info2, data);
+              response = yield this.requestRaw(info3, data);
             } catch (err) {
               numTries++;
               if (err && err.code && NetworkRetryErrors.indexOf(err.code) > -1 && numTries < maxTries) {
@@ -25259,7 +25259,7 @@ var require_HttpClient = __commonJS({
                 }
               }
               if (authenticationHandler) {
-                return authenticationHandler.handleAuthentication(this, info2, data);
+                return authenticationHandler.handleAuthentication(this, info3, data);
               } else {
                 return response;
               }
@@ -25275,8 +25275,8 @@ var require_HttpClient = __commonJS({
                 throw new Error("Redirect from HTTPS to HTTP protocol. This downgrade is not allowed for security reasons. If you want to allow this behavior, set the allowRedirectDowngrade option to true.");
               }
               yield response.readBody();
-              info2 = this._prepareRequest(verb, parsedRedirectUrl, headers);
-              response = yield this.requestRaw(info2, data);
+              info3 = this._prepareRequest(verb, parsedRedirectUrl, headers);
+              response = yield this.requestRaw(info3, data);
               redirectsRemaining--;
             }
             if (HttpResponseRetryCodes.indexOf(response.message.statusCode) == -1) {
@@ -25305,7 +25305,7 @@ var require_HttpClient = __commonJS({
        * @param info
        * @param data
        */
-      requestRaw(info2, data) {
+      requestRaw(info3, data) {
         return new Promise((resolve, reject) => {
           let callbackForResult = function(err, res) {
             if (err) {
@@ -25313,7 +25313,7 @@ var require_HttpClient = __commonJS({
             }
             resolve(res);
           };
-          this.requestRawWithCallback(info2, data, callbackForResult);
+          this.requestRawWithCallback(info3, data, callbackForResult);
         });
       }
       /**
@@ -25322,10 +25322,10 @@ var require_HttpClient = __commonJS({
        * @param data
        * @param onResult
        */
-      requestRawWithCallback(info2, data, onResult) {
+      requestRawWithCallback(info3, data, onResult) {
         let socket;
         if (typeof data === "string") {
-          info2.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
+          info3.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
         }
         let callbackCalled = false;
         let handleResult = (err, res) => {
@@ -25334,7 +25334,7 @@ var require_HttpClient = __commonJS({
             onResult(err, res);
           }
         };
-        let req = info2.httpModule.request(info2.options, (msg) => {
+        let req = info3.httpModule.request(info3.options, (msg) => {
           let res = new HttpClientResponse(msg);
           handleResult(null, res);
         });
@@ -25345,7 +25345,7 @@ var require_HttpClient = __commonJS({
           if (socket) {
             socket.destroy();
           }
-          handleResult(new Error("Request timeout: " + info2.options.path), null);
+          handleResult(new Error("Request timeout: " + info3.options.path), null);
         });
         req.on("error", function(err) {
           handleResult(err, null);
@@ -25363,29 +25363,29 @@ var require_HttpClient = __commonJS({
         }
       }
       _prepareRequest(method, requestUrl, headers) {
-        const info2 = {};
-        info2.parsedUrl = requestUrl;
-        const usingSsl = info2.parsedUrl.protocol === "https:";
-        info2.httpModule = usingSsl ? https : http;
+        const info3 = {};
+        info3.parsedUrl = requestUrl;
+        const usingSsl = info3.parsedUrl.protocol === "https:";
+        info3.httpModule = usingSsl ? https : http;
         const defaultPort = usingSsl ? 443 : 80;
-        info2.options = {};
-        info2.options.host = info2.parsedUrl.hostname;
-        info2.options.port = info2.parsedUrl.port ? parseInt(info2.parsedUrl.port) : defaultPort;
-        info2.options.path = (info2.parsedUrl.pathname || "") + (info2.parsedUrl.search || "");
-        info2.options.method = method;
-        info2.options.timeout = this.requestOptions && this.requestOptions.socketTimeout || this._socketTimeout;
-        this._socketTimeout = info2.options.timeout;
-        info2.options.headers = this._mergeHeaders(headers);
+        info3.options = {};
+        info3.options.host = info3.parsedUrl.hostname;
+        info3.options.port = info3.parsedUrl.port ? parseInt(info3.parsedUrl.port) : defaultPort;
+        info3.options.path = (info3.parsedUrl.pathname || "") + (info3.parsedUrl.search || "");
+        info3.options.method = method;
+        info3.options.timeout = this.requestOptions && this.requestOptions.socketTimeout || this._socketTimeout;
+        this._socketTimeout = info3.options.timeout;
+        info3.options.headers = this._mergeHeaders(headers);
         if (this.userAgent != null) {
-          info2.options.headers["user-agent"] = this.userAgent;
+          info3.options.headers["user-agent"] = this.userAgent;
         }
-        info2.options.agent = this._getAgent(info2.parsedUrl);
+        info3.options.agent = this._getAgent(info3.parsedUrl);
         if (this.handlers && !this._isPresigned(url.format(requestUrl))) {
           this.handlers.forEach((handler) => {
-            handler.prepareRequest(info2.options);
+            handler.prepareRequest(info3.options);
           });
         }
-        return info2;
+        return info3;
       }
       _isPresigned(requestUrl) {
         if (this.requestOptions && this.requestOptions.presignedUrlPatterns) {
@@ -25571,7 +25571,7 @@ var require_WebClient = __commonJS({
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core3 = require_core();
+    var core4 = require_core();
     var fs = require("fs");
     var RequestClient_1 = require_RequestClient();
     var DEFAULT_RETRIABLE_ERROR_CODES = ["ETIMEDOUT", "ECONNRESET", "ENOTFOUND", "ESOCKETTIMEDOUT", "ECONNREFUSED", "EHOSTUNREACH", "EPIPE", "EA_AGAIN"];
@@ -25597,7 +25597,7 @@ var require_WebClient = __commonJS({
               }
               let response = yield this._sendRequestInternal(request);
               if (retriableStatusCodes.indexOf(response.statusCode) != -1 && ++i < retryCount) {
-                core3.debug(`Encountered a retriable status code: ${response.statusCode}. Message: '${response.statusMessage}'.`);
+                core4.debug(`Encountered a retriable status code: ${response.statusCode}. Message: '${response.statusMessage}'.`);
                 yield this._sleep(timeToWait);
                 timeToWait = timeToWait * retryIntervalInSeconds + retryIntervalInSeconds;
                 continue;
@@ -25605,12 +25605,12 @@ var require_WebClient = __commonJS({
               return response;
             } catch (error) {
               if (retriableErrorCodes.indexOf(error.code) != -1 && ++i < retryCount) {
-                core3.debug(`Encountered a retriable error:${error.code}. Message: ${error.message}.`);
+                core4.debug(`Encountered a retriable error:${error.code}. Message: ${error.message}.`);
                 yield this._sleep(timeToWait);
                 timeToWait = timeToWait * retryIntervalInSeconds + retryIntervalInSeconds;
               } else {
                 if (error.code) {
-                  core3.error(error.code);
+                  core4.error(error.code);
                 }
                 throw error;
               }
@@ -25620,7 +25620,7 @@ var require_WebClient = __commonJS({
       }
       _sendRequestInternal(request) {
         return __awaiter(this, void 0, void 0, function* () {
-          core3.debug(`[${request.method}] ${request.uri}`);
+          core4.debug(`[${request.method}] ${request.uri}`);
           let response = yield this._httpClient.request(request.method, request.uri, request.body || "", request.headers);
           if (!response) {
             throw new Error(`Unexpected end of request. Http request: [${request.method}] ${request.uri} returned a null Http response.`);
@@ -25636,8 +25636,8 @@ var require_WebClient = __commonJS({
             try {
               resBody = JSON.parse(body);
             } catch (error) {
-              core3.debug(`Could not parse response body.`);
-              core3.debug(JSON.stringify(error));
+              core4.debug(`Could not parse response body.`);
+              core4.debug(JSON.stringify(error));
             }
           }
           return {
@@ -25690,7 +25690,7 @@ var require_AzureRestClient = __commonJS({
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core3 = require_core();
+    var core4 = require_core();
     var WebClient_1 = require_WebClient();
     var ApiResult = class {
       constructor(error, result, request, response) {
@@ -25712,7 +25712,7 @@ var require_AzureRestClient = __commonJS({
         error.code = response.body.error.code;
         error.message = response.body.error.message;
         error.details = response.body.error.details;
-        core3.error(error.message);
+        core4.error(error.message);
       }
       return error;
     }
@@ -25762,7 +25762,7 @@ var require_AzureRestClient = __commonJS({
           } catch (exception) {
             let exceptionString = exception.toString();
             if (exceptionString.indexOf("Hostname/IP doesn't match certificates's altnames") != -1 || exceptionString.indexOf("unable to verify the first certificate") != -1 || exceptionString.indexOf("unable to get local issuer certificate") != -1) {
-              core3.warning("You're probably using a self-signed certificate in the SSL certificate validation chain. To resolve them you need to export a variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
+              core4.warning("You're probably using a self-signed certificate in the SSL certificate validation chain. To resolve them you need to export a variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
               throw exception;
             }
           }
@@ -25803,7 +25803,7 @@ var require_AzureRestClient = __commonJS({
           }
           while (true) {
             response = yield this.beginRequest(request);
-            core3.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
+            core4.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
             if (response.statusCode === 202 || response.body && (response.body.status == "Accepted" || response.body.status == "Running" || response.body.status == "InProgress")) {
               if (timeout < (/* @__PURE__ */ new Date()).getTime()) {
                 throw new Error(`Async polling request timed out. URI: ${request.uri}`);
@@ -25887,9 +25887,9 @@ var require_azure_app_service = __commonJS({
     exports2.AzureAppService = exports2.WebsiteEnableSyncUpdateSiteKey = void 0;
     var AzureRestClient_1 = require_AzureRestClient();
     var ErrorHandlerUtility_1 = require_ErrorHandlerUtility();
-    var core3 = require_core();
+    var core4 = require_core();
     exports2.WebsiteEnableSyncUpdateSiteKey = "WEBSITE_ENABLE_SYNC_UPDATE_SITE";
-    var AzureAppService2 = class {
+    var AzureAppService3 = class {
       constructor(endpoint, resourceGroup, name, slot, appKind, isConsumptionApp) {
         this._client = new AzureRestClient_1.ServiceClient(endpoint, 30);
         this._resourceGroup = resourceGroup;
@@ -25919,7 +25919,7 @@ var require_azure_app_service = __commonJS({
             };
             console.log("Restarting app service: " + this._getFormattedName());
             var response = yield this._client.beginRequest(webRequest);
-            core3.debug(`Restart response: ${JSON.stringify(response)}`);
+            core4.debug(`Restart response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               console.log("Deployment passed");
             } else if (response.statusCode == 202) {
@@ -25999,7 +25999,7 @@ var require_azure_app_service = __commonJS({
           var isNewValueUpdated = false;
           for (var key in addProperties) {
             if (applicationSettings.properties[key] != addProperties[key]) {
-              core3.debug(`Value of ${key} has been changed to ${addProperties[key]}`);
+              core4.debug(`Value of ${key} has been changed to ${addProperties[key]}`);
               isNewValueUpdated = true;
             }
             applicationSettings.properties[key] = addProperties[key];
@@ -26007,7 +26007,7 @@ var require_azure_app_service = __commonJS({
           for (var key in deleteProperties) {
             if (key in applicationSettings.properties) {
               delete applicationSettings.properties[key];
-              core3.debug(`Removing app setting : ${key}`);
+              core4.debug(`Removing app setting : ${key}`);
               isNewValueUpdated = true;
             }
           }
@@ -26029,7 +26029,7 @@ var require_azure_app_service = __commonJS({
                 if (appSettingNames.length == 0 || !appSettingNames.includes(addProperties[key].name)) {
                   appSettingNames.push(addProperties[key].name);
                 }
-                core3.debug(`Slot setting updated for key : ${addProperties[key].name}`);
+                core4.debug(`Slot setting updated for key : ${addProperties[key].name}`);
                 isNewValueUpdated = true;
               }
             }
@@ -26159,7 +26159,7 @@ var require_azure_app_service = __commonJS({
           var isNewValueUpdated = false;
           for (var key in addProperties) {
             if (JSON.stringify(connectionStringSettings.properties[key]) != JSON.stringify(addProperties[key])) {
-              core3.debug(`Value of ${key} has been changed to ${JSON.stringify(addProperties[key])}`);
+              core4.debug(`Value of ${key} has been changed to ${JSON.stringify(addProperties[key])}`);
               isNewValueUpdated = true;
             }
             connectionStringSettings.properties[key] = addProperties[key];
@@ -26203,7 +26203,7 @@ var require_azure_app_service = __commonJS({
                 if (connectionStringNames.length == 0 || !connectionStringNames.includes(key)) {
                   connectionStringNames.push(key);
                 }
-                core3.debug(`Slot setting updated for key : ${key}`);
+                core4.debug(`Slot setting updated for key : ${key}`);
                 isNewValueUpdated = true;
               }
             }
@@ -26447,7 +26447,7 @@ var require_azure_app_service = __commonJS({
         });
       }
     };
-    exports2.AzureAppService = AzureAppService2;
+    exports2.AzureAppService = AzureAppService3;
   }
 });
 
@@ -26485,7 +26485,7 @@ var require_KuduServiceClient = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.KuduServiceClient = void 0;
     var WebClient_1 = require_WebClient();
-    var core3 = require_core();
+    var core4 = require_core();
     var KuduServiceClient = class {
       constructor(scmUri, accessToken, accessTokenType, cookie) {
         this._accessToken = accessToken;
@@ -26494,7 +26494,7 @@ var require_KuduServiceClient = __commonJS({
         this._webClient = new WebClient_1.WebClient();
         if (cookie) {
           this._cookie = cookie;
-          core3.debug(`initialized with affinity cookie ${JSON.stringify(this._cookie)}`);
+          core4.debug(`initialized with affinity cookie ${JSON.stringify(this._cookie)}`);
         }
       }
       beginRequest(request, reqOptions, contentType) {
@@ -26503,7 +26503,7 @@ var require_KuduServiceClient = __commonJS({
           request.headers["Authorization"] = `${this._accessTokenType} ${this._accessToken}`;
           request.headers["Content-Type"] = contentType || "application/json; charset=utf-8";
           if (!!this._cookie) {
-            core3.debug(`setting affinity cookie ${JSON.stringify(this._cookie)}`);
+            core4.debug(`setting affinity cookie ${JSON.stringify(this._cookie)}`);
             request.headers["Cookie"] = this._cookie;
           }
           let retryCount = reqOptions && typeof reqOptions.retryCount === "number" ? reqOptions.retryCount : 5;
@@ -26512,16 +26512,16 @@ var require_KuduServiceClient = __commonJS({
               let httpResponse = yield this._webClient.sendRequest(request, reqOptions);
               if (httpResponse.headers["set-cookie"] && !this._cookie) {
                 this._cookie = httpResponse.headers["set-cookie"];
-                core3.debug(`loaded affinity cookie ${JSON.stringify(this._cookie)}`);
+                core4.debug(`loaded affinity cookie ${JSON.stringify(this._cookie)}`);
               }
               return httpResponse;
             } catch (exception) {
               let exceptionString = exception.toString();
               if (exceptionString.indexOf("Hostname/IP doesn't match certificates's altnames") != -1 || exceptionString.indexOf("unable to verify the first certificate") != -1 || exceptionString.indexOf("unable to get local issuer certificate") != -1) {
-                core3.warning("To use a certificate in App Service, the certificate must be signed by a trusted certificate authority. If your web app gives you certificate validation errors, you're probably using a self-signed certificate and to resolve them you need to export variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
+                core4.warning("To use a certificate in App Service, the certificate must be signed by a trusted certificate authority. If your web app gives you certificate validation errors, you're probably using a self-signed certificate and to resolve them you need to export variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
               }
               if (retryCount > 0 && exceptionString.indexOf("Request timeout") != -1 && (!reqOptions || reqOptions.retryRequestTimedout)) {
-                core3.debug("encountered request timedout issue in Kudu. Retrying again");
+                core4.debug("encountered request timedout issue in Kudu. Retrying again");
                 retryCount -= 1;
                 continue;
               }
@@ -26754,7 +26754,7 @@ var require_azure_app_kudu_service = __commonJS({
     var fs = require("fs");
     var KuduServiceClient_1 = require_KuduServiceClient();
     var io_util_1 = require_io_util2();
-    var core3 = require_core();
+    var core4 = require_core();
     exports2.KUDU_DEPLOYMENT_CONSTANTS = {
       SUCCESS: 4,
       FAILED: 3
@@ -26778,7 +26778,7 @@ var require_azure_app_kudu_service = __commonJS({
           const maxRetries = 2;
           for (let attempt = 1; attempt <= maxRetries; attempt++) {
             try {
-              core3.debug(`Kudu warmup attempt ${attempt}/${maxRetries}`);
+              core4.debug(`Kudu warmup attempt ${attempt}/${maxRetries}`);
               let webRequestOptions = {
                 retriableErrorCodes: [],
                 retriableStatusCodes: [],
@@ -26787,15 +26787,15 @@ var require_azure_app_kudu_service = __commonJS({
               };
               var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
               if (response.statusCode >= 200 && response.statusCode < 300) {
-                core3.debug("Kudu warmup successful");
+                core4.debug("Kudu warmup successful");
                 return;
               }
-              core3.debug(`Kudu warmup returned status ${response.statusCode}`);
+              core4.debug(`Kudu warmup returned status ${response.statusCode}`);
             } catch (error) {
-              core3.debug(`Kudu warmup attempt ${attempt} failed: ${error}`);
+              core4.debug(`Kudu warmup attempt ${attempt} failed: ${error}`);
             }
           }
-          core3.debug("Kudu warmup failed after all retries, proceeding without warmup");
+          core4.debug("Kudu warmup failed after all retries, proceeding without warmup");
         });
       }
       updateDeployment(requestBody) {
@@ -26808,7 +26808,7 @@ var require_azure_app_kudu_service = __commonJS({
           try {
             let webRequestOptions = { retriableErrorCodes: [], retriableStatusCodes: null, retryCount: 5, retryIntervalInSeconds: 5, retryRequestTimedout: true };
             var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
-            core3.debug(`updateDeployment. Data: ${JSON.stringify(response)}`);
+            core4.debug(`updateDeployment. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               console.log("Successfully updated deployment History at " + response.body.url);
               return response.body.id;
@@ -26829,7 +26829,7 @@ var require_azure_app_kudu_service = __commonJS({
             var response = yield this._client.beginRequest(httpRequest);
             var responseBody = JSON.stringify(response.body);
             var appSettingsMap = JSON.parse(responseBody);
-            core3.debug(`App settings: ${Object.keys(appSettingsMap)}`);
+            core4.debug(`App settings: ${Object.keys(appSettingsMap)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
@@ -26847,13 +26847,13 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`getAppRuntime. Data: ${JSON.stringify(response)}`);
+            core4.debug(`getAppRuntime. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
             throw response;
           } catch (error) {
-            core3.debug("Failed to fetch Kudu App Runtime diagnostics.\n" + this._getFormattedError(error));
+            core4.debug("Failed to fetch Kudu App Runtime diagnostics.\n" + this._getFormattedError(error));
             throw Error(error);
           }
         });
@@ -26873,10 +26873,10 @@ var require_azure_app_kudu_service = __commonJS({
             })
           };
           try {
-            core3.debug("Executing Script on Kudu. Command: " + command);
+            core4.debug("Executing Script on Kudu. Command: " + command);
             let webRequestOptions = { retriableErrorCodes: null, retriableStatusCodes: null, retryCount: 5, retryIntervalInSeconds: 5, retryRequestTimedout: false };
             var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
-            core3.debug(`runCommand. Data: ${JSON.stringify(response)}`);
+            core4.debug(`runCommand. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return;
             } else {
@@ -26902,7 +26902,7 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`extractZIP. Data: ${JSON.stringify(response)}`);
+            core4.debug(`extractZIP. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return;
             } else {
@@ -26922,17 +26922,17 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core3.debug(`ZIP Deploy response: ${JSON.stringify(response)}`);
+            core4.debug(`ZIP Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core3.debug("Deployment passed");
+              core4.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core3.debug(`Polling for ZIP Deploy URL: ${pollableURL}`);
+                core4.debug(`Polling for ZIP Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core3.debug("zip deploy returned 202 without pollable URL.");
+                core4.debug("zip deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
@@ -26954,7 +26954,7 @@ var require_azure_app_kudu_service = __commonJS({
             headers
           };
           let response = yield this._client.beginRequest(httpRequest, null);
-          core3.debug(`Image Deploy response: ${JSON.stringify(response)}`);
+          core4.debug(`Image Deploy response: ${JSON.stringify(response)}`);
           if (response.statusCode == 200) {
             if (!!response.body && typeof response.body === "object" && _Error in response.body) {
               throw response.body[_Error];
@@ -26962,7 +26962,7 @@ var require_azure_app_kudu_service = __commonJS({
           } else {
             throw JSON.stringify(response);
           }
-          core3.debug("Deployment passed");
+          core4.debug("Deployment passed");
         });
       }
       warDeploy(webPackage, queryParameters) {
@@ -26974,17 +26974,17 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core3.debug(`War Deploy response: ${JSON.stringify(response)}`);
+            core4.debug(`War Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core3.debug("Deployment passed");
+              core4.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core3.debug(`Polling for War Deploy URL: ${pollableURL}`);
+                core4.debug(`Polling for War Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core3.debug("war deploy returned 202 without pollable URL.");
+                core4.debug("war deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
@@ -27004,17 +27004,17 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core3.debug(`One Deploy response: ${JSON.stringify(response)}`);
+            core4.debug(`One Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core3.debug("Deployment passed");
+              core4.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core3.debug(`Polling for One Deploy URL: ${pollableURL}`);
+                core4.debug(`Polling for One Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core3.debug("One Deploy returned 202 without pollable URL.");
+                core4.debug("One Deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
@@ -27033,7 +27033,7 @@ var require_azure_app_kudu_service = __commonJS({
               uri: this._client.getRequestUri(`/api/deployments/${deploymentID}`)
             };
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`getDeploymentDetails. Data: ${JSON.stringify(response)}`);
+            core4.debug(`getDeploymentDetails. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
@@ -27051,7 +27051,7 @@ var require_azure_app_kudu_service = __commonJS({
               uri: log_url
             };
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`getDeploymentLogs. Data: ${JSON.stringify(response)}`);
+            core4.debug(`getDeploymentLogs. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
@@ -27074,7 +27074,7 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`getFileContent. Status code: ${response.statusCode} - ${response.statusMessage}`);
+            core4.debug(`getFileContent. Status code: ${response.statusCode} - ${response.statusMessage}`);
             if ([200, 201, 204].indexOf(response.statusCode) != -1) {
               return response.body;
             } else if (response.statusCode === 404) {
@@ -27104,7 +27104,7 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`uploadFile. Data: ${JSON.stringify(response)}`);
+            core4.debug(`uploadFile. Data: ${JSON.stringify(response)}`);
             if ([200, 201, 204].indexOf(response.statusCode) != -1) {
               return response.body;
             }
@@ -27128,7 +27128,7 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core3.debug(`deleteFile. Data: ${JSON.stringify(response)}`);
+            core4.debug(`deleteFile. Data: ${JSON.stringify(response)}`);
             if ([200, 201, 204, 404].indexOf(response.statusCode) != -1) {
               return;
             } else {
@@ -27151,11 +27151,11 @@ var require_azure_app_kudu_service = __commonJS({
             let response = yield this._client.beginRequest(httpRequest);
             if (response.statusCode == 200 || response.statusCode == 202) {
               var result = response.body;
-              core3.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
+              core4.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
               if (result.status == exports2.KUDU_DEPLOYMENT_CONSTANTS.SUCCESS || result.status == exports2.KUDU_DEPLOYMENT_CONSTANTS.FAILED) {
                 return result;
               } else {
-                core3.debug(`Deployment status: ${result.status} '${result.status_text}'. retry after 5 seconds`);
+                core4.debug(`Deployment status: ${result.status} '${result.status_text}'. retry after 5 seconds`);
                 yield this._sleep(5);
                 continue;
               }
@@ -34320,7 +34320,7 @@ var require_AzureAppServiceUtility = __commonJS({
     var WebClient_1 = require_WebClient();
     var azure_app_kudu_service_1 = require_azure_app_kudu_service();
     var Q = require_q();
-    var core3 = require_core();
+    var core4 = require_core();
     var parseString = require_xml2js().parseString;
     var AzureAppServiceUtility2 = class {
       constructor(appService) {
@@ -34359,19 +34359,19 @@ var require_AzureAppServiceUtility = __commonJS({
           try {
             var applicationUrl = yield this.getApplicationURL();
             if (!applicationUrl) {
-              core3.debug("Application Url not found.");
+              core4.debug("Application Url not found.");
               return;
             }
             yield this.pingApplicationWithUrl(applicationUrl);
           } catch (error) {
-            core3.debug("Unable to ping App Service. Error: ${error}");
+            core4.debug("Unable to ping App Service. Error: ${error}");
           }
         });
       }
       pingApplicationWithUrl(applicationUrl) {
         return __awaiter(this, void 0, void 0, function* () {
           if (!applicationUrl) {
-            core3.debug("Application Url empty.");
+            core4.debug("Application Url empty.");
             return;
           }
           try {
@@ -34381,9 +34381,9 @@ var require_AzureAppServiceUtility = __commonJS({
             };
             let webRequestOptions = { retriableErrorCodes: [], retriableStatusCodes: [], retryCount: 1, retryIntervalInSeconds: 5, retryRequestTimedout: true };
             var response = yield this._webClient.sendRequest(webRequest, webRequestOptions);
-            core3.debug(`App Service status Code: '${response.statusCode}'. Status Message: '${response.statusMessage}'`);
+            core4.debug(`App Service status Code: '${response.statusCode}'. Status Message: '${response.statusMessage}'`);
           } catch (error) {
-            core3.debug(`Unable to ping App Service. Error: ${error}`);
+            core4.debug(`Unable to ping App Service. Error: ${error}`);
           }
         });
       }
@@ -35492,7 +35492,7 @@ var require_AzureCLIAuthorizer = __commonJS({
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core3 = require_core();
+    var core4 = require_core();
     var exec = require_exec2();
     var io = require_io2();
     var AzureCLIAuthorizer = class _AzureCLIAuthorizer {
@@ -35528,7 +35528,7 @@ var require_AzureCLIAuthorizer = __commonJS({
           if (!this._token || force) {
             try {
               let azAccessToken = JSON.parse(yield _AzureCLIAuthorizer.executeAzCliCommand("account get-access-token", !!args ? args : []));
-              core3.setSecret(azAccessToken);
+              core4.setSecret(azAccessToken);
               this._token = azAccessToken["accessToken"];
             } catch (error) {
               console.log("Failed to fetch Azure access token");
@@ -35544,7 +35544,7 @@ var require_AzureCLIAuthorizer = __commonJS({
           let stdout = "";
           let stderr = "";
           try {
-            core3.debug(`"${azCliPath}" ${command}`);
+            core4.debug(`"${azCliPath}" ${command}`);
             yield exec.exec(`"${azCliPath}" ${command}`, args, {
               silent: true,
               listeners: {
@@ -35616,16 +35616,16 @@ var require_AuthorizerFactory = __commonJS({
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core3 = require_core();
+    var core4 = require_core();
     var AzureCLIAuthorizer_1 = require_AzureCLIAuthorizer();
     var AuthorizerFactory2 = class {
       static getAuthorizer() {
         return __awaiter(this, void 0, void 0, function* () {
-          core3.debug("try-get AzureCLIAuthorizer");
+          core4.debug("try-get AzureCLIAuthorizer");
           try {
             return yield AzureCLIAuthorizer_1.AzureCLIAuthorizer.getAuthorizer();
           } catch (error) {
-            core3.debug(error);
+            core4.debug(error);
             throw new Error("No credentials found. Add an Azure login action before this action. For more details refer https://github.com/azure/login");
           }
         });
@@ -35641,25 +35641,81 @@ __export(main_exports, {
   main: () => main
 });
 module.exports = __toCommonJS(main_exports);
-var core2 = __toESM(require_core());
+var core3 = __toESM(require_core());
 var crypto = __toESM(require("crypto"));
 
 // src/Utils.ts
 var core = __toESM(require_core());
+var EXPECTED_SHAPE = {
+  list: 'a JSON array of objects that each have a "name" and a "value", like [{"name": "KEY", "value": "text"}]',
+  object: 'a JSON object with key-value pairs, like {"alwaysOn": "true"}'
+};
 var Utils = class _Utils {
-  static validateSettings(customSettings, maskInputs, treatEmptyAsNotSet) {
-    try {
-      var customParsedSettings = JSON.parse(customSettings);
-      if (maskInputs !== void 0 && maskInputs !== "false") {
-        _Utils.maskValues(customParsedSettings);
-      }
-      if (treatEmptyAsNotSet === "true") {
-        customParsedSettings = _Utils.filterEmptyValues(customParsedSettings);
-      }
+  // Error messages must never contain (parts of) the input, because it can hold secrets.
+  static validateSettings(customSettings, maskInputs, treatEmptyAsNotSet, inputName = "settings", shape = "list") {
+    let customParsedSettings = _Utils.parseJson(customSettings, inputName, shape);
+    if (customParsedSettings === null) {
+      core.warning(`The input '${inputName}' is null, so there is nothing to set.`);
       return customParsedSettings;
-    } catch (error) {
-      throw new Error("Given Settings object is not a valid JSON");
     }
+    customParsedSettings = _Utils.checkShape(customParsedSettings, inputName, shape);
+    if (maskInputs !== void 0 && maskInputs !== "false") {
+      _Utils.maskValues(customParsedSettings);
+    }
+    if (treatEmptyAsNotSet === "true") {
+      customParsedSettings = Array.isArray(customParsedSettings) ? _Utils.filterEmptyValues(customParsedSettings) : _Utils.filterEmptyProperties(customParsedSettings);
+    }
+    if (shape === "list") {
+      _Utils.checkNames(customParsedSettings, inputName);
+    }
+    return customParsedSettings;
+  }
+  static parseJson(content, inputName, shape) {
+    try {
+      return JSON.parse(content);
+    } catch (error) {
+      const position = /at position \d+( \(line \d+ column \d+\))?$/.exec(error.message);
+      throw new Error(`The input '${inputName}' is not valid JSON${position ? ` (problem ${position[0]})` : ""}. Expected ${EXPECTED_SHAPE[shape]}.`);
+    }
+  }
+  static checkShape(content, inputName, shape) {
+    const wrongShape = () => new Error(`The input '${inputName}' is valid JSON but has the wrong shape. Expected ${EXPECTED_SHAPE[shape]}, but got ${_Utils.describe(content)}.`);
+    if (shape === "object") {
+      if (typeof content !== "object" || Array.isArray(content) && content.length > 0) {
+        throw wrongShape();
+      }
+      return content;
+    }
+    if (Array.isArray(content)) {
+      content.forEach((entry, index) => {
+        if (!_Utils.isObject(entry)) {
+          throw new Error(`Entry ${index + 1} of the input '${inputName}' has the wrong shape. Expected an object with a "name" and a "value", but got ${_Utils.describe(entry)}.`);
+        }
+      });
+      return content;
+    }
+    if (_Utils.isObject(content) && Object.values(content).every(_Utils.isObject)) {
+      return Object.values(content);
+    }
+    throw wrongShape();
+  }
+  static checkNames(entries, inputName) {
+    entries.forEach((entry, index) => {
+      const isName = typeof entry.name === "string" && entry.name !== "" || typeof entry.name === "number";
+      if (!isName) {
+        throw new Error(`Entry ${index + 1} of ${entries.length} in the input '${inputName}' has no valid "name". Expected a text that is not empty, but got ${_Utils.describe(entry.name)}.`);
+      }
+    });
+  }
+  static isObject(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
+  static describe(value) {
+    if (value === void 0) return "nothing";
+    if (value === null) return "null";
+    if (value === "") return "an empty string";
+    if (Array.isArray(value)) return "an array";
+    return typeof value === "object" ? "an object" : `a ${typeof value}`;
   }
   static maskValues(jsonContent) {
     for (let i = 0; i < Object.keys(jsonContent).length; i++) {
@@ -35676,10 +35732,180 @@ var Utils = class _Utils {
       return true;
     });
   }
+  // Same as filterEmptyValues, for general settings. An empty array is kept: it is a real value there.
+  static filterEmptyProperties(jsonContent) {
+    return Object.fromEntries(Object.entries(jsonContent).filter(([name, setting]) => {
+      const value = _Utils.unwrapValue(setting);
+      if (value === null || value === void 0 || typeof value === "string" && value.trim() === "") {
+        core.info(`Skipping setting '${name}' because its value is empty or blank.`);
+        return false;
+      }
+      return true;
+    }));
+  }
+  // General settings can be given as {"key": "value"} and as {"key": {"value": "value"}}.
+  static unwrapValue(setting) {
+    return !!setting && setting.value !== void 0 ? setting.value : setting;
+  }
+  // Fails on anything unexpected, so that a typo never turns a dry run into a real one.
+  static parseDryRun(input) {
+    const value = (input || "").trim().toLowerCase();
+    if (value === "" || value === "false") return false;
+    if (value === "true") return true;
+    throw new Error(`The input 'dry-run' must be 'true' or 'false'.`);
+  }
 };
 
-// src/main.ts
+// src/DryRun.ts
+var core2 = __toESM(require_core());
+var import_util = require("util");
 var import_azure_app_service = __toESM(require_azure_app_service());
+function getOwn(properties, name) {
+  return Object.prototype.hasOwnProperty.call(properties, name) ? properties[name] : void 0;
+}
+function isSameValue(before, after) {
+  if (typeof before === "object" || typeof after === "object") {
+    return (0, import_util.isDeepStrictEqual)(before, after);
+  }
+  return String(before) === String(after);
+}
+function getChange(before, after) {
+  if (before === void 0) {
+    return after === void 0 ? "unchanged" : "add";
+  }
+  if (after === void 0) {
+    return "remove";
+  }
+  return isSameValue(before, after) ? "unchanged" : "change";
+}
+function getSlotSetting(name, requested, slotNames) {
+  if (slotNames && slotNames.includes(name)) {
+    return "yes";
+  }
+  if (!requested) {
+    return "no";
+  }
+  return slotNames ? "would be marked" : "cannot be marked";
+}
+function toRow(name, change, slotSetting) {
+  const onlyMarked = change === "unchanged" && slotSetting === "would be marked";
+  return { name, change: onlyMarked ? "change" : change, slotSetting };
+}
+function getSlotNotes(rows) {
+  return rows.some((row) => row.slotSetting === "cannot be marked") ? ["Azure returned no list of slot settings for this app. In that case a real run does not mark any setting as slot setting."] : [];
+}
+function previewAppSettings(entries, current, slotNames) {
+  const requested = /* @__PURE__ */ new Map();
+  const slotRequested = /* @__PURE__ */ new Set();
+  for (const entry of entries || []) {
+    requested.set(String(entry.name), entry.value);
+    if (entry.slotSetting == true) {
+      slotRequested.add(String(entry.name));
+    }
+  }
+  const isSent = [...requested].some(([name, value]) => getOwn(current, name) != value);
+  const notes = [];
+  if (isSent) {
+    requested.set(import_azure_app_service.WebsiteEnableSyncUpdateSiteKey, "true");
+    notes.push(`${import_azure_app_service.WebsiteEnableSyncUpdateSiteKey} is always set by this action when it updates app settings.`);
+  }
+  const rows = [...requested].map(([name, value]) => toRow(
+    name,
+    isSent ? getChange(getOwn(current, name), value) : "unchanged",
+    getSlotSetting(name, slotRequested.has(name), slotNames)
+  ));
+  return { title: "App settings", rows, notes: [...notes, ...getSlotNotes(rows)] };
+}
+function previewConnectionStrings(entries, current, slotNames) {
+  const requested = /* @__PURE__ */ new Map();
+  for (const entry of entries || []) {
+    requested.set(String(entry.name), entry);
+  }
+  const rows = [...requested].map(([name, entry]) => {
+    const before = getOwn(current, name);
+    const isSame = !!before && isSameValue(before.value, entry.value) && String(before.type).toLowerCase() === String(entry.type || "Custom").toLowerCase();
+    return toRow(
+      name,
+      !before ? "add" : isSame ? "unchanged" : "change",
+      getSlotSetting(name, entry.slotSetting == true, slotNames)
+    );
+  });
+  const notes = rows.length > 0 && rows.every((row) => row.change === "unchanged") ? ["A real run can still send the connection strings to Azure when nothing is different."] : [];
+  return { title: "Connection strings", rows, notes: [...notes, ...getSlotNotes(rows)] };
+}
+function previewGeneralSettings(settings, current) {
+  const currentByName = new Map(Object.entries(current).map(([name, value]) => [name.toLowerCase(), value]));
+  const rows = Object.entries(settings || {}).map(([name, setting]) => {
+    const before = currentByName.get(name.toLowerCase()) ?? void 0;
+    const after = Utils.unwrapValue(setting);
+    if (before === void 0) {
+      return { name, change: after === null ? "unchanged" : "add" };
+    }
+    const isSame = typeof before === "boolean" && typeof after === "string" ? String(before) === after.toLowerCase() : isSameValue(before, after);
+    return { name, change: isSame ? "unchanged" : "change" };
+  });
+  const notes = rows.length > 0 ? ["A real run always sends all general settings from the input to Azure."] : [];
+  return { title: "General settings", rows, notes };
+}
+async function getPreviews(appService, appSettings, connectionStrings, generalSettings) {
+  const previews = [];
+  if (appSettings !== void 0) {
+    const current = await appService.getApplicationSettings();
+    const slotNames = await appService.getSlotConfigurationNames();
+    previews.push(previewAppSettings(appSettings, current.properties || {}, slotNames.properties?.appSettingNames));
+  }
+  if (connectionStrings !== void 0) {
+    const current = await appService.getConnectionStrings();
+    const slotNames = await appService.getSlotConfigurationNames();
+    previews.push(previewConnectionStrings(connectionStrings, current.properties || {}, slotNames.properties?.connectionStringNames));
+  }
+  if (generalSettings !== void 0) {
+    const current = await appService.getConfiguration();
+    previews.push(previewGeneralSettings(generalSettings, current.properties || {}));
+  }
+  return previews;
+}
+function toSingleLine(name) {
+  return name.replace(/[\x00-\x1f\x7f]+/g, " ");
+}
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+async function reportPreviews(previews) {
+  const heading = "Dry run: nothing was written to Azure";
+  core2.info(heading);
+  core2.summary.addHeading(heading, 2);
+  for (const { title, rows, notes } of previews) {
+    core2.info(`${title}:`);
+    core2.summary.addHeading(title, 3);
+    if (rows.length === 0) {
+      core2.info("  nothing to set");
+      core2.summary.addRaw("Nothing to set.", true);
+    } else {
+      const hasSlotSetting = rows.some((row) => row.slotSetting !== void 0);
+      for (const row of rows) {
+        core2.info(`  ${row.change.padEnd(9)} ${toSingleLine(row.name)}${hasSlotSetting ? ` (slot setting: ${row.slotSetting})` : ""}`);
+      }
+      core2.summary.addTable([
+        ["Name", "Change", ...hasSlotSetting ? ["Slot setting"] : []].map((data) => ({ data, header: true })),
+        ...rows.map((row) => [escapeHtml(toSingleLine(row.name)), row.change, ...hasSlotSetting ? [row.slotSetting] : []])
+      ]);
+    }
+    for (const note of notes) {
+      core2.info(`  Note: ${note}`);
+      core2.summary.addRaw(`Note: ${note}`, true);
+      core2.summary.addEOL();
+    }
+  }
+  try {
+    await core2.summary.write();
+  } catch (error) {
+    core2.warning("Could not write the job summary. The preview is in the log.");
+  }
+}
+
+// src/main.ts
+var import_azure_app_service2 = __toESM(require_azure_app_service());
 var import_AzureAppServiceUtility = __toESM(require_AzureAppServiceUtility());
 var import_AzureResourceFilterUtility = __toESM(require_AzureResourceFilterUtility());
 var import_AuthorizerFactory = __toESM(require_AuthorizerFactory());
@@ -35689,15 +35915,19 @@ async function main() {
     let usrAgentRepo = crypto.createHash("sha256").update(`${process.env.GITHUB_REPOSITORY}`).digest("hex");
     let actionName = "AzureAppServiceSettings";
     let userAgentString = (!!prefix ? `${prefix}+` : "") + `GITHUBACTIONS_${actionName}_${usrAgentRepo}`;
-    core2.exportVariable("AZURE_HTTP_USER_AGENT", userAgentString);
-    let webAppName = core2.getInput("app-name", { required: true });
-    let slotName = core2.getInput("slot-name", { required: false });
-    let AppSettings = core2.getInput("app-settings-json", { required: false });
-    let ConnectionStrings = core2.getInput("connection-strings-json", { required: false });
-    let ConfigurationSettings = core2.getInput("general-settings-json", { required: false });
-    const maskInputs = core2.getInput("mask-inputs", { required: false }).toLowerCase();
-    const treatEmptyAsNotSet = core2.getInput("treat-empty-as-not-set", { required: false });
+    core3.exportVariable("AZURE_HTTP_USER_AGENT", userAgentString);
+    let webAppName = core3.getInput("app-name", { required: true });
+    let slotName = core3.getInput("slot-name", { required: false });
+    let AppSettings = core3.getInput("app-settings-json", { required: false });
+    let ConnectionStrings = core3.getInput("connection-strings-json", { required: false });
+    let ConfigurationSettings = core3.getInput("general-settings-json", { required: false });
+    const maskInputs = core3.getInput("mask-inputs", { required: false }).toLowerCase();
+    const treatEmptyAsNotSet = core3.getInput("treat-empty-as-not-set", { required: false });
+    const dryRun = Utils.parseDryRun(core3.getInput("dry-run", { required: false }));
     let applicationURL;
+    const parseAppSettings = () => Utils.validateSettings(AppSettings, maskInputs, treatEmptyAsNotSet, "app-settings-json");
+    const parseConnectionStrings = () => Utils.validateSettings(ConnectionStrings, maskInputs, treatEmptyAsNotSet, "connection-strings-json");
+    const parseConfigurationSettings = () => Utils.validateSettings(ConfigurationSettings, void 0, treatEmptyAsNotSet, "general-settings-json", "object");
     if (!AppSettings && !ConnectionStrings && !ConfigurationSettings) {
       throw Error("App Service Settings is not enabled. Please provide one of the following : App Settings or General Settings or Connection Strings.");
     }
@@ -35706,27 +35936,34 @@ async function main() {
     let appDetails = await import_AzureResourceFilterUtility.AzureResourceFilterUtility.getAppDetails(endpoint, webAppName);
     let resourceGroupName = appDetails["resourceGroupName"];
     console.log("Resource Group : " + resourceGroupName);
-    let appService = new import_azure_app_service.AzureAppService(endpoint, resourceGroupName, webAppName, slotName);
+    let appService = new import_azure_app_service2.AzureAppService(endpoint, resourceGroupName, webAppName, slotName);
     let appServiceUtility = new import_AzureAppServiceUtility.AzureAppServiceUtility(appService);
-    if (AppSettings) {
-      let customApplicationSettings = Utils.validateSettings(AppSettings, maskInputs, treatEmptyAsNotSet);
-      await appServiceUtility.updateAndMonitorAppSettings(customApplicationSettings, null);
-    }
-    if (ConnectionStrings) {
-      let customConnectionStrings = Utils.validateSettings(ConnectionStrings, maskInputs, treatEmptyAsNotSet);
-      await appServiceUtility.updateConnectionStrings(customConnectionStrings);
-    }
-    if (ConfigurationSettings) {
-      let customConfigurationSettings = Utils.validateSettings(ConfigurationSettings, void 0, treatEmptyAsNotSet);
-      await appServiceUtility.updateConfigurationSettings(customConfigurationSettings);
+    if (dryRun) {
+      const previews = await getPreviews(
+        appService,
+        AppSettings ? parseAppSettings() : void 0,
+        ConnectionStrings ? parseConnectionStrings() : void 0,
+        ConfigurationSettings ? parseConfigurationSettings() : void 0
+      );
+      await reportPreviews(previews);
+    } else {
+      if (AppSettings) {
+        await appServiceUtility.updateAndMonitorAppSettings(parseAppSettings(), null);
+      }
+      if (ConnectionStrings) {
+        await appServiceUtility.updateConnectionStrings(parseConnectionStrings());
+      }
+      if (ConfigurationSettings) {
+        await appServiceUtility.updateConfigurationSettings(parseConfigurationSettings());
+      }
     }
     applicationURL = await appServiceUtility.getApplicationURL();
-    core2.setOutput("webapp-url", applicationURL);
+    core3.setOutput("webapp-url", applicationURL);
   } catch (error) {
     console.log(JSON.stringify(error));
-    core2.setFailed(error);
+    core3.setFailed(error);
   } finally {
-    core2.exportVariable("AZURE_HTTP_USER_AGENT", prefix);
+    core3.exportVariable("AZURE_HTTP_USER_AGENT", prefix);
   }
 }
 main();

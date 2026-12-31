@@ -1,5 +1,5 @@
 # app service settings action
-name: 'Azure App Service Settings for Node20'
+name: 'Configure Azure App Service Settings'
 description: 'Configure Azure Apps with app settings, connection strings and other general configuration settings'
 inputs: 
   app-name: # id of input
@@ -23,6 +23,10 @@ inputs:
     default: 'true'
   treat-empty-as-not-set:
     description: 'Set to true to skip creating/updating settings with empty or blank values. Default is false.'
+    required: false
+    default: 'false'
+  dry-run:
+    description: 'Set to true to only show which settings would be added, changed or left alone, without writing anything to Azure. Shows names, never values. Default is false.'
     required: false
     default: 'false'
 outputs:
