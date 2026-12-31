@@ -28,6 +28,10 @@ jobs:
             - platform: linux
               os: ubuntu-latest
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@v2.24.1
+      with:
+        egress-policy: audit
 
     - name: 'Checking out repo code'
       uses: actions/checkout@v7.0.1

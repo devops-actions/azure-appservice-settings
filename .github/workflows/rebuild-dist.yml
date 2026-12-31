@@ -21,6 +21,11 @@ jobs:
     permissions:
       contents: write
     steps:
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@v2.24.1
+      with:
+        egress-policy: audit
+
     - uses: actions/checkout@v7.0.1
       with:
         ref: ${{ github.event.inputs.branch || github.ref }}
