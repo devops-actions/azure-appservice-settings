@@ -4,6 +4,14 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
 var __commonJS = (cb, mod) => function __require() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
@@ -34,91 +42,53 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
 // node_modules/@actions/core/lib/utils.js
-var require_utils = __commonJS({
-  "node_modules/@actions/core/lib/utils.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.toCommandValue = toCommandValue;
-    exports2.toCommandProperties = toCommandProperties;
-    function toCommandValue(input) {
-      if (input === null || input === void 0) {
-        return "";
-      } else if (typeof input === "string" || input instanceof String) {
-        return input;
-      }
-      return JSON.stringify(input);
-    }
-    function toCommandProperties(annotationProperties) {
-      if (!Object.keys(annotationProperties).length) {
-        return {};
-      }
-      return {
-        title: annotationProperties.title,
-        file: annotationProperties.file,
-        line: annotationProperties.startLine,
-        endLine: annotationProperties.endLine,
-        col: annotationProperties.startColumn,
-        endColumn: annotationProperties.endColumn
-      };
-    }
+function toCommandValue(input) {
+  if (input === null || input === void 0) {
+    return "";
+  } else if (typeof input === "string" || input instanceof String) {
+    return input;
+  }
+  return JSON.stringify(input);
+}
+function toCommandProperties(annotationProperties) {
+  if (!Object.keys(annotationProperties).length) {
+    return {};
+  }
+  return {
+    title: annotationProperties.title,
+    file: annotationProperties.file,
+    line: annotationProperties.startLine,
+    endLine: annotationProperties.endLine,
+    col: annotationProperties.startColumn,
+    endColumn: annotationProperties.endColumn
+  };
+}
+var init_utils = __esm({
+  "node_modules/@actions/core/lib/utils.js"() {
   }
 });
 
 // node_modules/@actions/core/lib/command.js
-var require_command = __commonJS({
-  "node_modules/@actions/core/lib/command.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.issueCommand = issueCommand;
-    exports2.issue = issue;
-    var os = __importStar(require("os"));
-    var utils_1 = require_utils();
-    function issueCommand(command, properties, message) {
-      const cmd = new Command(command, properties, message);
-      process.stdout.write(cmd.toString() + os.EOL);
-    }
-    function issue(name, message = "") {
-      issueCommand(name, {}, message);
-    }
-    var CMD_STRING = "::";
-    var Command = class {
+function issueCommand(command, properties, message) {
+  const cmd = new Command(command, properties, message);
+  process.stdout.write(cmd.toString() + os.EOL);
+}
+function issue(name, message = "") {
+  issueCommand(name, {}, message);
+}
+function escapeData(s) {
+  return toCommandValue(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+}
+function escapeProperty(s) {
+  return toCommandValue(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
+}
+var os, CMD_STRING, Command;
+var init_command = __esm({
+  "node_modules/@actions/core/lib/command.js"() {
+    os = __toESM(require("os"), 1);
+    init_utils();
+    CMD_STRING = "::";
+    Command = class {
       constructor(command, properties, message) {
         if (!command) {
           command = "missing.command";
@@ -150,155 +120,106 @@ var require_command = __commonJS({
         return cmdStr;
       }
     };
-    function escapeData(s) {
-      return (0, utils_1.toCommandValue)(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
-    }
-    function escapeProperty(s) {
-      return (0, utils_1.toCommandValue)(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
-    }
   }
 });
 
 // node_modules/@actions/core/lib/file-command.js
-var require_file_command = __commonJS({
-  "node_modules/@actions/core/lib/file-command.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.issueFileCommand = issueFileCommand;
-    exports2.prepareKeyValueMessage = prepareKeyValueMessage;
-    var crypto2 = __importStar(require("crypto"));
-    var fs = __importStar(require("fs"));
-    var os = __importStar(require("os"));
-    var utils_1 = require_utils();
-    function issueFileCommand(command, message) {
-      const filePath = process.env[`GITHUB_${command}`];
-      if (!filePath) {
-        throw new Error(`Unable to find environment variable for file command ${command}`);
-      }
-      if (!fs.existsSync(filePath)) {
-        throw new Error(`Missing file at path: ${filePath}`);
-      }
-      fs.appendFileSync(filePath, `${(0, utils_1.toCommandValue)(message)}${os.EOL}`, {
-        encoding: "utf8"
-      });
-    }
-    function prepareKeyValueMessage(key, value) {
-      const delimiter = `ghadelimiter_${crypto2.randomUUID()}`;
-      const convertedValue = (0, utils_1.toCommandValue)(value);
-      if (key.includes(delimiter)) {
-        throw new Error(`Unexpected input: name should not contain the delimiter "${delimiter}"`);
-      }
-      if (convertedValue.includes(delimiter)) {
-        throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
-      }
-      return `${key}<<${delimiter}${os.EOL}${convertedValue}${os.EOL}${delimiter}`;
-    }
+function issueFileCommand(command, message) {
+  const filePath = process.env[`GITHUB_${command}`];
+  if (!filePath) {
+    throw new Error(`Unable to find environment variable for file command ${command}`);
+  }
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Missing file at path: ${filePath}`);
+  }
+  fs.appendFileSync(filePath, `${toCommandValue(message)}${os2.EOL}`, {
+    encoding: "utf8"
+  });
+}
+function prepareKeyValueMessage(key, value) {
+  const delimiter3 = `ghadelimiter_${crypto.randomUUID()}`;
+  const convertedValue = toCommandValue(value);
+  if (key.includes(delimiter3)) {
+    throw new Error(`Unexpected input: name should not contain the delimiter "${delimiter3}"`);
+  }
+  if (convertedValue.includes(delimiter3)) {
+    throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter3}"`);
+  }
+  return `${key}<<${delimiter3}${os2.EOL}${convertedValue}${os2.EOL}${delimiter3}`;
+}
+var crypto, fs, os2;
+var init_file_command = __esm({
+  "node_modules/@actions/core/lib/file-command.js"() {
+    crypto = __toESM(require("crypto"), 1);
+    fs = __toESM(require("fs"), 1);
+    os2 = __toESM(require("os"), 1);
+    init_utils();
   }
 });
 
 // node_modules/@actions/http-client/lib/proxy.js
-var require_proxy = __commonJS({
-  "node_modules/@actions/http-client/lib/proxy.js"(exports2) {
-    "use strict";
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.getProxyUrl = getProxyUrl;
-    exports2.checkBypass = checkBypass;
-    function getProxyUrl(reqUrl) {
-      const usingSsl = reqUrl.protocol === "https:";
-      if (checkBypass(reqUrl)) {
-        return void 0;
-      }
-      const proxyVar = (() => {
-        if (usingSsl) {
-          return process.env["https_proxy"] || process.env["HTTPS_PROXY"];
-        } else {
-          return process.env["http_proxy"] || process.env["HTTP_PROXY"];
-        }
-      })();
-      if (proxyVar) {
-        try {
-          return new DecodedURL(proxyVar);
-        } catch (_a) {
-          if (!proxyVar.startsWith("http://") && !proxyVar.startsWith("https://"))
-            return new DecodedURL(`http://${proxyVar}`);
-        }
-      } else {
-        return void 0;
-      }
+function getProxyUrl(reqUrl) {
+  const usingSsl = reqUrl.protocol === "https:";
+  if (checkBypass(reqUrl)) {
+    return void 0;
+  }
+  const proxyVar = (() => {
+    if (usingSsl) {
+      return process.env["https_proxy"] || process.env["HTTPS_PROXY"];
+    } else {
+      return process.env["http_proxy"] || process.env["HTTP_PROXY"];
     }
-    function checkBypass(reqUrl) {
-      if (!reqUrl.hostname) {
-        return false;
-      }
-      const reqHost = reqUrl.hostname;
-      if (isLoopbackAddress(reqHost)) {
-        return true;
-      }
-      const noProxy = process.env["no_proxy"] || process.env["NO_PROXY"] || "";
-      if (!noProxy) {
-        return false;
-      }
-      let reqPort;
-      if (reqUrl.port) {
-        reqPort = Number(reqUrl.port);
-      } else if (reqUrl.protocol === "http:") {
-        reqPort = 80;
-      } else if (reqUrl.protocol === "https:") {
-        reqPort = 443;
-      }
-      const upperReqHosts = [reqUrl.hostname.toUpperCase()];
-      if (typeof reqPort === "number") {
-        upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
-      }
-      for (const upperNoProxyItem of noProxy.split(",").map((x) => x.trim().toUpperCase()).filter((x) => x)) {
-        if (upperNoProxyItem === "*" || upperReqHosts.some((x) => x === upperNoProxyItem || x.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x.endsWith(`${upperNoProxyItem}`))) {
-          return true;
-        }
-      }
-      return false;
+  })();
+  if (proxyVar) {
+    try {
+      return new DecodedURL(proxyVar);
+    } catch (_a) {
+      if (!proxyVar.startsWith("http://") && !proxyVar.startsWith("https://"))
+        return new DecodedURL(`http://${proxyVar}`);
     }
-    function isLoopbackAddress(host) {
-      const hostLower = host.toLowerCase();
-      return hostLower === "localhost" || hostLower.startsWith("127.") || hostLower.startsWith("[::1]") || hostLower.startsWith("[0:0:0:0:0:0:0:1]");
+  } else {
+    return void 0;
+  }
+}
+function checkBypass(reqUrl) {
+  if (!reqUrl.hostname) {
+    return false;
+  }
+  const reqHost = reqUrl.hostname;
+  if (isLoopbackAddress(reqHost)) {
+    return true;
+  }
+  const noProxy = process.env["no_proxy"] || process.env["NO_PROXY"] || "";
+  if (!noProxy) {
+    return false;
+  }
+  let reqPort;
+  if (reqUrl.port) {
+    reqPort = Number(reqUrl.port);
+  } else if (reqUrl.protocol === "http:") {
+    reqPort = 80;
+  } else if (reqUrl.protocol === "https:") {
+    reqPort = 443;
+  }
+  const upperReqHosts = [reqUrl.hostname.toUpperCase()];
+  if (typeof reqPort === "number") {
+    upperReqHosts.push(`${upperReqHosts[0]}:${reqPort}`);
+  }
+  for (const upperNoProxyItem of noProxy.split(",").map((x) => x.trim().toUpperCase()).filter((x) => x)) {
+    if (upperNoProxyItem === "*" || upperReqHosts.some((x) => x === upperNoProxyItem || x.endsWith(`.${upperNoProxyItem}`) || upperNoProxyItem.startsWith(".") && x.endsWith(`${upperNoProxyItem}`))) {
+      return true;
     }
-    var DecodedURL = class extends URL {
+  }
+  return false;
+}
+function isLoopbackAddress(host) {
+  const hostLower = host.toLowerCase();
+  return hostLower === "localhost" || hostLower.startsWith("127.") || hostLower.startsWith("[::1]") || hostLower.startsWith("[0:0:0:0:0:0:0:1]");
+}
+var DecodedURL;
+var init_proxy = __esm({
+  "node_modules/@actions/http-client/lib/proxy.js"() {
+    DecodedURL = class extends URL {
       constructor(url, base) {
         super(url, base);
         this._decodedUsername = decodeURIComponent(super.username);
@@ -320,35 +241,35 @@ var require_tunnel = __commonJS({
     "use strict";
     var net = require("net");
     var tls = require("tls");
-    var http = require("http");
-    var https = require("https");
-    var events = require("events");
+    var http2 = require("http");
+    var https2 = require("https");
+    var events2 = require("events");
     var assert = require("assert");
     var util = require("util");
-    exports2.httpOverHttp = httpOverHttp;
-    exports2.httpsOverHttp = httpsOverHttp;
-    exports2.httpOverHttps = httpOverHttps;
-    exports2.httpsOverHttps = httpsOverHttps;
-    function httpOverHttp(options) {
+    exports2.httpOverHttp = httpOverHttp2;
+    exports2.httpsOverHttp = httpsOverHttp2;
+    exports2.httpOverHttps = httpOverHttps2;
+    exports2.httpsOverHttps = httpsOverHttps2;
+    function httpOverHttp2(options) {
       var agent = new TunnelingAgent(options);
-      agent.request = http.request;
+      agent.request = http2.request;
       return agent;
     }
-    function httpsOverHttp(options) {
+    function httpsOverHttp2(options) {
       var agent = new TunnelingAgent(options);
-      agent.request = http.request;
+      agent.request = http2.request;
       agent.createSocket = createSecureSocket;
       agent.defaultPort = 443;
       return agent;
     }
-    function httpOverHttps(options) {
+    function httpOverHttps2(options) {
       var agent = new TunnelingAgent(options);
-      agent.request = https.request;
+      agent.request = https2.request;
       return agent;
     }
-    function httpsOverHttps(options) {
+    function httpsOverHttps2(options) {
       var agent = new TunnelingAgent(options);
-      agent.request = https.request;
+      agent.request = https2.request;
       agent.createSocket = createSecureSocket;
       agent.defaultPort = 443;
       return agent;
@@ -357,7 +278,7 @@ var require_tunnel = __commonJS({
       var self2 = this;
       self2.options = options || {};
       self2.proxyOptions = self2.options.proxy || {};
-      self2.maxSockets = self2.options.maxSockets || http.Agent.defaultMaxSockets;
+      self2.maxSockets = self2.options.maxSockets || http2.Agent.defaultMaxSockets;
       self2.requests = [];
       self2.sockets = [];
       self2.on("free", function onFree(socket, host, port, localAddress) {
@@ -374,7 +295,7 @@ var require_tunnel = __commonJS({
         self2.removeSocket(socket);
       });
     }
-    util.inherits(TunnelingAgent, events.EventEmitter);
+    util.inherits(TunnelingAgent, events2.EventEmitter);
     TunnelingAgent.prototype.addRequest = function addRequest(req, host, port, localAddress) {
       var self2 = this;
       var options = mergeOptions({ request: req }, self2.options, toOptions(host, port, localAddress));
@@ -417,7 +338,7 @@ var require_tunnel = __commonJS({
         connectOptions.headers = connectOptions.headers || {};
         connectOptions.headers["Proxy-Authorization"] = "Basic " + new Buffer(connectOptions.proxyAuth).toString("base64");
       }
-      debug("making CONNECT request");
+      debug2("making CONNECT request");
       var connectReq = self2.request(connectOptions);
       connectReq.useChunkedEncodingByDefault = false;
       connectReq.once("response", onResponse);
@@ -437,40 +358,40 @@ var require_tunnel = __commonJS({
         connectReq.removeAllListeners();
         socket.removeAllListeners();
         if (res.statusCode !== 200) {
-          debug(
+          debug2(
             "tunneling socket could not be established, statusCode=%d",
             res.statusCode
           );
           socket.destroy();
-          var error = new Error("tunneling socket could not be established, statusCode=" + res.statusCode);
-          error.code = "ECONNRESET";
-          options.request.emit("error", error);
+          var error2 = new Error("tunneling socket could not be established, statusCode=" + res.statusCode);
+          error2.code = "ECONNRESET";
+          options.request.emit("error", error2);
           self2.removeSocket(placeholder);
           return;
         }
         if (head.length > 0) {
-          debug("got illegal response body from proxy");
+          debug2("got illegal response body from proxy");
           socket.destroy();
-          var error = new Error("got illegal response body from proxy");
-          error.code = "ECONNRESET";
-          options.request.emit("error", error);
+          var error2 = new Error("got illegal response body from proxy");
+          error2.code = "ECONNRESET";
+          options.request.emit("error", error2);
           self2.removeSocket(placeholder);
           return;
         }
-        debug("tunneling connection has established");
+        debug2("tunneling connection has established");
         self2.sockets[self2.sockets.indexOf(placeholder)] = socket;
         return cb(socket);
       }
       function onError(cause) {
         connectReq.removeAllListeners();
-        debug(
+        debug2(
           "tunneling socket could not be established, cause=%s\n",
           cause.message,
           cause.stack
         );
-        var error = new Error("tunneling socket could not be established, cause=" + cause.message);
-        error.code = "ECONNRESET";
-        options.request.emit("error", error);
+        var error2 = new Error("tunneling socket could not be established, cause=" + cause.message);
+        error2.code = "ECONNRESET";
+        options.request.emit("error", error2);
         self2.removeSocket(placeholder);
       }
     };
@@ -525,9 +446,9 @@ var require_tunnel = __commonJS({
       }
       return target;
     }
-    var debug;
+    var debug2;
     if (process.env.NODE_DEBUG && /\btunnel\b/.test(process.env.NODE_DEBUG)) {
-      debug = function() {
+      debug2 = function() {
         var args = Array.prototype.slice.call(arguments);
         if (typeof args[0] === "string") {
           args[0] = "TUNNEL: " + args[0];
@@ -537,10 +458,10 @@ var require_tunnel = __commonJS({
         console.error.apply(console, args);
       };
     } else {
-      debug = function() {
+      debug2 = function() {
       };
     }
-    exports2.debug = debug;
+    exports2.debug = debug2;
   }
 });
 
@@ -1353,14 +1274,14 @@ var require_util = __commonJS({
         }
         const port = url.port != null ? url.port : url.protocol === "https:" ? 443 : 80;
         let origin = url.origin != null ? url.origin : `${url.protocol || ""}//${url.hostname || ""}:${port}`;
-        let path = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
+        let path6 = url.path != null ? url.path : `${url.pathname || ""}${url.search || ""}`;
         if (origin[origin.length - 1] === "/") {
           origin = origin.slice(0, origin.length - 1);
         }
-        if (path && path[0] !== "/") {
-          path = `/${path}`;
+        if (path6 && path6[0] !== "/") {
+          path6 = `/${path6}`;
         }
-        return new URL(`${origin}${path}`);
+        return new URL(`${origin}${path6}`);
       }
       if (!isHttpOrHttpsPrefixed(url.origin || url.protocol)) {
         throw new InvalidArgumentError("Invalid URL protocol: the URL must start with `http:` or `https:`.");
@@ -1799,52 +1720,52 @@ var require_diagnostics = __commonJS({
       diagnosticsChannel.channel("undici:client:connectError").subscribe((evt) => {
         const {
           connectParams: { version, protocol, port, host },
-          error
+          error: error2
         } = evt;
         debuglog(
           "connection to %s using %s%s errored - %s",
           `${host}${port ? `:${port}` : ""}`,
           protocol,
           version,
-          error.message
+          error2.message
         );
       });
       diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
         const {
-          request: { method, path, origin }
+          request: { method, path: path6, origin }
         } = evt;
-        debuglog("sending request to %s %s/%s", method, origin, path);
+        debuglog("sending request to %s %s/%s", method, origin, path6);
       });
       diagnosticsChannel.channel("undici:request:headers").subscribe((evt) => {
         const {
-          request: { method, path, origin },
+          request: { method, path: path6, origin },
           response: { statusCode }
         } = evt;
         debuglog(
           "received response to %s %s/%s - HTTP %d",
           method,
           origin,
-          path,
+          path6,
           statusCode
         );
       });
       diagnosticsChannel.channel("undici:request:trailers").subscribe((evt) => {
         const {
-          request: { method, path, origin }
+          request: { method, path: path6, origin }
         } = evt;
-        debuglog("trailers received from %s %s/%s", method, origin, path);
+        debuglog("trailers received from %s %s/%s", method, origin, path6);
       });
       diagnosticsChannel.channel("undici:request:error").subscribe((evt) => {
         const {
-          request: { method, path, origin },
-          error
+          request: { method, path: path6, origin },
+          error: error2
         } = evt;
         debuglog(
           "request to %s %s/%s errored - %s",
           method,
           origin,
-          path,
-          error.message
+          path6,
+          error2.message
         );
       });
       isClientSet = true;
@@ -1879,7 +1800,7 @@ var require_diagnostics = __commonJS({
         diagnosticsChannel.channel("undici:client:connectError").subscribe((evt) => {
           const {
             connectParams: { version, protocol, port, host },
-            error
+            error: error2
           } = evt;
           debuglog(
             "connection to %s%s using %s%s errored - %s",
@@ -1887,14 +1808,14 @@ var require_diagnostics = __commonJS({
             port ? `:${port}` : "",
             protocol,
             version,
-            error.message
+            error2.message
           );
         });
         diagnosticsChannel.channel("undici:client:sendHeaders").subscribe((evt) => {
           const {
-            request: { method, path, origin }
+            request: { method, path: path6, origin }
           } = evt;
-          debuglog("sending request to %s %s/%s", method, origin, path);
+          debuglog("sending request to %s %s/%s", method, origin, path6);
         });
       }
       diagnosticsChannel.channel("undici:websocket:open").subscribe((evt) => {
@@ -1957,7 +1878,7 @@ var require_request = __commonJS({
     var kHandler = /* @__PURE__ */ Symbol("handler");
     var Request = class {
       constructor(origin, {
-        path,
+        path: path6,
         method,
         body,
         headers,
@@ -1972,11 +1893,11 @@ var require_request = __commonJS({
         expectContinue,
         servername
       }, handler) {
-        if (typeof path !== "string") {
+        if (typeof path6 !== "string") {
           throw new InvalidArgumentError("path must be a string");
-        } else if (path[0] !== "/" && !(path.startsWith("http://") || path.startsWith("https://")) && method !== "CONNECT") {
+        } else if (path6[0] !== "/" && !(path6.startsWith("http://") || path6.startsWith("https://")) && method !== "CONNECT") {
           throw new InvalidArgumentError("path must be an absolute URL or start with a slash");
-        } else if (invalidPathRegex.test(path)) {
+        } else if (invalidPathRegex.test(path6)) {
           throw new InvalidArgumentError("invalid request path");
         }
         if (typeof method !== "string") {
@@ -2042,7 +1963,7 @@ var require_request = __commonJS({
         this.completed = false;
         this.aborted = false;
         this.upgrade = upgrade || null;
-        this.path = query ? buildURL(path, query) : path;
+        this.path = query ? buildURL(path6, query) : path6;
         this.origin = origin;
         this.idempotent = idempotent == null ? method === "HEAD" || method === "GET" : idempotent;
         this.blocking = blocking == null ? false : blocking;
@@ -2178,11 +2099,11 @@ var require_request = __commonJS({
       /**
        * @param {Error} error
        */
-      onUpgradeError(error) {
+      onUpgradeError(error2) {
         assert(!this.aborted);
         assert(this.completed);
         if (channels.error.hasSubscribers) {
-          channels.error.publish({ request: this, error });
+          channels.error.publish({ request: this, error: error2 });
         }
       }
       /**
@@ -2213,16 +2134,16 @@ var require_request = __commonJS({
           this.onError(err);
         }
       }
-      onError(error) {
+      onError(error2) {
         this.onFinally();
         if (channels.error.hasSubscribers) {
-          channels.error.publish({ request: this, error });
+          channels.error.publish({ request: this, error: error2 });
         }
         if (this.aborted) {
           return;
         }
         this.aborted = true;
-        return this[kHandler].onError(error);
+        return this[kHandler].onError(error2);
       }
       onFinally() {
         if (this.errorHandler) {
@@ -2328,8 +2249,8 @@ var require_request = __commonJS({
 var require_dispatcher = __commonJS({
   "node_modules/undici/lib/dispatcher/dispatcher.js"(exports2, module2) {
     "use strict";
-    var EventEmitter = require("node:events");
-    var Dispatcher = class extends EventEmitter {
+    var EventEmitter2 = require("node:events");
+    var Dispatcher = class extends EventEmitter2 {
       dispatch() {
         throw new Error("not implemented");
       }
@@ -2439,9 +2360,9 @@ var require_dispatcher_base = __commonJS({
       }
       close(callback) {
         if (callback === void 0) {
-          return new Promise((resolve, reject) => {
+          return new Promise((resolve2, reject) => {
             this.close((err, data) => {
-              return err ? reject(err) : resolve(data);
+              return err ? reject(err) : resolve2(data);
             });
           });
         }
@@ -2479,12 +2400,12 @@ var require_dispatcher_base = __commonJS({
           err = null;
         }
         if (callback === void 0) {
-          return new Promise((resolve, reject) => {
+          return new Promise((resolve2, reject) => {
             this.destroy(err, (err2, data) => {
               return err2 ? (
                 /* istanbul ignore next: should never error */
                 reject(err2)
-              ) : resolve(data);
+              ) : resolve2(data);
             });
           });
         }
@@ -2968,7 +2889,7 @@ var require_connect = __commonJS({
 });
 
 // node_modules/undici/lib/llhttp/utils.js
-var require_utils2 = __commonJS({
+var require_utils = __commonJS({
   "node_modules/undici/lib/llhttp/utils.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -2993,7 +2914,7 @@ var require_constants2 = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.SPECIAL_HEADERS = exports2.HEADER_STATE = exports2.MINOR = exports2.MAJOR = exports2.CONNECTION_TOKEN_CHARS = exports2.HEADER_CHARS = exports2.TOKEN = exports2.STRICT_TOKEN = exports2.HEX = exports2.URL_CHAR = exports2.STRICT_URL_CHAR = exports2.USERINFO_CHARS = exports2.MARK = exports2.ALPHANUM = exports2.NUM = exports2.HEX_MAP = exports2.NUM_MAP = exports2.ALPHA = exports2.FINISH = exports2.H_METHOD_MAP = exports2.METHOD_MAP = exports2.METHODS_RTSP = exports2.METHODS_ICE = exports2.METHODS_HTTP = exports2.METHODS = exports2.LENIENT_FLAGS = exports2.FLAGS = exports2.TYPE = exports2.ERROR = void 0;
-    var utils_1 = require_utils2();
+    var utils_1 = require_utils();
     var ERROR;
     (function(ERROR2) {
       ERROR2[ERROR2["OK"] = 0] = "OK";
@@ -4366,11 +4287,11 @@ var require_util2 = __commonJS({
     var { isUint8Array } = require("node:util/types");
     var { webidl } = require_webidl();
     var supportedHashes = [];
-    var crypto2;
+    var crypto3;
     try {
-      crypto2 = require("node:crypto");
+      crypto3 = require("node:crypto");
       const possibleRelevantHashes = ["sha256", "sha384", "sha512"];
-      supportedHashes = crypto2.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
+      supportedHashes = crypto3.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
     } catch {
     }
     function responseURL(response) {
@@ -4643,7 +4564,7 @@ var require_util2 = __commonJS({
       }
     }
     function bytesMatch(bytes, metadataList) {
-      if (crypto2 === void 0) {
+      if (crypto3 === void 0) {
         return true;
       }
       const parsedMetadata = parseMetadata(metadataList);
@@ -4658,7 +4579,7 @@ var require_util2 = __commonJS({
       for (const item of metadata) {
         const algorithm = item.algo;
         const expectedValue = item.hash;
-        let actualValue = crypto2.createHash(algorithm).update(bytes).digest("base64");
+        let actualValue = crypto3.createHash(algorithm).update(bytes).digest("base64");
         if (actualValue[actualValue.length - 1] === "=") {
           if (actualValue[actualValue.length - 2] === "=") {
             actualValue = actualValue.slice(0, -2);
@@ -4751,8 +4672,8 @@ var require_util2 = __commonJS({
     function createDeferredPromise() {
       let res;
       let rej;
-      const promise = new Promise((resolve, reject) => {
-        res = resolve;
+      const promise = new Promise((resolve2, reject) => {
+        res = resolve2;
         rej = reject;
       });
       return { promise, resolve: res, reject: rej };
@@ -5722,8 +5643,8 @@ var require_body = __commonJS({
     var { multipartFormDataParser } = require_formdata_parser();
     var random;
     try {
-      const crypto2 = require("node:crypto");
-      random = (max) => crypto2.randomInt(0, max);
+      const crypto3 = require("node:crypto");
+      random = (max) => crypto3.randomInt(0, max);
     } catch {
       random = (max) => Math.floor(Math.random(max));
     }
@@ -5968,7 +5889,7 @@ Content-Type: ${value.type || "application/octet-stream"}\r
       }
       throwIfAborted(object[kState]);
       const promise = createDeferredPromise();
-      const errorSteps = (error) => promise.reject(error);
+      const errorSteps = (error2) => promise.reject(error2);
       const successSteps = (data) => {
         try {
           promise.resolve(convertBytesToJSValue(data));
@@ -6064,7 +5985,7 @@ var require_client_h1 = __commonJS({
       kResume,
       kHTTPContext
     } = require_symbols();
-    var constants = require_constants2();
+    var constants3 = require_constants2();
     var EMPTY_BUF = Buffer.alloc(0);
     var FastBuffer = Buffer[Symbol.species];
     var addListener = util.addListener;
@@ -6139,7 +6060,7 @@ var require_client_h1 = __commonJS({
       constructor(client, socket, { exports: exports3 }) {
         assert(Number.isFinite(client[kMaxHeadersSize]) && client[kMaxHeadersSize] > 0);
         this.llhttp = exports3;
-        this.ptr = this.llhttp.llhttp_alloc(constants.TYPE.RESPONSE);
+        this.ptr = this.llhttp.llhttp_alloc(constants3.TYPE.RESPONSE);
         this.client = client;
         this.socket = socket;
         this.timeout = null;
@@ -6234,11 +6155,11 @@ var require_client_h1 = __commonJS({
             currentBufferRef = null;
           }
           const offset = llhttp.llhttp_get_error_pos(this.ptr) - currentBufferPtr;
-          if (ret !== constants.ERROR.OK) {
+          if (ret !== constants3.ERROR.OK) {
             const body = data.subarray(offset);
-            if (ret === constants.ERROR.PAUSED_UPGRADE) {
+            if (ret === constants3.ERROR.PAUSED_UPGRADE) {
               this.onUpgrade(body);
-            } else if (ret === constants.ERROR.PAUSED) {
+            } else if (ret === constants3.ERROR.PAUSED) {
               this.paused = true;
               socket.unshift(body);
             } else {
@@ -6252,8 +6173,20 @@ var require_client_h1 = __commonJS({
       finish() {
         assert(currentParser === null);
         assert(this.ptr != null);
-        assert(!this.paused);
         const { llhttp } = this;
+        if (this.paused) {
+          let data;
+          do {
+            llhttp.llhttp_resume(this.ptr);
+            this.paused = false;
+            data = this.socket.read() || EMPTY_BUF;
+            this.execute(data);
+          } while (this.paused && data.length > 0);
+          if (this.paused) {
+            llhttp.llhttp_resume(this.ptr);
+            this.paused = false;
+          }
+        }
         let ret;
         try {
           currentParser = this;
@@ -6261,10 +6194,10 @@ var require_client_h1 = __commonJS({
         } finally {
           currentParser = null;
         }
-        if (ret === constants.ERROR.OK) {
+        if (ret === constants3.ERROR.OK) {
           return null;
         }
-        if (ret === constants.ERROR.PAUSED || ret === constants.ERROR.PAUSED_UPGRADE) {
+        if (ret === constants3.ERROR.PAUSED || ret === constants3.ERROR.PAUSED_UPGRADE) {
           this.paused = true;
           return null;
         }
@@ -6281,7 +6214,7 @@ var require_client_h1 = __commonJS({
           const len = new Uint8Array(llhttp.memory.buffer, ptr).indexOf(0);
           message = "Response does not match the HTTP/1.1 protocol (" + Buffer.from(llhttp.memory.buffer, ptr, len).toString() + ")";
         }
-        return new HTTPParserError(message, constants.ERROR[ret], data);
+        return new HTTPParserError(message, constants3.ERROR[ret], data);
       }
       destroy() {
         assert(this.ptr != null);
@@ -6375,9 +6308,9 @@ var require_client_h1 = __commonJS({
         client.emit("disconnect", client[kUrl], [client], new InformationalError("upgrade"));
         try {
           request.onUpgrade(statusCode, headers, socket, statusText);
-        } catch (error) {
-          util.errorRequest(client, request, error);
-          util.destroy(socket, error);
+        } catch (error2) {
+          util.errorRequest(client, request, error2);
+          util.destroy(socket, error2);
         }
         client[kResume]();
       }
@@ -6461,7 +6394,7 @@ var require_client_h1 = __commonJS({
           socket[kBlocking] = false;
           client[kResume]();
         }
-        return pause ? constants.ERROR.PAUSED : 0;
+        return pause ? constants3.ERROR.PAUSED : 0;
       }
       onBody(buf) {
         const { client, socket, statusCode, maxResponseSize } = this;
@@ -6483,7 +6416,7 @@ var require_client_h1 = __commonJS({
         }
         this.bytesRead += buf.length;
         if (request.onData(buf) === false) {
-          return constants.ERROR.PAUSED;
+          return constants3.ERROR.PAUSED;
         }
       }
       onMessageComplete() {
@@ -6519,13 +6452,13 @@ var require_client_h1 = __commonJS({
         if (socket[kWriting]) {
           assert(client[kRunning] === 0);
           util.destroy(socket, new InformationalError("reset"));
-          return constants.ERROR.PAUSED;
+          return constants3.ERROR.PAUSED;
         } else if (!shouldKeepAlive) {
           util.destroy(socket, new InformationalError("reset"));
-          return constants.ERROR.PAUSED;
+          return constants3.ERROR.PAUSED;
         } else if (socket[kReset] && client[kRunning] === 0) {
           util.destroy(socket, new InformationalError("reset"));
-          return constants.ERROR.PAUSED;
+          return constants3.ERROR.PAUSED;
         } else if (client[kPipelining] == null || client[kPipelining] === 1) {
           setImmediate(() => client[kResume]());
         } else {
@@ -6735,7 +6668,7 @@ var require_client_h1 = __commonJS({
       return method !== "GET" && method !== "HEAD" && method !== "OPTIONS" && method !== "TRACE" && method !== "CONNECT";
     }
     function writeH1(client, request) {
-      const { method, path, host, upgrade, blocking, reset } = request;
+      const { method, path: path6, host, upgrade, blocking, reset } = request;
       let { body, headers, contentLength } = request;
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH" || method === "QUERY" || method === "PROPFIND" || method === "PROPPATCH";
       if (util.isFormDataLike(body)) {
@@ -6779,7 +6712,7 @@ var require_client_h1 = __commonJS({
       }
       const socket = client[kSocket];
       clearIdleSocketValidation(socket);
-      const abort = (error) => {
+      const abort = (error2) => {
         if (request.aborted) {
           return;
         }
@@ -6789,7 +6722,7 @@ var require_client_h1 = __commonJS({
           }
           return;
         }
-        util.errorRequest(client, request, error || new RequestAbortedError());
+        util.errorRequest(client, request, error2 || new RequestAbortedError());
         util.destroy(body);
         util.destroy(socket, new InformationalError("aborted"));
       };
@@ -6816,7 +6749,7 @@ var require_client_h1 = __commonJS({
       if (blocking) {
         socket[kBlocking] = true;
       }
-      let header = `${method} ${path} HTTP/1.1\r
+      let header = `${method} ${path6} HTTP/1.1\r
 `;
       if (typeof host === "string") {
         header += `host: ${host}\r
@@ -7003,12 +6936,12 @@ upgrade: ${upgrade}\r
           cb();
         }
       }
-      const waitForDrain = () => new Promise((resolve, reject) => {
+      const waitForDrain = () => new Promise((resolve2, reject) => {
         assert(callback === null);
         if (socket[kError]) {
           reject(socket[kError]);
         } else {
-          callback = resolve;
+          callback = resolve2;
         }
       });
       socket.on("close", onDrain).on("drain", onDrain);
@@ -7345,7 +7278,7 @@ var require_client_h2 = __commonJS({
     }
     function writeH2(client, request) {
       const session = client[kHTTP2Session];
-      const { method, path, host, upgrade, expectContinue, signal, headers: reqHeaders } = request;
+      const { method, path: path6, host, upgrade, expectContinue, signal, headers: reqHeaders } = request;
       let { body } = request;
       if (upgrade) {
         util.errorRequest(client, request, new Error("Upgrade not supported for H2"));
@@ -7371,22 +7304,22 @@ var require_client_h2 = __commonJS({
       const { hostname, port } = client[kUrl];
       headers[HTTP2_HEADER_AUTHORITY] = host || `${hostname}${port ? `:${port}` : ""}`;
       headers[HTTP2_HEADER_METHOD] = method;
-      const abort = (error) => {
+      const abort = (error2) => {
         if (request.aborted) {
           return;
         }
         if (request.completed) {
           if (method === "CONNECT" && stream != null) {
-            util.destroy(stream, error || new RequestAbortedError());
+            util.destroy(stream, error2 || new RequestAbortedError());
           }
           return;
         }
-        error = error || new RequestAbortedError();
-        util.errorRequest(client, request, error);
+        error2 = error2 || new RequestAbortedError();
+        util.errorRequest(client, request, error2);
         if (stream != null) {
-          util.destroy(stream, error);
+          util.destroy(stream, error2);
         }
-        util.destroy(body, error);
+        util.destroy(body, error2);
         client[kQueue][client[kRunningIdx]++] = null;
         client[kResume]();
       };
@@ -7407,17 +7340,17 @@ var require_client_h2 = __commonJS({
           stream.off(errorMonitor, onUpgradeError);
           request.onUpgradeResponse(Number(headers2[HTTP2_HEADER_STATUS]), headers2, parseH2ResponseHeaders);
         };
-        const onUpgradeError = (error) => {
+        const onUpgradeError = (error2) => {
           upgradeResponseFinished = true;
           stream.off("response", onResponse);
-          request.onUpgradeError(error);
+          request.onUpgradeError(error2);
         };
         const onReady = () => {
           try {
             request.onUpgrade(null, null, stream);
-          } catch (error) {
+          } catch (error2) {
             stream.off("response", onResponse);
-            abort(error);
+            abort(error2);
             return;
           }
           if (request.aborted) {
@@ -7442,7 +7375,7 @@ var require_client_h2 = __commonJS({
         });
         return true;
       }
-      headers[HTTP2_HEADER_PATH] = path;
+      headers[HTTP2_HEADER_PATH] = path6;
       headers[HTTP2_HEADER_SCHEME] = "https";
       const expectsPayload = method === "PUT" || method === "POST" || method === "PATCH";
       if (body && typeof body.read === "function") {
@@ -7619,8 +7552,8 @@ var require_client_h2 = __commonJS({
         }
         request.onRequestSent();
         client[kResume]();
-      } catch (error) {
-        abort(error);
+      } catch (error2) {
+        abort(error2);
       }
     }
     function writeStream(abort, socket, expectsPayload, h2stream, body, client, request, contentLength) {
@@ -7678,12 +7611,12 @@ var require_client_h2 = __commonJS({
           cb();
         }
       }
-      const waitForDrain = () => new Promise((resolve, reject) => {
+      const waitForDrain = () => new Promise((resolve2, reject) => {
         assert(callback === null);
         if (socket[kError]) {
           reject(socket[kError]);
         } else {
-          callback = resolve;
+          callback = resolve2;
         }
       });
       h2stream.on("close", onDrain).on("drain", onDrain);
@@ -7775,8 +7708,8 @@ var require_redirect_handler = __commonJS({
       onUpgrade(statusCode, headers, socket) {
         this.handler.onUpgrade(statusCode, headers, socket);
       }
-      onError(error) {
-        this.handler.onError(error);
+      onError(error2) {
+        this.handler.onError(error2);
       }
       onHeaders(statusCode, headers, resume, statusText) {
         this.location = this.history.length >= this.maxRedirections || util.isDisturbed(this.opts.body) ? null : parseLocation(statusCode, headers);
@@ -7795,9 +7728,13 @@ var require_redirect_handler = __commonJS({
           return this.handler.onHeaders(statusCode, headers, resume, statusText);
         }
         const { origin, pathname, search } = util.parseURL(new URL(this.location, this.opts.origin && new URL(this.opts.path, this.opts.origin)));
-        const path = search ? `${pathname}${search}` : pathname;
-        this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, this.opts.origin !== origin);
-        this.opts.path = path;
+        const path6 = search ? `${pathname}${search}` : pathname;
+        const crossOrigin = !this.opts.origin || new URL(this.opts.origin).origin !== origin;
+        this.opts.headers = cleanRequestHeaders(this.opts.headers, statusCode === 303, crossOrigin);
+        this.opts.path = path6;
+        if (crossOrigin && this.opts.servername != null) {
+          this.opts.servername = null;
+        }
         this.opts.origin = origin;
         this.opts.maxRedirections = 0;
         this.opts.query = null;
@@ -7901,7 +7838,7 @@ var require_client = __commonJS({
     "use strict";
     var assert = require("node:assert");
     var net = require("node:net");
-    var http = require("node:http");
+    var http2 = require("node:http");
     var util = require_util();
     var { channels } = require_diagnostics();
     var Request = require_request();
@@ -8090,7 +8027,7 @@ var require_client = __commonJS({
         this[kUrl] = util.parseOrigin(url);
         this[kConnector] = connect2;
         this[kPipelining] = pipelining != null ? pipelining : 1;
-        this[kMaxHeadersSize] = maxHeaderSize || http.maxHeaderSize;
+        this[kMaxHeadersSize] = maxHeaderSize || http2.maxHeaderSize;
         this[kKeepAliveDefaultTimeout] = keepAliveTimeout == null ? 4e3 : keepAliveTimeout;
         this[kKeepAliveMaxTimeout] = keepAliveMaxTimeout == null ? 6e5 : keepAliveMaxTimeout;
         this[kKeepAliveTimeoutThreshold] = keepAliveTimeoutThreshold == null ? 2e3 : keepAliveTimeoutThreshold;
@@ -8162,16 +8099,16 @@ var require_client = __commonJS({
         return this[kNeedDrain] < 2;
       }
       async [kClose]() {
-        return new Promise((resolve) => {
+        return new Promise((resolve2) => {
           if (this[kSize]) {
-            this[kClosedResolve] = resolve;
+            this[kClosedResolve] = resolve2;
           } else {
-            resolve(null);
+            resolve2(null);
           }
         });
       }
       async [kDestroy](err) {
-        return new Promise((resolve) => {
+        return new Promise((resolve2) => {
           const requests = this[kQueue].splice(this[kPendingIdx]);
           for (let i = 0; i < requests.length; i++) {
             const request = requests[i];
@@ -8182,7 +8119,7 @@ var require_client = __commonJS({
               this[kClosedResolve]();
               this[kClosedResolve] = null;
             }
-            resolve(null);
+            resolve2(null);
           };
           if (this[kHTTPContext]) {
             this[kHTTPContext].destroy(err, callback);
@@ -8233,7 +8170,7 @@ var require_client = __commonJS({
         });
       }
       try {
-        const socket = await new Promise((resolve, reject) => {
+        const socket = await new Promise((resolve2, reject) => {
           client[kConnector]({
             host,
             hostname,
@@ -8245,7 +8182,7 @@ var require_client = __commonJS({
             if (err) {
               reject(err);
             } else {
-              resolve(socket2);
+              resolve2(socket2);
             }
           });
         });
@@ -8581,8 +8518,8 @@ var require_pool_base = __commonJS({
         if (this[kQueue].isEmpty()) {
           await Promise.all(this[kClients].map((c) => c.close()));
         } else {
-          await new Promise((resolve) => {
-            this[kClosedResolve] = resolve;
+          await new Promise((resolve2) => {
+            this[kClosedResolve] = resolve2;
           });
         }
       }
@@ -8706,7 +8643,7 @@ var require_pool = __commonJS({
         this[kOptions] = { ...util.deepClone(options), connect, allowH2 };
         this[kOptions].interceptors = options.interceptors ? { ...options.interceptors } : void 0;
         this[kFactory] = factory;
-        this.on("connectionError", (origin2, targets, error) => {
+        this.on("connectionError", (origin2, targets, error2) => {
           for (const target of targets) {
             const idx = this[kClients].indexOf(target);
             if (idx !== -1) {
@@ -8897,7 +8834,7 @@ var require_agent = __commonJS({
     function defaultFactory(origin, opts) {
       return opts && opts.connections === 1 ? new Client(origin, opts) : new Pool(origin, opts);
     }
-    var Agent = class extends DispatcherBase {
+    var Agent3 = class extends DispatcherBase {
       constructor({ factory = defaultFactory, maxRedirections = 0, connect, tls, ...options } = {}) {
         if (typeof factory !== "function") {
           throw new InvalidArgumentError("factory must be a function.");
@@ -8972,7 +8909,7 @@ var require_agent = __commonJS({
         await Promise.all(destroyPromises);
       }
     };
-    module2.exports = Agent;
+    module2.exports = Agent3;
   }
 });
 
@@ -8982,7 +8919,7 @@ var require_proxy_agent = __commonJS({
     "use strict";
     var { kProxy, kClose, kDestroy, kDispatch, kInterceptors } = require_symbols();
     var { URL: URL2 } = require("node:url");
-    var Agent = require_agent();
+    var Agent3 = require_agent();
     var Pool = require_pool();
     var DispatcherBase = require_dispatcher_base();
     var { InvalidArgumentError, RequestAbortedError, SecureProxyConnectionError } = require_errors();
@@ -9036,10 +8973,10 @@ var require_proxy_agent = __commonJS({
         };
         const {
           origin,
-          path = "/",
+          path: path6 = "/",
           headers = {}
         } = opts;
-        opts.path = origin + path;
+        opts.path = origin + path6;
         if (!("host" in headers) && !("Host" in headers)) {
           const { host } = new URL2(origin);
           headers.host = host;
@@ -9054,7 +8991,7 @@ var require_proxy_agent = __commonJS({
         return this.#client.destroy(err);
       }
     };
-    var ProxyAgent = class extends DispatcherBase {
+    var ProxyAgent2 = class extends DispatcherBase {
       constructor(opts) {
         super();
         if (!opts || typeof opts === "object" && !(opts instanceof URL2) && !opts.uri) {
@@ -9071,7 +9008,7 @@ var require_proxy_agent = __commonJS({
         this[kInterceptors] = opts.interceptors?.ProxyAgent && Array.isArray(opts.interceptors.ProxyAgent) ? opts.interceptors.ProxyAgent : [];
         this[kRequestTls] = opts.requestTls;
         this[kProxyTls] = opts.proxyTls;
-        this[kProxyHeaders] = opts.headers || {};
+        this[kProxyHeaders] = { ...opts.headers };
         this[kTunnelProxy] = proxyTunnel;
         if (opts.auth && opts.token) {
           throw new InvalidArgumentError("opts.auth cannot be used in combination with opts.token");
@@ -9097,7 +9034,7 @@ var require_proxy_agent = __commonJS({
           return agentFactory(origin2, options);
         };
         this[kClient] = clientFactory(url, { connect });
-        this[kAgent] = new Agent({
+        this[kAgent] = new Agent3({
           ...opts,
           factory,
           connect: async (opts2, callback) => {
@@ -9195,7 +9132,7 @@ var require_proxy_agent = __commonJS({
         throw new InvalidArgumentError("Proxy-Authorization should be sent in ProxyAgent constructor");
       }
     }
-    module2.exports = ProxyAgent;
+    module2.exports = ProxyAgent2;
   }
 });
 
@@ -9205,8 +9142,8 @@ var require_env_http_proxy_agent = __commonJS({
     "use strict";
     var DispatcherBase = require_dispatcher_base();
     var { kClose, kDestroy, kClosed, kDestroyed, kDispatch, kNoProxyAgent, kHttpProxyAgent, kHttpsProxyAgent } = require_symbols();
-    var ProxyAgent = require_proxy_agent();
-    var Agent = require_agent();
+    var ProxyAgent2 = require_proxy_agent();
+    var Agent3 = require_agent();
     var DEFAULT_PORTS = {
       "http:": 80,
       "https:": 443
@@ -9226,16 +9163,22 @@ var require_env_http_proxy_agent = __commonJS({
           });
         }
         const { httpProxy, httpsProxy, noProxy, ...agentOpts } = opts;
-        this[kNoProxyAgent] = new Agent(agentOpts);
+        const { connect, tls, requestTls } = agentOpts;
+        const connectOpts = typeof connect === "function" ? void 0 : connect;
+        const tlsOpts = typeof tls === "object" ? tls : void 0;
+        this[kNoProxyAgent] = new Agent3(
+          requestTls && typeof connect !== "function" ? { ...agentOpts, connect: { ...requestTls, ...connect } } : agentOpts
+        );
+        const proxyOpts = connectOpts || tlsOpts ? { ...agentOpts, requestTls: { ...tlsOpts, ...requestTls, ...connectOpts } } : agentOpts;
         const HTTP_PROXY = httpProxy ?? process.env.http_proxy ?? process.env.HTTP_PROXY;
         if (HTTP_PROXY) {
-          this[kHttpProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTP_PROXY });
+          this[kHttpProxyAgent] = new ProxyAgent2({ ...proxyOpts, uri: HTTP_PROXY });
         } else {
           this[kHttpProxyAgent] = this[kNoProxyAgent];
         }
         const HTTPS_PROXY = httpsProxy ?? process.env.https_proxy ?? process.env.HTTPS_PROXY;
         if (HTTPS_PROXY) {
-          this[kHttpsProxyAgent] = new ProxyAgent({ ...agentOpts, uri: HTTPS_PROXY });
+          this[kHttpsProxyAgent] = new ProxyAgent2({ ...proxyOpts, uri: HTTPS_PROXY });
         } else {
           this[kHttpsProxyAgent] = this[kHttpProxyAgent];
         }
@@ -9851,7 +9794,7 @@ var require_readable = __commonJS({
         if (this._readableState.closeEmitted) {
           return null;
         }
-        return await new Promise((resolve, reject) => {
+        return await new Promise((resolve2, reject) => {
           if (this[kContentLength] > limit) {
             this.destroy(new AbortError());
           }
@@ -9864,7 +9807,7 @@ var require_readable = __commonJS({
             if (signal?.aborted) {
               reject(signal.reason ?? new AbortError());
             } else {
-              resolve(null);
+              resolve2(null);
             }
           }).on("error", noop).on("data", function(chunk) {
             limit -= chunk.length;
@@ -9883,7 +9826,7 @@ var require_readable = __commonJS({
     }
     async function consume(stream, type) {
       assert(!stream[kConsume]);
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve2, reject) => {
         if (isUnusable(stream)) {
           const rState = stream._readableState;
           if (rState.destroyed && rState.closeEmitted === false) {
@@ -9900,7 +9843,7 @@ var require_readable = __commonJS({
             stream[kConsume] = {
               type,
               stream,
-              resolve,
+              resolve: resolve2,
               reject,
               length: 0,
               body: []
@@ -9970,18 +9913,18 @@ var require_readable = __commonJS({
       return buffer;
     }
     function consumeEnd(consume2) {
-      const { type, body, resolve, stream, length } = consume2;
+      const { type, body, resolve: resolve2, stream, length } = consume2;
       try {
         if (type === "text") {
-          resolve(chunksDecode(body, length));
+          resolve2(chunksDecode(body, length));
         } else if (type === "json") {
-          resolve(JSON.parse(chunksDecode(body, length)));
+          resolve2(JSON.parse(chunksDecode(body, length)));
         } else if (type === "arrayBuffer") {
-          resolve(chunksConcat(body, length).buffer);
+          resolve2(chunksConcat(body, length).buffer);
         } else if (type === "blob") {
-          resolve(new Blob(body, { type: stream[kContentType] }));
+          resolve2(new Blob(body, { type: stream[kContentType] }));
         } else if (type === "bytes") {
-          resolve(chunksConcat(body, length));
+          resolve2(chunksConcat(body, length));
         }
         consumeFinish(consume2);
       } catch (err) {
@@ -10238,9 +10181,9 @@ var require_api_request = __commonJS({
     };
     function request(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           request.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve(data);
+            return err ? reject(err) : resolve2(data);
           });
         });
       }
@@ -10361,6 +10304,7 @@ var require_api_stream = __commonJS({
         this.body = body;
         this.onInfo = onInfo || null;
         this.throwOnError = throwOnError || false;
+        this.responseStarted = false;
         if (util.isStream(body)) {
           body.on("error", (err) => {
             this.onError(err);
@@ -10418,11 +10362,14 @@ var require_api_stream = __commonJS({
               util.destroy(res2, err);
             }
             this.callback = null;
-            this.runInAsyncScope(callback2, null, err || null, { opaque: opaque2, trailers });
+            if (callback2) {
+              this.runInAsyncScope(callback2, null, err || null, { opaque: opaque2, trailers });
+            }
             if (err) {
               abort();
             }
           });
+          this.responseStarted = true;
         }
         res.on("drain", resume);
         this.res = res;
@@ -10449,7 +10396,7 @@ var require_api_stream = __commonJS({
         if (res) {
           this.res = null;
           util.destroy(res, err);
-        } else if (callback) {
+        } else if (callback && !this.responseStarted) {
           this.callback = null;
           queueMicrotask(() => {
             this.runInAsyncScope(callback, null, err, { opaque });
@@ -10463,9 +10410,9 @@ var require_api_stream = __commonJS({
     };
     function stream(opts, factory, callback) {
       if (callback === void 0) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           stream.call(this, opts, factory, (err, data) => {
-            return err ? reject(err) : resolve(data);
+            return err ? reject(err) : resolve2(data);
           });
         });
       }
@@ -10750,9 +10697,9 @@ var require_api_upgrade = __commonJS({
     };
     function upgrade(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           upgrade.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve(data);
+            return err ? reject(err) : resolve2(data);
           });
         });
       }
@@ -10844,9 +10791,9 @@ var require_api_connect = __commonJS({
     };
     function connect(opts, callback) {
       if (callback === void 0) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           connect.call(this, opts, (err, data) => {
-            return err ? reject(err) : resolve(data);
+            return err ? reject(err) : resolve2(data);
           });
         });
       }
@@ -11011,20 +10958,20 @@ var require_mock_utils = __commonJS({
       }
       return true;
     }
-    function safeUrl(path) {
-      if (typeof path !== "string") {
-        return path;
+    function safeUrl(path6) {
+      if (typeof path6 !== "string") {
+        return path6;
       }
-      const pathSegments = path.split("?");
+      const pathSegments = path6.split("?");
       if (pathSegments.length !== 2) {
-        return path;
+        return path6;
       }
       const qp = new URLSearchParams(pathSegments.pop());
       qp.sort();
       return [...pathSegments, qp.toString()].join("?");
     }
-    function matchKey(mockDispatch2, { path, method, body, headers }) {
-      const pathMatch = matchValue(mockDispatch2.path, path);
+    function matchKey(mockDispatch2, { path: path6, method, body, headers }) {
+      const pathMatch = matchValue(mockDispatch2.path, path6);
       const methodMatch = matchValue(mockDispatch2.method, method);
       const bodyMatch = typeof mockDispatch2.body !== "undefined" ? matchValue(mockDispatch2.body, body) : true;
       const headersMatch = matchHeaders(mockDispatch2, headers);
@@ -11046,7 +10993,7 @@ var require_mock_utils = __commonJS({
     function getMockDispatch(mockDispatches, key) {
       const basePath = key.query ? buildURL(key.path, key.query) : key.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
-      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path }) => matchValue(safeUrl(path), resolvedPath));
+      let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path6 }) => matchValue(safeUrl(path6), resolvedPath));
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
@@ -11084,9 +11031,9 @@ var require_mock_utils = __commonJS({
       }
     }
     function buildKey(opts) {
-      const { path, method, body, headers, query } = opts;
+      const { path: path6, method, body, headers, query } = opts;
       return {
-        path,
+        path: path6,
         method,
         body,
         headers,
@@ -11127,13 +11074,13 @@ var require_mock_utils = __commonJS({
       if (mockDispatch2.data.callback) {
         mockDispatch2.data = { ...mockDispatch2.data, ...mockDispatch2.data.callback(opts) };
       }
-      const { data: { statusCode, data, headers, trailers, error }, delay, persist } = mockDispatch2;
+      const { data: { statusCode, data, headers, trailers, error: error2 }, delay, persist } = mockDispatch2;
       const { timesInvoked, times } = mockDispatch2;
       mockDispatch2.consumed = !persist && timesInvoked >= times;
       mockDispatch2.pending = timesInvoked < times;
-      if (error !== null) {
+      if (error2 !== null) {
         deleteMockDispatch(this[kDispatches], key);
-        handler.onError(error);
+        handler.onError(error2);
         return true;
       }
       if (typeof delay === "number" && delay > 0) {
@@ -11171,19 +11118,19 @@ var require_mock_utils = __commonJS({
         if (agent.isMockActive) {
           try {
             mockDispatch.call(this, opts, handler);
-          } catch (error) {
-            if (error instanceof MockNotMatchedError) {
+          } catch (error2) {
+            if (error2 instanceof MockNotMatchedError) {
               const netConnect = agent[kGetNetConnect]();
               if (netConnect === false) {
-                throw new MockNotMatchedError(`${error.message}: subsequent request to origin ${origin} was not allowed (net.connect disabled)`);
+                throw new MockNotMatchedError(`${error2.message}: subsequent request to origin ${origin} was not allowed (net.connect disabled)`);
               }
               if (checkNetConnect(netConnect, origin)) {
                 originalDispatch.call(this, opts, handler);
               } else {
-                throw new MockNotMatchedError(`${error.message}: subsequent request to origin ${origin} was not allowed (net.connect is not enabled for this origin)`);
+                throw new MockNotMatchedError(`${error2.message}: subsequent request to origin ${origin} was not allowed (net.connect is not enabled for this origin)`);
               }
             } else {
-              throw error;
+              throw error2;
             }
           }
         } else {
@@ -11348,11 +11295,11 @@ var require_mock_interceptor = __commonJS({
       /**
        * Mock an undici request with a defined error.
        */
-      replyWithError(error) {
-        if (typeof error === "undefined") {
+      replyWithError(error2) {
+        if (typeof error2 === "undefined") {
           throw new InvalidArgumentError("error must be defined");
         }
-        const newMockDispatch = addMockDispatch(this[kDispatches], this[kDispatchKey], { error });
+        const newMockDispatch = addMockDispatch(this[kDispatches], this[kDispatchKey], { error: error2 });
         return new MockScope(newMockDispatch);
       }
       /**
@@ -11549,10 +11496,10 @@ var require_pending_interceptors_formatter = __commonJS({
       }
       format(pendingInterceptors) {
         const withPrettyHeaders = pendingInterceptors.map(
-          ({ method, path, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
+          ({ method, path: path6, data: { statusCode }, persist, times, timesInvoked, origin }) => ({
             Method: method,
             Origin: origin,
-            Path: path,
+            Path: path6,
             "Status code": statusCode,
             Persistent: persist ? PERSISTENT : NOT_PERSISTENT,
             Invocations: timesInvoked,
@@ -11571,7 +11518,7 @@ var require_mock_agent = __commonJS({
   "node_modules/undici/lib/mock/mock-agent.js"(exports2, module2) {
     "use strict";
     var { kClients } = require_symbols();
-    var Agent = require_agent();
+    var Agent3 = require_agent();
     var {
       kAgent,
       kMockAgentSet,
@@ -11598,7 +11545,7 @@ var require_mock_agent = __commonJS({
         if (opts?.agent && typeof opts.agent.dispatch !== "function") {
           throw new InvalidArgumentError("Argument opts.agent must implement Agent");
         }
-        const agent = opts?.agent ? opts.agent : new Agent(opts);
+        const agent = opts?.agent ? opts.agent : new Agent3(opts);
         this[kAgent] = agent;
         this[kClients] = agent[kClients];
         this[kOptions] = buildMockOptions(opts);
@@ -11702,23 +11649,32 @@ var require_global2 = __commonJS({
     "use strict";
     var globalDispatcher = /* @__PURE__ */ Symbol.for("undici.globalDispatcher.1");
     var { InvalidArgumentError } = require_errors();
-    var Agent = require_agent();
+    var Agent3 = require_agent();
+    var fallbackDispatcher;
     if (getGlobalDispatcher() === void 0) {
-      setGlobalDispatcher(new Agent());
+      setGlobalDispatcher(new Agent3());
     }
     function setGlobalDispatcher(agent) {
       if (!agent || typeof agent.dispatch !== "function") {
         throw new InvalidArgumentError("Argument agent must implement Agent");
       }
-      Object.defineProperty(globalThis, globalDispatcher, {
-        value: agent,
-        writable: true,
-        enumerable: false,
-        configurable: false
-      });
+      try {
+        Object.defineProperty(globalThis, globalDispatcher, {
+          value: agent,
+          writable: true,
+          enumerable: false,
+          configurable: false
+        });
+      } catch (err) {
+        if (err instanceof TypeError) {
+          fallbackDispatcher = agent;
+          return;
+        }
+        throw err;
+      }
     }
     function getGlobalDispatcher() {
-      return globalThis[globalDispatcher];
+      return globalThis[globalDispatcher] ?? fallbackDispatcher;
     }
     module2.exports = {
       setGlobalDispatcher,
@@ -12313,12 +12269,12 @@ var require_headers = __commonJS({
       append(name, value, isLowerCase) {
         this[kHeadersSortedMap] = null;
         const lowercaseName = isLowerCase ? name : name.toLowerCase();
-        const exists = this[kHeadersMap].get(lowercaseName);
-        if (exists) {
-          const delimiter = lowercaseName === "cookie" ? "; " : ", ";
+        const exists2 = this[kHeadersMap].get(lowercaseName);
+        if (exists2) {
+          const delimiter3 = lowercaseName === "cookie" ? "; " : ", ";
           this[kHeadersMap].set(lowercaseName, {
-            name: exists.name,
-            value: `${exists.value}${delimiter}${value}`
+            name: exists2.name,
+            value: `${exists2.value}${delimiter3}${value}`
           });
         } else {
           this[kHeadersMap].set(lowercaseName, { name, value });
@@ -12443,7 +12399,7 @@ var require_headers = __commonJS({
         }
       }
     };
-    var Headers = class _Headers {
+    var Headers2 = class _Headers {
       #guard;
       #headersList;
       constructor(init = void 0) {
@@ -12593,13 +12549,13 @@ var require_headers = __commonJS({
         o.#headersList = list;
       }
     };
-    var { getHeadersGuard, setHeadersGuard, getHeadersList, setHeadersList } = Headers;
-    Reflect.deleteProperty(Headers, "getHeadersGuard");
-    Reflect.deleteProperty(Headers, "setHeadersGuard");
-    Reflect.deleteProperty(Headers, "getHeadersList");
-    Reflect.deleteProperty(Headers, "setHeadersList");
-    iteratorMixin("Headers", Headers, kHeadersSortedMap, 0, 1);
-    Object.defineProperties(Headers.prototype, {
+    var { getHeadersGuard, setHeadersGuard, getHeadersList, setHeadersList } = Headers2;
+    Reflect.deleteProperty(Headers2, "getHeadersGuard");
+    Reflect.deleteProperty(Headers2, "setHeadersGuard");
+    Reflect.deleteProperty(Headers2, "getHeadersList");
+    Reflect.deleteProperty(Headers2, "setHeadersList");
+    iteratorMixin("Headers", Headers2, kHeadersSortedMap, 0, 1);
+    Object.defineProperties(Headers2.prototype, {
       append: kEnumerableProperty,
       delete: kEnumerableProperty,
       get: kEnumerableProperty,
@@ -12617,7 +12573,7 @@ var require_headers = __commonJS({
     webidl.converters.HeadersInit = function(V, prefix2, argument) {
       if (webidl.util.Type(V) === "Object") {
         const iterator = Reflect.get(V, Symbol.iterator);
-        if (!util.types.isProxy(V) && iterator === Headers.prototype.entries) {
+        if (!util.types.isProxy(V) && iterator === Headers2.prototype.entries) {
           try {
             return getHeadersList(V).entriesList;
           } catch {
@@ -12638,7 +12594,7 @@ var require_headers = __commonJS({
       fill,
       // for test.
       compareHeaderName,
-      Headers,
+      Headers: Headers2,
       HeadersList,
       getHeadersGuard,
       setHeadersGuard,
@@ -12652,7 +12608,7 @@ var require_headers = __commonJS({
 var require_response = __commonJS({
   "node_modules/undici/lib/web/fetch/response.js"(exports2, module2) {
     "use strict";
-    var { Headers, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = require_headers();
+    var { Headers: Headers2, HeadersList, fill, getHeadersGuard, setHeadersGuard, setHeadersList } = require_headers();
     var { extractBody, cloneBody, mixinBody, hasFinalizationRegistry, streamRegistry, bodyUnusable } = require_body();
     var util = require_util();
     var nodeUtil = require("node:util");
@@ -12730,7 +12686,7 @@ var require_response = __commonJS({
         }
         init = webidl.converters.ResponseInit(init);
         this[kState] = makeResponse({});
-        this[kHeaders] = new Headers(kConstruct);
+        this[kHeaders] = new Headers2(kConstruct);
         setHeadersGuard(this[kHeaders], "response");
         setHeadersList(this[kHeaders], this[kState].headersList);
         let bodyWithType = null;
@@ -12974,7 +12930,7 @@ var require_response = __commonJS({
     function fromInnerResponse(innerResponse, guard) {
       const response = new Response(kConstruct);
       response[kState] = innerResponse;
-      response[kHeaders] = new Headers(kConstruct);
+      response[kHeaders] = new Headers2(kConstruct);
       setHeadersList(response[kHeaders], innerResponse.headersList);
       setHeadersGuard(response[kHeaders], guard);
       if (hasFinalizationRegistry && innerResponse.body?.stream) {
@@ -13094,7 +13050,7 @@ var require_request2 = __commonJS({
   "node_modules/undici/lib/web/fetch/request.js"(exports2, module2) {
     "use strict";
     var { extractBody, mixinBody, cloneBody, bodyUnusable } = require_body();
-    var { Headers, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = require_headers();
+    var { Headers: Headers2, fill: fillHeaders, HeadersList, setHeadersGuard, getHeadersGuard, setHeadersList, getHeadersList } = require_headers();
     var { FinalizationRegistry: FinalizationRegistry2 } = require_dispatcher_weakref()();
     var util = require_util();
     var nodeUtil = require("node:util");
@@ -13362,7 +13318,7 @@ var require_request2 = __commonJS({
             requestFinalizer.register(ac, { signal, abort }, abort);
           }
         }
-        this[kHeaders] = new Headers(kConstruct);
+        this[kHeaders] = new Headers2(kConstruct);
         setHeadersList(this[kHeaders], request.headersList);
         setHeadersGuard(this[kHeaders], "request");
         if (mode === "no-cors") {
@@ -13651,7 +13607,7 @@ var require_request2 = __commonJS({
       const request = new Request(kConstruct);
       request[kState] = innerRequest;
       request[kSignal] = signal;
-      request[kHeaders] = new Headers(kConstruct);
+      request[kHeaders] = new Headers2(kConstruct);
       setHeadersList(request[kHeaders], innerRequest.headersList);
       setHeadersGuard(request[kHeaders], guard);
       return request;
@@ -13870,17 +13826,17 @@ var require_fetch = __commonJS({
         this.emit("terminated", reason);
       }
       // https://fetch.spec.whatwg.org/#fetch-controller-abort
-      abort(error) {
+      abort(error2) {
         if (this.state !== "ongoing") {
           return;
         }
         this.state = "aborted";
-        if (!error) {
-          error = new DOMException("The operation was aborted.", "AbortError");
+        if (!error2) {
+          error2 = new DOMException("The operation was aborted.", "AbortError");
         }
-        this.serializedAbortReason = error;
-        this.connection?.destroy(error);
-        this.emit("terminated", error);
+        this.serializedAbortReason = error2;
+        this.connection?.destroy(error2);
+        this.emit("terminated", error2);
       }
     };
     function handleFetchDone(response) {
@@ -13976,12 +13932,12 @@ var require_fetch = __commonJS({
       );
     }
     var markResourceTiming = performance.markResourceTiming;
-    function abortFetch(p, request, responseObject, error) {
+    function abortFetch(p, request, responseObject, error2) {
       if (p) {
-        p.reject(error);
+        p.reject(error2);
       }
       if (request.body != null && isReadable(request.body?.stream)) {
-        request.body.stream.cancel(error).catch((err) => {
+        request.body.stream.cancel(error2).catch((err) => {
           if (err.code === "ERR_INVALID_STATE") {
             return;
           }
@@ -13993,7 +13949,7 @@ var require_fetch = __commonJS({
       }
       const response = responseObject[kState];
       if (response.body != null && isReadable(response.body?.stream)) {
-        response.body.stream.cancel(error).catch((err) => {
+        response.body.stream.cancel(error2).catch((err) => {
           if (err.code === "ERR_INVALID_STATE") {
             return;
           }
@@ -14709,7 +14665,7 @@ var require_fetch = __commonJS({
       function dispatch({ body }) {
         const url = requestCurrentURL(request);
         const agent = fetchParams.controller.dispatcher;
-        return new Promise((resolve, reject) => agent.dispatch(
+        return new Promise((resolve2, reject) => agent.dispatch(
           {
             path: url.pathname + url.search,
             origin: url.origin,
@@ -14785,7 +14741,7 @@ var require_fetch = __commonJS({
               }
               this.body = new Readable({ read: resume });
               const onError = this.onError.bind(this);
-              resolve({
+              resolve2({
                 status,
                 statusText,
                 headersList,
@@ -14812,13 +14768,13 @@ var require_fetch = __commonJS({
               fetchParams.controller.ended = true;
               this.body.push(null);
             },
-            onError(error) {
+            onError(error2) {
               if (this.abort) {
                 fetchParams.controller.off("terminated", this.abort);
               }
-              this.body?.destroy(error);
-              fetchParams.controller.terminate(error);
-              reject(error);
+              this.body?.destroy(error2);
+              fetchParams.controller.terminate(error2);
+              reject(error2);
             },
             onUpgrade(status, rawHeaders, socket) {
               if (status !== 101) {
@@ -14828,7 +14784,7 @@ var require_fetch = __commonJS({
               for (let i = 0; i < rawHeaders.length; i += 2) {
                 headersList.append(bufferToLowerCasedHeaderName(rawHeaders[i]), rawHeaders[i + 1].toString("latin1"), true);
               }
-              resolve({
+              resolve2({
                 status,
                 statusText: STATUS_CODES[status],
                 headersList,
@@ -15233,7 +15189,7 @@ var require_util4 = __commonJS({
     var { getEncoding } = require_encoding();
     var { serializeAMimeType, parseMIMEType } = require_data_url();
     var { types } = require("node:util");
-    var { StringDecoder } = require("string_decoder");
+    var { StringDecoder: StringDecoder2 } = require("string_decoder");
     var { btoa } = require("node:buffer");
     var staticPropertyDescriptors = {
       enumerable: true,
@@ -15281,8 +15237,8 @@ var require_util4 = __commonJS({
                   }
                   fr[kResult] = result;
                   fireAProgressEvent("load", fr);
-                } catch (error) {
-                  fr[kError] = error;
+                } catch (error2) {
+                  fr[kError] = error2;
                   fireAProgressEvent("error", fr);
                 }
                 if (fr[kState] !== "loading") {
@@ -15291,13 +15247,13 @@ var require_util4 = __commonJS({
               });
               break;
             }
-          } catch (error) {
+          } catch (error2) {
             if (fr[kAborted]) {
               return;
             }
             queueMicrotask(() => {
               fr[kState] = "done";
-              fr[kError] = error;
+              fr[kError] = error2;
               fireAProgressEvent("error", fr);
               if (fr[kState] !== "loading") {
                 fireAProgressEvent("loadend", fr);
@@ -15324,7 +15280,7 @@ var require_util4 = __commonJS({
             dataURL += serializeAMimeType(parsed);
           }
           dataURL += ";base64,";
-          const decoder = new StringDecoder("latin1");
+          const decoder = new StringDecoder2("latin1");
           for (const chunk of bytes) {
             dataURL += btoa(decoder.write(chunk));
           }
@@ -15353,7 +15309,7 @@ var require_util4 = __commonJS({
         }
         case "BinaryString": {
           let binaryString = "";
-          const decoder = new StringDecoder("latin1");
+          const decoder = new StringDecoder2("latin1");
           for (const chunk of bytes) {
             binaryString += decoder.write(chunk);
           }
@@ -16431,9 +16387,9 @@ var require_util6 = __commonJS({
         }
       }
     }
-    function validateCookiePath(path) {
-      for (let i = 0; i < path.length; ++i) {
-        const code = path.charCodeAt(i);
+    function validateCookiePath(path6) {
+      for (let i = 0; i < path6.length; ++i) {
+        const code = path6.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -16721,10 +16677,10 @@ var require_cookies = __commonJS({
     var { parseSetCookie } = require_parse();
     var { stringify } = require_util6();
     var { webidl } = require_webidl();
-    var { Headers } = require_headers();
+    var { Headers: Headers2 } = require_headers();
     function getCookies(headers) {
       webidl.argumentLengthCheck(arguments, 1, "getCookies");
-      webidl.brandCheck(headers, Headers, { strict: false });
+      webidl.brandCheck(headers, Headers2, { strict: false });
       const cookie = headers.get("cookie");
       const out = {};
       if (!cookie) {
@@ -16737,7 +16693,7 @@ var require_cookies = __commonJS({
       return out;
     }
     function deleteCookie(headers, name, attributes) {
-      webidl.brandCheck(headers, Headers, { strict: false });
+      webidl.brandCheck(headers, Headers2, { strict: false });
       const prefix2 = "deleteCookie";
       webidl.argumentLengthCheck(arguments, 2, prefix2);
       name = webidl.converters.DOMString(name, prefix2, "name");
@@ -16751,7 +16707,7 @@ var require_cookies = __commonJS({
     }
     function getSetCookies(headers) {
       webidl.argumentLengthCheck(arguments, 1, "getSetCookies");
-      webidl.brandCheck(headers, Headers, { strict: false });
+      webidl.brandCheck(headers, Headers2, { strict: false });
       const cookies = headers.getSetCookie();
       if (!cookies) {
         return [];
@@ -16760,7 +16716,7 @@ var require_cookies = __commonJS({
     }
     function setCookie(headers, cookie) {
       webidl.argumentLengthCheck(arguments, 2, "setCookie");
-      webidl.brandCheck(headers, Headers, { strict: false });
+      webidl.brandCheck(headers, Headers2, { strict: false });
       cookie = webidl.converters.Cookie(cookie);
       const str = stringify(cookie);
       if (str) {
@@ -17189,7 +17145,7 @@ var require_util7 = __commonJS({
     "use strict";
     var { kReadyState, kController, kResponse, kBinaryType, kWebSocketURL } = require_symbols5();
     var { states, opcodes } = require_constants5();
-    var { ErrorEvent, createFastMessageEvent } = require_events();
+    var { ErrorEvent, CloseEvent, createFastMessageEvent } = require_events();
     var { isUtf8 } = require("node:buffer");
     var { collectASequenceOfCodePointsFast, removeHTTPWhitespace } = require_data_url();
     function isConnecting(ws) {
@@ -17281,10 +17237,20 @@ var require_util7 = __commonJS({
       if (response?.socket && !response.socket.destroyed) {
         response.socket.destroy();
       }
+      const wasConnecting = isConnecting(ws);
+      if (wasConnecting) {
+        ws[kReadyState] = states.CLOSED;
+      }
       if (reason) {
         fireEvent("error", ws, (type, init) => new ErrorEvent(type, init), {
           error: new Error(reason),
           message: reason
+        });
+      }
+      if (wasConnecting) {
+        fireEvent("close", ws, (type, init) => new CloseEvent(type, init), {
+          wasClean: false,
+          code: 1006
         });
       }
     }
@@ -17362,13 +17328,13 @@ var require_frame = __commonJS({
     "use strict";
     var { maxUnsigned16Bit } = require_constants5();
     var BUFFER_SIZE = 16386;
-    var crypto2;
+    var crypto3;
     var buffer = null;
     var bufIdx = BUFFER_SIZE;
     try {
-      crypto2 = require("node:crypto");
+      crypto3 = require("node:crypto");
     } catch {
-      crypto2 = {
+      crypto3 = {
         // not full compatibility, but minimum.
         randomFillSync: function randomFillSync(buffer2, _offset, _size) {
           for (let i = 0; i < buffer2.length; ++i) {
@@ -17381,7 +17347,7 @@ var require_frame = __commonJS({
     function generateMask() {
       if (bufIdx === BUFFER_SIZE) {
         bufIdx = 0;
-        crypto2.randomFillSync(buffer ??= Buffer.allocUnsafe(BUFFER_SIZE), 0, BUFFER_SIZE);
+        crypto3.randomFillSync(buffer ??= Buffer.allocUnsafe(BUFFER_SIZE), 0, BUFFER_SIZE);
       }
       return [buffer[bufIdx++], buffer[bufIdx++], buffer[bufIdx++], buffer[bufIdx++]];
     }
@@ -17445,17 +17411,17 @@ var require_connection = __commonJS({
       kReceivedClose,
       kResponse
     } = require_symbols5();
-    var { fireEvent, failWebsocketConnection, isClosing, isClosed, isEstablished, parseExtensions } = require_util7();
+    var { fireEvent, failWebsocketConnection, isConnecting, isClosing, isClosed, isEstablished, parseExtensions } = require_util7();
     var { channels } = require_diagnostics();
     var { CloseEvent } = require_events();
     var { makeRequest } = require_request2();
     var { fetching } = require_fetch();
-    var { Headers, getHeadersList } = require_headers();
+    var { Headers: Headers2, getHeadersList } = require_headers();
     var { getDecodeSplit } = require_util2();
     var { WebsocketFrameSend } = require_frame();
-    var crypto2;
+    var crypto3;
     try {
-      crypto2 = require("node:crypto");
+      crypto3 = require("node:crypto");
     } catch {
     }
     function establishWebSocketConnection(url, protocols, client, ws, onEstablish, options) {
@@ -17472,10 +17438,10 @@ var require_connection = __commonJS({
         redirect: "error"
       });
       if (options.headers) {
-        const headersList = getHeadersList(new Headers(options.headers));
+        const headersList = getHeadersList(new Headers2(options.headers));
         request.headersList = headersList;
       }
-      const keyValue = crypto2.randomBytes(16).toString("base64");
+      const keyValue = crypto3.randomBytes(16).toString("base64");
       request.headersList.append("sec-websocket-key", keyValue);
       request.headersList.append("sec-websocket-version", "13");
       for (const protocol of protocols) {
@@ -17489,7 +17455,9 @@ var require_connection = __commonJS({
         dispatcher: options.dispatcher,
         processResponse(response) {
           if (response.type === "error" || response.status !== 101) {
-            failWebsocketConnection(ws, "Received network error or non-101 status code.");
+            if (isConnecting(ws)) {
+              failWebsocketConnection(ws, "Received network error or non-101 status code.");
+            }
             return;
           }
           if (protocols.length !== 0 && !response.headersList.get("Sec-WebSocket-Protocol")) {
@@ -17505,7 +17473,7 @@ var require_connection = __commonJS({
             return;
           }
           const secWSAccept = response.headersList.get("Sec-WebSocket-Accept");
-          const digest = crypto2.createHash("sha1").update(keyValue + uid).digest("base64");
+          const digest = crypto3.createHash("sha1").update(keyValue + uid).digest("base64");
           if (secWSAccept !== digest) {
             failWebsocketConnection(ws, "Incorrect hash received in Sec-WebSocket-Accept header.");
             return;
@@ -17603,11 +17571,11 @@ var require_connection = __commonJS({
         });
       }
     }
-    function onSocketError(error) {
+    function onSocketError(error2) {
       const { ws } = this;
       ws[kReadyState] = states.CLOSING;
       if (channels.socketError.hasSubscribers) {
-        channels.socketError.publish(error);
+        channels.socketError.publish(error2);
       }
       this.destroy();
     }
@@ -17909,10 +17877,10 @@ var require_receiver = __commonJS({
                 this.#extensions.get("permessage-deflate").decompress(
                   body,
                   this.#info.fin,
-                  (error, data) => {
-                    if (error) {
-                      const code = error instanceof MessageSizeExceededError ? 1009 : 1007;
-                      failWebsocketConnectionWithCode(this.ws, code, error.message);
+                  (error2, data) => {
+                    if (error2) {
+                      const code = error2 instanceof MessageSizeExceededError ? 1009 : 1007;
+                      failWebsocketConnectionWithCode(this.ws, code, error2.message);
                       return;
                     }
                     if (!this.writeFragments(data)) {
@@ -18569,8 +18537,8 @@ var require_util8 = __commonJS({
       return true;
     }
     function delay(ms) {
-      return new Promise((resolve) => {
-        setTimeout(resolve, ms).unref();
+      return new Promise((resolve2) => {
+        setTimeout(resolve2, ms).unref();
       });
     }
     module2.exports = {
@@ -18632,9 +18600,9 @@ var require_eventsource_stream = __commonJS({
       return true;
     }
     function createMaxEventSizeExceededError() {
-      const error = new Error("EventSource message size exceeded");
-      error.aborted = false;
-      return error;
+      const error2 = new Error("EventSource message size exceeded");
+      error2.aborted = false;
+      return error2;
     }
     var EventSourceStream = class extends Transform {
       /**
@@ -18746,8 +18714,8 @@ var require_eventsource_stream = __commonJS({
             }
             try {
               this.parseLine(this.readLine(), this.event);
-            } catch (error) {
-              callback(error);
+            } catch (error2) {
+              callback(error2);
               return;
             }
             this.consumeCurrentByte();
@@ -18762,10 +18730,10 @@ var require_eventsource_stream = __commonJS({
         }
         callback();
       }
-      _destroy(error, callback) {
+      _destroy(error2, callback) {
         this.chunks.length = 0;
         this.clearEvent();
-        super._destroy(error, callback);
+        super._destroy(error2, callback);
       }
       /**
        * @param {Buffer} line
@@ -19153,8 +19121,8 @@ var require_eventsource = __commonJS({
           pipeline(
             response.body.stream,
             eventSourceStream,
-            (error) => {
-              if (error?.aborted === false) {
+            (error2) => {
+              if (error2?.aborted === false) {
                 this.close();
                 this.dispatchEvent(new Event("error"));
               }
@@ -19294,8 +19262,8 @@ var require_undici = __commonJS({
     var Dispatcher = require_dispatcher();
     var Pool = require_pool();
     var BalancedPool = require_balanced_pool();
-    var Agent = require_agent();
-    var ProxyAgent = require_proxy_agent();
+    var Agent3 = require_agent();
+    var ProxyAgent2 = require_proxy_agent();
     var EnvHttpProxyAgent = require_env_http_proxy_agent();
     var RetryAgent = require_retry_agent();
     var errors = require_errors();
@@ -19317,8 +19285,8 @@ var require_undici = __commonJS({
     module2.exports.Client = Client;
     module2.exports.Pool = Pool;
     module2.exports.BalancedPool = BalancedPool;
-    module2.exports.Agent = Agent;
-    module2.exports.ProxyAgent = ProxyAgent;
+    module2.exports.Agent = Agent3;
+    module2.exports.ProxyAgent = ProxyAgent2;
     module2.exports.EnvHttpProxyAgent = EnvHttpProxyAgent;
     module2.exports.RetryAgent = RetryAgent;
     module2.exports.RetryHandler = RetryHandler;
@@ -19353,11 +19321,11 @@ var require_undici = __commonJS({
           if (typeof opts.path !== "string") {
             throw new InvalidArgumentError("invalid opts.path");
           }
-          let path = opts.path;
+          let path6 = opts.path;
           if (!opts.path.startsWith("/")) {
-            path = `/${path}`;
+            path6 = `/${path6}`;
           }
-          url = new URL(util.parseOrigin(url).origin + path);
+          url = new URL(util.parseOrigin(url).origin + path6);
         } else {
           if (!opts) {
             opts = typeof url === "object" ? url : {};
@@ -19429,53 +19397,21 @@ var require_undici = __commonJS({
 });
 
 // node_modules/@actions/http-client/lib/index.js
-var require_lib = __commonJS({
-  "node_modules/@actions/http-client/lib/index.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+var http, https, tunnel, import_undici, __awaiter, HttpCodes, Headers, MediaTypes, HttpRedirectCodes, HttpResponseRetryCodes, RetryableHttpVerbs, ExponentialBackoffCeiling, ExponentialBackoffTimeSlice, HttpClientError, HttpClientResponse, HttpClient, lowercaseKeys;
+var init_lib = __esm({
+  "node_modules/@actions/http-client/lib/index.js"() {
+    http = __toESM(require("http"), 1);
+    https = __toESM(require("https"), 1);
+    init_proxy();
+    tunnel = __toESM(require_tunnel2(), 1);
+    import_undici = __toESM(require_undici(), 1);
+    __awaiter = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -19491,21 +19427,11 @@ var require_lib = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.HttpClient = exports2.HttpClientResponse = exports2.HttpClientError = exports2.MediaTypes = exports2.Headers = exports2.HttpCodes = void 0;
-    exports2.getProxyUrl = getProxyUrl;
-    exports2.isHttps = isHttps;
-    var http = __importStar(require("http"));
-    var https = __importStar(require("https"));
-    var pm = __importStar(require_proxy());
-    var tunnel = __importStar(require_tunnel2());
-    var undici_1 = require_undici();
-    var HttpCodes;
     (function(HttpCodes2) {
       HttpCodes2[HttpCodes2["OK"] = 200] = "OK";
       HttpCodes2[HttpCodes2["MultipleChoices"] = 300] = "MultipleChoices";
@@ -19534,36 +19460,30 @@ var require_lib = __commonJS({
       HttpCodes2[HttpCodes2["BadGateway"] = 502] = "BadGateway";
       HttpCodes2[HttpCodes2["ServiceUnavailable"] = 503] = "ServiceUnavailable";
       HttpCodes2[HttpCodes2["GatewayTimeout"] = 504] = "GatewayTimeout";
-    })(HttpCodes || (exports2.HttpCodes = HttpCodes = {}));
-    var Headers;
+    })(HttpCodes || (HttpCodes = {}));
     (function(Headers2) {
       Headers2["Accept"] = "accept";
       Headers2["ContentType"] = "content-type";
-    })(Headers || (exports2.Headers = Headers = {}));
-    var MediaTypes;
+    })(Headers || (Headers = {}));
     (function(MediaTypes2) {
       MediaTypes2["ApplicationJson"] = "application/json";
-    })(MediaTypes || (exports2.MediaTypes = MediaTypes = {}));
-    function getProxyUrl(serverUrl) {
-      const proxyUrl = pm.getProxyUrl(new URL(serverUrl));
-      return proxyUrl ? proxyUrl.href : "";
-    }
-    var HttpRedirectCodes = [
+    })(MediaTypes || (MediaTypes = {}));
+    HttpRedirectCodes = [
       HttpCodes.MovedPermanently,
       HttpCodes.ResourceMoved,
       HttpCodes.SeeOther,
       HttpCodes.TemporaryRedirect,
       HttpCodes.PermanentRedirect
     ];
-    var HttpResponseRetryCodes = [
+    HttpResponseRetryCodes = [
       HttpCodes.BadGateway,
       HttpCodes.ServiceUnavailable,
       HttpCodes.GatewayTimeout
     ];
-    var RetryableHttpVerbs = ["OPTIONS", "GET", "DELETE", "HEAD"];
-    var ExponentialBackoffCeiling = 10;
-    var ExponentialBackoffTimeSlice = 5;
-    var HttpClientError = class _HttpClientError extends Error {
+    RetryableHttpVerbs = ["OPTIONS", "GET", "DELETE", "HEAD"];
+    ExponentialBackoffCeiling = 10;
+    ExponentialBackoffTimeSlice = 5;
+    HttpClientError = class _HttpClientError extends Error {
       constructor(message, statusCode) {
         super(message);
         this.name = "HttpClientError";
@@ -19571,44 +19491,38 @@ var require_lib = __commonJS({
         Object.setPrototypeOf(this, _HttpClientError.prototype);
       }
     };
-    exports2.HttpClientError = HttpClientError;
-    var HttpClientResponse = class {
+    HttpClientResponse = class {
       constructor(message) {
         this.message = message;
       }
       readBody() {
         return __awaiter(this, void 0, void 0, function* () {
-          return new Promise((resolve) => __awaiter(this, void 0, void 0, function* () {
+          return new Promise((resolve2) => __awaiter(this, void 0, void 0, function* () {
             let output = Buffer.alloc(0);
             this.message.on("data", (chunk) => {
               output = Buffer.concat([output, chunk]);
             });
             this.message.on("end", () => {
-              resolve(output.toString());
+              resolve2(output.toString());
             });
           }));
         });
       }
       readBodyBuffer() {
         return __awaiter(this, void 0, void 0, function* () {
-          return new Promise((resolve) => __awaiter(this, void 0, void 0, function* () {
+          return new Promise((resolve2) => __awaiter(this, void 0, void 0, function* () {
             const chunks = [];
             this.message.on("data", (chunk) => {
               chunks.push(chunk);
             });
             this.message.on("end", () => {
-              resolve(Buffer.concat(chunks));
+              resolve2(Buffer.concat(chunks));
             });
           }));
         });
       }
     };
-    exports2.HttpClientResponse = HttpClientResponse;
-    function isHttps(requestUrl) {
-      const parsedUrl = new URL(requestUrl);
-      return parsedUrl.protocol === "https:";
-    }
-    var HttpClient = class {
+    HttpClient = class {
       constructor(userAgent, handlers, requestOptions) {
         this._ignoreSslError = false;
         this._allowRedirects = true;
@@ -19735,12 +19649,12 @@ var require_lib = __commonJS({
             throw new Error("Client has already been disposed.");
           }
           const parsedUrl = new URL(requestUrl);
-          let info3 = this._prepareRequest(verb, parsedUrl, headers);
+          let info2 = this._prepareRequest(verb, parsedUrl, headers);
           const maxTries = this._allowRetries && RetryableHttpVerbs.includes(verb) ? this._maxRetries + 1 : 1;
           let numTries = 0;
           let response;
           do {
-            response = yield this.requestRaw(info3, data);
+            response = yield this.requestRaw(info2, data);
             if (response && response.message && response.message.statusCode === HttpCodes.Unauthorized) {
               let authenticationHandler;
               for (const handler of this.handlers) {
@@ -19750,7 +19664,7 @@ var require_lib = __commonJS({
                 }
               }
               if (authenticationHandler) {
-                return authenticationHandler.handleAuthentication(this, info3, data);
+                return authenticationHandler.handleAuthentication(this, info2, data);
               } else {
                 return response;
               }
@@ -19773,8 +19687,8 @@ var require_lib = __commonJS({
                   }
                 }
               }
-              info3 = this._prepareRequest(verb, parsedRedirectUrl, headers);
-              response = yield this.requestRaw(info3, data);
+              info2 = this._prepareRequest(verb, parsedRedirectUrl, headers);
+              response = yield this.requestRaw(info2, data);
               redirectsRemaining--;
             }
             if (!response.message.statusCode || !HttpResponseRetryCodes.includes(response.message.statusCode)) {
@@ -19803,19 +19717,19 @@ var require_lib = __commonJS({
        * @param info
        * @param data
        */
-      requestRaw(info3, data) {
+      requestRaw(info2, data) {
         return __awaiter(this, void 0, void 0, function* () {
-          return new Promise((resolve, reject) => {
+          return new Promise((resolve2, reject) => {
             function callbackForResult(err, res) {
               if (err) {
                 reject(err);
               } else if (!res) {
                 reject(new Error("Unknown error"));
               } else {
-                resolve(res);
+                resolve2(res);
               }
             }
-            this.requestRawWithCallback(info3, data, callbackForResult);
+            this.requestRawWithCallback(info2, data, callbackForResult);
           });
         });
       }
@@ -19825,12 +19739,12 @@ var require_lib = __commonJS({
        * @param data
        * @param onResult
        */
-      requestRawWithCallback(info3, data, onResult) {
+      requestRawWithCallback(info2, data, onResult) {
         if (typeof data === "string") {
-          if (!info3.options.headers) {
-            info3.options.headers = {};
+          if (!info2.options.headers) {
+            info2.options.headers = {};
           }
-          info3.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
+          info2.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
         }
         let callbackCalled = false;
         function handleResult(err, res) {
@@ -19839,7 +19753,7 @@ var require_lib = __commonJS({
             onResult(err, res);
           }
         }
-        const req = info3.httpModule.request(info3.options, (msg) => {
+        const req = info2.httpModule.request(info2.options, (msg) => {
           const res = new HttpClientResponse(msg);
           handleResult(void 0, res);
         });
@@ -19851,7 +19765,7 @@ var require_lib = __commonJS({
           if (socket) {
             socket.end();
           }
-          handleResult(new Error(`Request timeout: ${info3.options.path}`));
+          handleResult(new Error(`Request timeout: ${info2.options.path}`));
         });
         req.on("error", function(err) {
           handleResult(err);
@@ -19879,7 +19793,7 @@ var require_lib = __commonJS({
       }
       getAgentDispatcher(serverUrl) {
         const parsedUrl = new URL(serverUrl);
-        const proxyUrl = pm.getProxyUrl(parsedUrl);
+        const proxyUrl = getProxyUrl(parsedUrl);
         const useProxy = proxyUrl && proxyUrl.hostname;
         if (!useProxy) {
           return;
@@ -19887,27 +19801,27 @@ var require_lib = __commonJS({
         return this._getProxyAgentDispatcher(parsedUrl, proxyUrl);
       }
       _prepareRequest(method, requestUrl, headers) {
-        const info3 = {};
-        info3.parsedUrl = requestUrl;
-        const usingSsl = info3.parsedUrl.protocol === "https:";
-        info3.httpModule = usingSsl ? https : http;
+        const info2 = {};
+        info2.parsedUrl = requestUrl;
+        const usingSsl = info2.parsedUrl.protocol === "https:";
+        info2.httpModule = usingSsl ? https : http;
         const defaultPort = usingSsl ? 443 : 80;
-        info3.options = {};
-        info3.options.host = info3.parsedUrl.hostname;
-        info3.options.port = info3.parsedUrl.port ? parseInt(info3.parsedUrl.port) : defaultPort;
-        info3.options.path = (info3.parsedUrl.pathname || "") + (info3.parsedUrl.search || "");
-        info3.options.method = method;
-        info3.options.headers = this._mergeHeaders(headers);
+        info2.options = {};
+        info2.options.host = info2.parsedUrl.hostname;
+        info2.options.port = info2.parsedUrl.port ? parseInt(info2.parsedUrl.port) : defaultPort;
+        info2.options.path = (info2.parsedUrl.pathname || "") + (info2.parsedUrl.search || "");
+        info2.options.method = method;
+        info2.options.headers = this._mergeHeaders(headers);
         if (this.userAgent != null) {
-          info3.options.headers["user-agent"] = this.userAgent;
+          info2.options.headers["user-agent"] = this.userAgent;
         }
-        info3.options.agent = this._getAgent(info3.parsedUrl);
+        info2.options.agent = this._getAgent(info2.parsedUrl);
         if (this.handlers) {
           for (const handler of this.handlers) {
-            handler.prepareRequest(info3.options);
+            handler.prepareRequest(info2.options);
           }
         }
-        return info3;
+        return info2;
       }
       _mergeHeaders(headers) {
         if (this.requestOptions && this.requestOptions.headers) {
@@ -19977,7 +19891,7 @@ var require_lib = __commonJS({
       }
       _getAgent(parsedUrl) {
         let agent;
-        const proxyUrl = pm.getProxyUrl(parsedUrl);
+        const proxyUrl = getProxyUrl(parsedUrl);
         const useProxy = proxyUrl && proxyUrl.hostname;
         if (this._keepAlive && useProxy) {
           agent = this._proxyAgent;
@@ -20032,7 +19946,7 @@ var require_lib = __commonJS({
           return proxyAgent;
         }
         const usingSsl = parsedUrl.protocol === "https:";
-        proxyAgent = new undici_1.ProxyAgent(Object.assign({ uri: proxyUrl.href, pipelining: !this._keepAlive ? 0 : 1 }, (proxyUrl.username || proxyUrl.password) && {
+        proxyAgent = new import_undici.ProxyAgent(Object.assign({ uri: proxyUrl.href, pipelining: !this._keepAlive ? 0 : 1 }, (proxyUrl.username || proxyUrl.password) && {
           token: `Basic ${Buffer.from(`${proxyUrl.username}:${proxyUrl.password}`).toString("base64")}`
         }));
         this._proxyAgentDispatcher = proxyAgent;
@@ -20056,12 +19970,12 @@ var require_lib = __commonJS({
         return __awaiter(this, void 0, void 0, function* () {
           retryNumber = Math.min(ExponentialBackoffCeiling, retryNumber);
           const ms = ExponentialBackoffTimeSlice * Math.pow(2, retryNumber);
-          return new Promise((resolve) => setTimeout(() => resolve(), ms));
+          return new Promise((resolve2) => setTimeout(() => resolve2(), ms));
         });
       }
       _processResponse(res, options) {
         return __awaiter(this, void 0, void 0, function* () {
-          return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+          return new Promise((resolve2, reject) => __awaiter(this, void 0, void 0, function* () {
             const statusCode = res.message.statusCode || 0;
             const response = {
               statusCode,
@@ -20069,7 +19983,7 @@ var require_lib = __commonJS({
               headers: {}
             };
             if (statusCode === HttpCodes.NotFound) {
-              resolve(response);
+              resolve2(response);
             }
             function dateTimeDeserializer(key, value) {
               if (typeof value === "string") {
@@ -20108,28 +20022,27 @@ var require_lib = __commonJS({
               err.result = response.result;
               reject(err);
             } else {
-              resolve(response);
+              resolve2(response);
             }
           }));
         });
       }
     };
-    exports2.HttpClient = HttpClient;
-    var lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
+    lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
   }
 });
 
 // node_modules/@actions/http-client/lib/auth.js
-var require_auth = __commonJS({
-  "node_modules/@actions/http-client/lib/auth.js"(exports2) {
-    "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+var __awaiter2, BearerCredentialHandler;
+var init_auth = __esm({
+  "node_modules/@actions/http-client/lib/auth.js"() {
+    __awaiter2 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -20145,36 +20058,12 @@ var require_auth = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.PersonalAccessTokenCredentialHandler = exports2.BearerCredentialHandler = exports2.BasicCredentialHandler = void 0;
-    var BasicCredentialHandler = class {
-      constructor(username, password) {
-        this.username = username;
-        this.password = password;
-      }
-      prepareRequest(options) {
-        if (!options.headers) {
-          throw Error("The request has no headers");
-        }
-        options.headers["Authorization"] = `Basic ${Buffer.from(`${this.username}:${this.password}`).toString("base64")}`;
-      }
-      // This handler cannot handle 401
-      canHandleAuthentication() {
-        return false;
-      }
-      handleAuthentication() {
-        return __awaiter(this, void 0, void 0, function* () {
-          throw new Error("not implemented");
-        });
-      }
-    };
-    exports2.BasicCredentialHandler = BasicCredentialHandler;
-    var BearerCredentialHandler = class {
+    BearerCredentialHandler = class {
       constructor(token) {
         this.token = token;
       }
@@ -20191,49 +20080,28 @@ var require_auth = __commonJS({
         return false;
       }
       handleAuthentication() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter2(this, void 0, void 0, function* () {
           throw new Error("not implemented");
         });
       }
     };
-    exports2.BearerCredentialHandler = BearerCredentialHandler;
-    var PersonalAccessTokenCredentialHandler = class {
-      constructor(token) {
-        this.token = token;
-      }
-      // currently implements pre-authorization
-      // TODO: support preAuth = false where it hooks on 401
-      prepareRequest(options) {
-        if (!options.headers) {
-          throw Error("The request has no headers");
-        }
-        options.headers["Authorization"] = `Basic ${Buffer.from(`PAT:${this.token}`).toString("base64")}`;
-      }
-      // This handler cannot handle 401
-      canHandleAuthentication() {
-        return false;
-      }
-      handleAuthentication() {
-        return __awaiter(this, void 0, void 0, function* () {
-          throw new Error("not implemented");
-        });
-      }
-    };
-    exports2.PersonalAccessTokenCredentialHandler = PersonalAccessTokenCredentialHandler;
   }
 });
 
 // node_modules/@actions/core/lib/oidc-utils.js
-var require_oidc_utils = __commonJS({
-  "node_modules/@actions/core/lib/oidc-utils.js"(exports2) {
-    "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+var __awaiter3, OidcClient;
+var init_oidc_utils = __esm({
+  "node_modules/@actions/core/lib/oidc-utils.js"() {
+    init_lib();
+    init_auth();
+    init_core();
+    __awaiter3 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -20249,23 +20117,18 @@ var require_oidc_utils = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.OidcClient = void 0;
-    var http_client_1 = require_lib();
-    var auth_1 = require_auth();
-    var core_1 = require_core();
-    var OidcClient = class _OidcClient {
+    OidcClient = class _OidcClient {
       static createHttpClient(allowRetry = true, maxRetry = 10) {
         const requestOptions = {
           allowRetries: allowRetry,
           maxRetries: maxRetry
         };
-        return new http_client_1.HttpClient("actions/oidc-client", [new auth_1.BearerCredentialHandler(_OidcClient.getRequestToken())], requestOptions);
+        return new HttpClient("actions/oidc-client", [new BearerCredentialHandler(_OidcClient.getRequestToken())], requestOptions);
       }
       static getRequestToken() {
         const token = process.env["ACTIONS_ID_TOKEN_REQUEST_TOKEN"];
@@ -20282,15 +20145,15 @@ var require_oidc_utils = __commonJS({
         return runtimeUrl;
       }
       static getCall(id_token_url) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter3(this, void 0, void 0, function* () {
           var _a;
           const httpclient = _OidcClient.createHttpClient();
-          const res = yield httpclient.getJson(id_token_url).catch((error) => {
+          const res = yield httpclient.getJson(id_token_url).catch((error2) => {
             throw new Error(`Failed to get ID Token. 
  
-        Error Code : ${error.statusCode}
+        Error Code : ${error2.statusCode}
  
-        Error Message: ${error.message}`);
+        Error Message: ${error2.message}`);
           });
           const id_token = (_a = res.result) === null || _a === void 0 ? void 0 : _a.value;
           if (!id_token) {
@@ -20300,38 +20163,39 @@ var require_oidc_utils = __commonJS({
         });
       }
       static getIDToken(audience) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter3(this, void 0, void 0, function* () {
           try {
             let id_token_url = _OidcClient.getIDTokenUrl();
             if (audience) {
               const encodedAudience = encodeURIComponent(audience);
               id_token_url = `${id_token_url}&audience=${encodedAudience}`;
             }
-            (0, core_1.debug)(`ID token url is ${id_token_url}`);
+            debug(`ID token url is ${id_token_url}`);
             const id_token = yield _OidcClient.getCall(id_token_url);
-            (0, core_1.setSecret)(id_token);
+            setSecret(id_token);
             return id_token;
-          } catch (error) {
-            throw new Error(`Error message: ${error.message}`);
+          } catch (error2) {
+            throw new Error(`Error message: ${error2.message}`);
           }
         });
       }
     };
-    exports2.OidcClient = OidcClient;
   }
 });
 
 // node_modules/@actions/core/lib/summary.js
-var require_summary = __commonJS({
-  "node_modules/@actions/core/lib/summary.js"(exports2) {
-    "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+var import_os, import_fs, __awaiter4, access, appendFile, writeFile, SUMMARY_ENV_VAR, Summary, _summary, markdownSummary, summary;
+var init_summary = __esm({
+  "node_modules/@actions/core/lib/summary.js"() {
+    import_os = require("os");
+    import_fs = require("fs");
+    __awaiter4 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -20347,19 +20211,14 @@ var require_summary = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.summary = exports2.markdownSummary = exports2.SUMMARY_DOCS_URL = exports2.SUMMARY_ENV_VAR = void 0;
-    var os_1 = require("os");
-    var fs_1 = require("fs");
-    var { access, appendFile, writeFile } = fs_1.promises;
-    exports2.SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
-    exports2.SUMMARY_DOCS_URL = "https://docs.github.com/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary";
-    var Summary = class {
+    ({ access, appendFile, writeFile } = import_fs.promises);
+    SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
+    Summary = class {
       constructor() {
         this._buffer = "";
       }
@@ -20370,16 +20229,16 @@ var require_summary = __commonJS({
        * @returns step summary file path
        */
       filePath() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter4(this, void 0, void 0, function* () {
           if (this._filePath) {
             return this._filePath;
           }
-          const pathFromEnv = process.env[exports2.SUMMARY_ENV_VAR];
+          const pathFromEnv = process.env[SUMMARY_ENV_VAR];
           if (!pathFromEnv) {
-            throw new Error(`Unable to find environment variable for $${exports2.SUMMARY_ENV_VAR}. Check if your runtime environment supports job summaries.`);
+            throw new Error(`Unable to find environment variable for $${SUMMARY_ENV_VAR}. Check if your runtime environment supports job summaries.`);
           }
           try {
-            yield access(pathFromEnv, fs_1.constants.R_OK | fs_1.constants.W_OK);
+            yield access(pathFromEnv, import_fs.constants.R_OK | import_fs.constants.W_OK);
           } catch (_a) {
             throw new Error(`Unable to access summary file: '${pathFromEnv}'. Check if the file has correct read/write permissions.`);
           }
@@ -20411,7 +20270,7 @@ var require_summary = __commonJS({
        * @returns {Promise<Summary>} summary instance
        */
       write(options) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter4(this, void 0, void 0, function* () {
           const overwrite = !!(options === null || options === void 0 ? void 0 : options.overwrite);
           const filePath = yield this.filePath();
           const writeFunc = overwrite ? writeFile : appendFile;
@@ -20425,7 +20284,7 @@ var require_summary = __commonJS({
        * @returns {Summary} summary instance
        */
       clear() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter4(this, void 0, void 0, function* () {
           return this.emptyBuffer().write({ overwrite: true });
         });
       }
@@ -20472,7 +20331,7 @@ var require_summary = __commonJS({
        * @returns {Summary} summary instance
        */
       addEOL() {
-        return this.addRaw(os_1.EOL);
+        return this.addRaw(import_os.EOL);
       }
       /**
        * Adds an HTML codeblock to the summary buffer
@@ -20609,118 +20468,134 @@ var require_summary = __commonJS({
         return this.addRaw(element).addEOL();
       }
     };
-    var _summary = new Summary();
-    exports2.markdownSummary = _summary;
-    exports2.summary = _summary;
+    _summary = new Summary();
+    markdownSummary = _summary;
+    summary = _summary;
   }
 });
 
 // node_modules/@actions/core/lib/path-utils.js
-var require_path_utils = __commonJS({
-  "node_modules/@actions/core/lib/path-utils.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.toPosixPath = toPosixPath;
-    exports2.toWin32Path = toWin32Path;
-    exports2.toPlatformPath = toPlatformPath;
-    var path = __importStar(require("path"));
-    function toPosixPath(pth) {
-      return pth.replace(/[\\]/g, "/");
-    }
-    function toWin32Path(pth) {
-      return pth.replace(/[/]/g, "\\");
-    }
-    function toPlatformPath(pth) {
-      return pth.replace(/[/\\]/g, path.sep);
-    }
+function toPosixPath(pth) {
+  return pth.replace(/[\\]/g, "/");
+}
+function toWin32Path(pth) {
+  return pth.replace(/[/]/g, "\\");
+}
+function toPlatformPath(pth) {
+  return pth.replace(/[/\\]/g, path.sep);
+}
+var path;
+var init_path_utils = __esm({
+  "node_modules/@actions/core/lib/path-utils.js"() {
+    path = __toESM(require("path"), 1);
   }
 });
 
 // node_modules/@actions/core/node_modules/@actions/io/lib/io-util.js
-var require_io_util = __commonJS({
-  "node_modules/@actions/core/node_modules/@actions/io/lib/io-util.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
+function exists(fsPath) {
+  return __awaiter5(this, void 0, void 0, function* () {
+    try {
+      yield stat(fsPath);
+    } catch (err) {
+      if (err.code === "ENOENT") {
+        return false;
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+      throw err;
+    }
+    return true;
+  });
+}
+function isRooted(p) {
+  p = normalizeSeparators(p);
+  if (!p) {
+    throw new Error('isRooted() parameter "p" cannot be empty');
+  }
+  if (IS_WINDOWS) {
+    return p.startsWith("\\") || /^[A-Z]:/i.test(p);
+  }
+  return p.startsWith("/");
+}
+function tryGetExecutablePath(filePath, extensions) {
+  return __awaiter5(this, void 0, void 0, function* () {
+    let stats = void 0;
+    try {
+      stats = yield stat(filePath);
+    } catch (err) {
+      if (err.code !== "ENOENT") {
+        console.log(`Unexpected error attempting to determine if executable file exists '${filePath}': ${err}`);
+      }
+    }
+    if (stats && stats.isFile()) {
+      if (IS_WINDOWS) {
+        const upperExt = path2.extname(filePath).toUpperCase();
+        if (extensions.some((validExt) => validExt.toUpperCase() === upperExt)) {
+          return filePath;
         }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+      } else {
+        if (isUnixExecutable(stats)) {
+          return filePath;
+        }
+      }
+    }
+    const originalFilePath = filePath;
+    for (const extension of extensions) {
+      filePath = originalFilePath + extension;
+      stats = void 0;
+      try {
+        stats = yield stat(filePath);
+      } catch (err) {
+        if (err.code !== "ENOENT") {
+          console.log(`Unexpected error attempting to determine if executable file exists '${filePath}': ${err}`);
+        }
+      }
+      if (stats && stats.isFile()) {
+        if (IS_WINDOWS) {
+          try {
+            const directory = path2.dirname(filePath);
+            const upperName = path2.basename(filePath).toUpperCase();
+            for (const actualName of yield readdir(directory)) {
+              if (upperName === actualName.toUpperCase()) {
+                filePath = path2.join(directory, actualName);
+                break;
+              }
+            }
+          } catch (err) {
+            console.log(`Unexpected error attempting to determine the actual case of the file '${filePath}': ${err}`);
+          }
+          return filePath;
+        } else {
+          if (isUnixExecutable(stats)) {
+            return filePath;
+          }
+        }
+      }
+    }
+    return "";
+  });
+}
+function normalizeSeparators(p) {
+  p = p || "";
+  if (IS_WINDOWS) {
+    p = p.replace(/\//g, "\\");
+    return p.replace(/\\\\+/g, "\\");
+  }
+  return p.replace(/\/\/+/g, "/");
+}
+function isUnixExecutable(stats) {
+  return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && process.getgid !== void 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && process.getuid !== void 0 && stats.uid === process.getuid();
+}
+var fs2, path2, __awaiter5, chmod, copyFile, lstat, mkdir, open, readdir, rename, rm, rmdir, stat, symlink, unlink, IS_WINDOWS, READONLY;
+var init_io_util = __esm({
+  "node_modules/@actions/core/node_modules/@actions/io/lib/io-util.js"() {
+    fs2 = __toESM(require("fs"), 1);
+    path2 = __toESM(require("path"), 1);
+    __awaiter5 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -20736,188 +20611,94 @@ var require_io_util = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    var _a;
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.READONLY = exports2.UV_FS_O_EXLOCK = exports2.IS_WINDOWS = exports2.unlink = exports2.symlink = exports2.stat = exports2.rmdir = exports2.rm = exports2.rename = exports2.readdir = exports2.open = exports2.mkdir = exports2.lstat = exports2.copyFile = exports2.chmod = void 0;
-    exports2.readlink = readlink;
-    exports2.exists = exists;
-    exports2.isDirectory = isDirectory;
-    exports2.isRooted = isRooted;
-    exports2.tryGetExecutablePath = tryGetExecutablePath;
-    exports2.getCmdPath = getCmdPath;
-    var fs = __importStar(require("fs"));
-    var path = __importStar(require("path"));
-    _a = fs.promises, exports2.chmod = _a.chmod, exports2.copyFile = _a.copyFile, exports2.lstat = _a.lstat, exports2.mkdir = _a.mkdir, exports2.open = _a.open, exports2.readdir = _a.readdir, exports2.rename = _a.rename, exports2.rm = _a.rm, exports2.rmdir = _a.rmdir, exports2.stat = _a.stat, exports2.symlink = _a.symlink, exports2.unlink = _a.unlink;
-    exports2.IS_WINDOWS = process.platform === "win32";
-    function readlink(fsPath) {
-      return __awaiter(this, void 0, void 0, function* () {
-        const result = yield fs.promises.readlink(fsPath);
-        if (exports2.IS_WINDOWS && !result.endsWith("\\")) {
-          return `${result}\\`;
-        }
-        return result;
-      });
-    }
-    exports2.UV_FS_O_EXLOCK = 268435456;
-    exports2.READONLY = fs.constants.O_RDONLY;
-    function exists(fsPath) {
-      return __awaiter(this, void 0, void 0, function* () {
-        try {
-          yield (0, exports2.stat)(fsPath);
-        } catch (err) {
-          if (err.code === "ENOENT") {
-            return false;
-          }
-          throw err;
-        }
-        return true;
-      });
-    }
-    function isDirectory(fsPath_1) {
-      return __awaiter(this, arguments, void 0, function* (fsPath, useStat = false) {
-        const stats = useStat ? yield (0, exports2.stat)(fsPath) : yield (0, exports2.lstat)(fsPath);
-        return stats.isDirectory();
-      });
-    }
-    function isRooted(p) {
-      p = normalizeSeparators(p);
-      if (!p) {
-        throw new Error('isRooted() parameter "p" cannot be empty');
-      }
-      if (exports2.IS_WINDOWS) {
-        return p.startsWith("\\") || /^[A-Z]:/i.test(p);
-      }
-      return p.startsWith("/");
-    }
-    function tryGetExecutablePath(filePath, extensions) {
-      return __awaiter(this, void 0, void 0, function* () {
-        let stats = void 0;
-        try {
-          stats = yield (0, exports2.stat)(filePath);
-        } catch (err) {
-          if (err.code !== "ENOENT") {
-            console.log(`Unexpected error attempting to determine if executable file exists '${filePath}': ${err}`);
-          }
-        }
-        if (stats && stats.isFile()) {
-          if (exports2.IS_WINDOWS) {
-            const upperExt = path.extname(filePath).toUpperCase();
-            if (extensions.some((validExt) => validExt.toUpperCase() === upperExt)) {
-              return filePath;
-            }
-          } else {
-            if (isUnixExecutable(stats)) {
-              return filePath;
-            }
-          }
-        }
-        const originalFilePath = filePath;
-        for (const extension of extensions) {
-          filePath = originalFilePath + extension;
-          stats = void 0;
-          try {
-            stats = yield (0, exports2.stat)(filePath);
-          } catch (err) {
-            if (err.code !== "ENOENT") {
-              console.log(`Unexpected error attempting to determine if executable file exists '${filePath}': ${err}`);
-            }
-          }
-          if (stats && stats.isFile()) {
-            if (exports2.IS_WINDOWS) {
-              try {
-                const directory = path.dirname(filePath);
-                const upperName = path.basename(filePath).toUpperCase();
-                for (const actualName of yield (0, exports2.readdir)(directory)) {
-                  if (upperName === actualName.toUpperCase()) {
-                    filePath = path.join(directory, actualName);
-                    break;
-                  }
-                }
-              } catch (err) {
-                console.log(`Unexpected error attempting to determine the actual case of the file '${filePath}': ${err}`);
-              }
-              return filePath;
-            } else {
-              if (isUnixExecutable(stats)) {
-                return filePath;
-              }
-            }
-          }
-        }
-        return "";
-      });
-    }
-    function normalizeSeparators(p) {
-      p = p || "";
-      if (exports2.IS_WINDOWS) {
-        p = p.replace(/\//g, "\\");
-        return p.replace(/\\\\+/g, "\\");
-      }
-      return p.replace(/\/\/+/g, "/");
-    }
-    function isUnixExecutable(stats) {
-      return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && process.getgid !== void 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && process.getuid !== void 0 && stats.uid === process.getuid();
-    }
-    function getCmdPath() {
-      var _a2;
-      return (_a2 = process.env["COMSPEC"]) !== null && _a2 !== void 0 ? _a2 : `cmd.exe`;
-    }
+    ({ chmod, copyFile, lstat, mkdir, open, readdir, rename, rm, rmdir, stat, symlink, unlink } = fs2.promises);
+    IS_WINDOWS = process.platform === "win32";
+    READONLY = fs2.constants.O_RDONLY;
   }
 });
 
 // node_modules/@actions/core/node_modules/@actions/io/lib/io.js
-var require_io = __commonJS({
-  "node_modules/@actions/core/node_modules/@actions/io/lib/io.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+function which(tool, check) {
+  return __awaiter6(this, void 0, void 0, function* () {
+    if (!tool) {
+      throw new Error("parameter 'tool' is required");
+    }
+    if (check) {
+      const result = yield which(tool, false);
+      if (!result) {
+        if (IS_WINDOWS) {
+          throw new Error(`Unable to locate executable file: ${tool}. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also verify the file has a valid extension for an executable file.`);
+        } else {
+          throw new Error(`Unable to locate executable file: ${tool}. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also check the file mode to verify the file is executable.`);
         }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+      }
+      return result;
+    }
+    const matches = yield findInPath(tool);
+    if (matches && matches.length > 0) {
+      return matches[0];
+    }
+    return "";
+  });
+}
+function findInPath(tool) {
+  return __awaiter6(this, void 0, void 0, function* () {
+    if (!tool) {
+      throw new Error("parameter 'tool' is required");
+    }
+    const extensions = [];
+    if (IS_WINDOWS && process.env["PATHEXT"]) {
+      for (const extension of process.env["PATHEXT"].split(path3.delimiter)) {
+        if (extension) {
+          extensions.push(extension);
+        }
+      }
+    }
+    if (isRooted(tool)) {
+      const filePath = yield tryGetExecutablePath(tool, extensions);
+      if (filePath) {
+        return [filePath];
+      }
+      return [];
+    }
+    if (tool.includes(path3.sep)) {
+      return [];
+    }
+    const directories = [];
+    if (process.env.PATH) {
+      for (const p of process.env.PATH.split(path3.delimiter)) {
+        if (p) {
+          directories.push(p);
+        }
+      }
+    }
+    const matches = [];
+    for (const directory of directories) {
+      const filePath = yield tryGetExecutablePath(path3.join(directory, tool), extensions);
+      if (filePath) {
+        matches.push(filePath);
+      }
+    }
+    return matches;
+  });
+}
+var path3, __awaiter6;
+var init_io = __esm({
+  "node_modules/@actions/core/node_modules/@actions/io/lib/io.js"() {
+    path3 = __toESM(require("path"), 1);
+    init_io_util();
+    __awaiter6 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -20933,252 +20714,76 @@ var require_io = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.cp = cp;
-    exports2.mv = mv;
-    exports2.rmRF = rmRF;
-    exports2.mkdirP = mkdirP;
-    exports2.which = which;
-    exports2.findInPath = findInPath;
-    var assert_1 = require("assert");
-    var path = __importStar(require("path"));
-    var ioUtil = __importStar(require_io_util());
-    function cp(source_1, dest_1) {
-      return __awaiter(this, arguments, void 0, function* (source, dest, options = {}) {
-        const { force, recursive, copySourceDirectory } = readCopyOptions(options);
-        const destStat = (yield ioUtil.exists(dest)) ? yield ioUtil.stat(dest) : null;
-        if (destStat && destStat.isFile() && !force) {
-          return;
-        }
-        const newDest = destStat && destStat.isDirectory() && copySourceDirectory ? path.join(dest, path.basename(source)) : dest;
-        if (!(yield ioUtil.exists(source))) {
-          throw new Error(`no such file or directory: ${source}`);
-        }
-        const sourceStat = yield ioUtil.stat(source);
-        if (sourceStat.isDirectory()) {
-          if (!recursive) {
-            throw new Error(`Failed to copy. ${source} is a directory, but tried to copy without recursive flag.`);
-          } else {
-            yield cpDirRecursive(source, newDest, 0, force);
-          }
-        } else {
-          if (path.relative(source, newDest) === "") {
-            throw new Error(`'${newDest}' and '${source}' are the same file`);
-          }
-          yield copyFile(source, newDest, force);
-        }
-      });
-    }
-    function mv(source_1, dest_1) {
-      return __awaiter(this, arguments, void 0, function* (source, dest, options = {}) {
-        if (yield ioUtil.exists(dest)) {
-          let destExists = true;
-          if (yield ioUtil.isDirectory(dest)) {
-            dest = path.join(dest, path.basename(source));
-            destExists = yield ioUtil.exists(dest);
-          }
-          if (destExists) {
-            if (options.force == null || options.force) {
-              yield rmRF(dest);
-            } else {
-              throw new Error("Destination already exists");
-            }
-          }
-        }
-        yield mkdirP(path.dirname(dest));
-        yield ioUtil.rename(source, dest);
-      });
-    }
-    function rmRF(inputPath) {
-      return __awaiter(this, void 0, void 0, function* () {
-        if (ioUtil.IS_WINDOWS) {
-          if (/[*"<>|]/.test(inputPath)) {
-            throw new Error('File path must not contain `*`, `"`, `<`, `>` or `|` on Windows');
-          }
-        }
-        try {
-          yield ioUtil.rm(inputPath, {
-            force: true,
-            maxRetries: 3,
-            recursive: true,
-            retryDelay: 300
-          });
-        } catch (err) {
-          throw new Error(`File was unable to be removed ${err}`);
-        }
-      });
-    }
-    function mkdirP(fsPath) {
-      return __awaiter(this, void 0, void 0, function* () {
-        (0, assert_1.ok)(fsPath, "a path argument must be provided");
-        yield ioUtil.mkdir(fsPath, { recursive: true });
-      });
-    }
-    function which(tool, check) {
-      return __awaiter(this, void 0, void 0, function* () {
-        if (!tool) {
-          throw new Error("parameter 'tool' is required");
-        }
-        if (check) {
-          const result = yield which(tool, false);
-          if (!result) {
-            if (ioUtil.IS_WINDOWS) {
-              throw new Error(`Unable to locate executable file: ${tool}. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also verify the file has a valid extension for an executable file.`);
-            } else {
-              throw new Error(`Unable to locate executable file: ${tool}. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also check the file mode to verify the file is executable.`);
-            }
-          }
-          return result;
-        }
-        const matches = yield findInPath(tool);
-        if (matches && matches.length > 0) {
-          return matches[0];
-        }
-        return "";
-      });
-    }
-    function findInPath(tool) {
-      return __awaiter(this, void 0, void 0, function* () {
-        if (!tool) {
-          throw new Error("parameter 'tool' is required");
-        }
-        const extensions = [];
-        if (ioUtil.IS_WINDOWS && process.env["PATHEXT"]) {
-          for (const extension of process.env["PATHEXT"].split(path.delimiter)) {
-            if (extension) {
-              extensions.push(extension);
-            }
-          }
-        }
-        if (ioUtil.isRooted(tool)) {
-          const filePath = yield ioUtil.tryGetExecutablePath(tool, extensions);
-          if (filePath) {
-            return [filePath];
-          }
-          return [];
-        }
-        if (tool.includes(path.sep)) {
-          return [];
-        }
-        const directories = [];
-        if (process.env.PATH) {
-          for (const p of process.env.PATH.split(path.delimiter)) {
-            if (p) {
-              directories.push(p);
-            }
-          }
-        }
-        const matches = [];
-        for (const directory of directories) {
-          const filePath = yield ioUtil.tryGetExecutablePath(path.join(directory, tool), extensions);
-          if (filePath) {
-            matches.push(filePath);
-          }
-        }
-        return matches;
-      });
-    }
-    function readCopyOptions(options) {
-      const force = options.force == null ? true : options.force;
-      const recursive = Boolean(options.recursive);
-      const copySourceDirectory = options.copySourceDirectory == null ? true : Boolean(options.copySourceDirectory);
-      return { force, recursive, copySourceDirectory };
-    }
-    function cpDirRecursive(sourceDir, destDir, currentDepth, force) {
-      return __awaiter(this, void 0, void 0, function* () {
-        if (currentDepth >= 255)
-          return;
-        currentDepth++;
-        yield mkdirP(destDir);
-        const files = yield ioUtil.readdir(sourceDir);
-        for (const fileName of files) {
-          const srcFile = `${sourceDir}/${fileName}`;
-          const destFile = `${destDir}/${fileName}`;
-          const srcFileStat = yield ioUtil.lstat(srcFile);
-          if (srcFileStat.isDirectory()) {
-            yield cpDirRecursive(srcFile, destFile, currentDepth, force);
-          } else {
-            yield copyFile(srcFile, destFile, force);
-          }
-        }
-        yield ioUtil.chmod(destDir, (yield ioUtil.stat(sourceDir)).mode);
-      });
-    }
-    function copyFile(srcFile, destFile, force) {
-      return __awaiter(this, void 0, void 0, function* () {
-        if ((yield ioUtil.lstat(srcFile)).isSymbolicLink()) {
-          try {
-            yield ioUtil.lstat(destFile);
-            yield ioUtil.unlink(destFile);
-          } catch (e) {
-            if (e.code === "EPERM") {
-              yield ioUtil.chmod(destFile, "0666");
-              yield ioUtil.unlink(destFile);
-            }
-          }
-          const symlinkFull = yield ioUtil.readlink(srcFile);
-          yield ioUtil.symlink(symlinkFull, destFile, ioUtil.IS_WINDOWS ? "junction" : null);
-        } else if (!(yield ioUtil.exists(destFile)) || force) {
-          yield ioUtil.copyFile(srcFile, destFile);
-        }
-      });
-    }
   }
 });
 
 // node_modules/@actions/core/node_modules/@actions/exec/lib/toolrunner.js
-var require_toolrunner = __commonJS({
-  "node_modules/@actions/core/node_modules/@actions/exec/lib/toolrunner.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
+function argStringToArray(argString) {
+  const args = [];
+  let inQuotes = false;
+  let escaped = false;
+  let arg = "";
+  function append(c) {
+    if (escaped && c !== '"') {
+      arg += "\\";
+    }
+    arg += c;
+    escaped = false;
+  }
+  for (let i = 0; i < argString.length; i++) {
+    const c = argString.charAt(i);
+    if (c === '"') {
+      if (!escaped) {
+        inQuotes = !inQuotes;
+      } else {
+        append(c);
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+      continue;
+    }
+    if (c === "\\" && escaped) {
+      append(c);
+      continue;
+    }
+    if (c === "\\" && inQuotes) {
+      escaped = true;
+      continue;
+    }
+    if (c === " " && !inQuotes) {
+      if (arg.length > 0) {
+        args.push(arg);
+        arg = "";
+      }
+      continue;
+    }
+    append(c);
+  }
+  if (arg.length > 0) {
+    args.push(arg.trim());
+  }
+  return args;
+}
+var os3, events, child, path4, import_timers, __awaiter7, IS_WINDOWS2, ToolRunner, ExecState;
+var init_toolrunner = __esm({
+  "node_modules/@actions/core/node_modules/@actions/exec/lib/toolrunner.js"() {
+    os3 = __toESM(require("os"), 1);
+    events = __toESM(require("events"), 1);
+    child = __toESM(require("child_process"), 1);
+    path4 = __toESM(require("path"), 1);
+    init_io();
+    init_io_util();
+    import_timers = require("timers");
+    __awaiter7 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -21194,23 +20799,13 @@ var require_toolrunner = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.ToolRunner = void 0;
-    exports2.argStringToArray = argStringToArray;
-    var os = __importStar(require("os"));
-    var events = __importStar(require("events"));
-    var child = __importStar(require("child_process"));
-    var path = __importStar(require("path"));
-    var io = __importStar(require_io());
-    var ioUtil = __importStar(require_io_util());
-    var timers_1 = require("timers");
-    var IS_WINDOWS = process.platform === "win32";
-    var ToolRunner = class extends events.EventEmitter {
+    IS_WINDOWS2 = process.platform === "win32";
+    ToolRunner = class extends events.EventEmitter {
       constructor(toolPath, args, options) {
         super();
         if (!toolPath) {
@@ -21229,7 +20824,7 @@ var require_toolrunner = __commonJS({
         const toolPath = this._getSpawnFileName();
         const args = this._getSpawnArgs(options);
         let cmd = noPrefix ? "" : "[command]";
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS2) {
           if (this._isCmdFile()) {
             cmd += toolPath;
             for (const a of args) {
@@ -21257,12 +20852,12 @@ var require_toolrunner = __commonJS({
       _processLineBuffer(data, strBuffer, onLine) {
         try {
           let s = strBuffer + data.toString();
-          let n = s.indexOf(os.EOL);
+          let n = s.indexOf(os3.EOL);
           while (n > -1) {
             const line = s.substring(0, n);
             onLine(line);
-            s = s.substring(n + os.EOL.length);
-            n = s.indexOf(os.EOL);
+            s = s.substring(n + os3.EOL.length);
+            n = s.indexOf(os3.EOL);
           }
           return s;
         } catch (err) {
@@ -21271,7 +20866,7 @@ var require_toolrunner = __commonJS({
         }
       }
       _getSpawnFileName() {
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS2) {
           if (this._isCmdFile()) {
             return process.env["COMSPEC"] || "cmd.exe";
           }
@@ -21279,7 +20874,7 @@ var require_toolrunner = __commonJS({
         return this.toolPath;
       }
       _getSpawnArgs(options) {
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS2) {
           if (this._isCmdFile()) {
             let argline = `/D /S /C "${this._windowsQuoteCmdArg(this.toolPath)}`;
             for (const a of this.args) {
@@ -21418,12 +21013,12 @@ var require_toolrunner = __commonJS({
        * @returns   number
        */
       exec() {
-        return __awaiter(this, void 0, void 0, function* () {
-          if (!ioUtil.isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS && this.toolPath.includes("\\"))) {
-            this.toolPath = path.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
+        return __awaiter7(this, void 0, void 0, function* () {
+          if (!isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS2 && this.toolPath.includes("\\"))) {
+            this.toolPath = path4.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
           }
-          this.toolPath = yield io.which(this.toolPath, true);
-          return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+          this.toolPath = yield which(this.toolPath, true);
+          return new Promise((resolve2, reject) => __awaiter7(this, void 0, void 0, function* () {
             this._debug(`exec tool: ${this.toolPath}`);
             this._debug("arguments:");
             for (const arg of this.args) {
@@ -21431,13 +21026,13 @@ var require_toolrunner = __commonJS({
             }
             const optionsNonNull = this._cloneExecOptions(this.options);
             if (!optionsNonNull.silent && optionsNonNull.outStream) {
-              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os.EOL);
+              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os3.EOL);
             }
             const state = new ExecState(optionsNonNull, this.toolPath);
             state.on("debug", (message) => {
               this._debug(message);
             });
-            if (this.options.cwd && !(yield ioUtil.exists(this.options.cwd))) {
+            if (this.options.cwd && !(yield exists(this.options.cwd))) {
               return reject(new Error(`The cwd: ${this.options.cwd} does not exist!`));
             }
             const fileName = this._getSpawnFileName();
@@ -21495,7 +21090,7 @@ var require_toolrunner = __commonJS({
               this._debug(`STDIO streams have closed for tool '${this.toolPath}'`);
               state.CheckComplete();
             });
-            state.on("done", (error, exitCode) => {
+            state.on("done", (error2, exitCode) => {
               if (stdbuffer.length > 0) {
                 this.emit("stdline", stdbuffer);
               }
@@ -21503,10 +21098,10 @@ var require_toolrunner = __commonJS({
                 this.emit("errline", errbuffer);
               }
               cp.removeAllListeners();
-              if (error) {
-                reject(error);
+              if (error2) {
+                reject(error2);
               } else {
-                resolve(exitCode);
+                resolve2(exitCode);
               }
             });
             if (this.options.input) {
@@ -21519,52 +21114,7 @@ var require_toolrunner = __commonJS({
         });
       }
     };
-    exports2.ToolRunner = ToolRunner;
-    function argStringToArray(argString) {
-      const args = [];
-      let inQuotes = false;
-      let escaped = false;
-      let arg = "";
-      function append(c) {
-        if (escaped && c !== '"') {
-          arg += "\\";
-        }
-        arg += c;
-        escaped = false;
-      }
-      for (let i = 0; i < argString.length; i++) {
-        const c = argString.charAt(i);
-        if (c === '"') {
-          if (!escaped) {
-            inQuotes = !inQuotes;
-          } else {
-            append(c);
-          }
-          continue;
-        }
-        if (c === "\\" && escaped) {
-          append(c);
-          continue;
-        }
-        if (c === "\\" && inQuotes) {
-          escaped = true;
-          continue;
-        }
-        if (c === " " && !inQuotes) {
-          if (arg.length > 0) {
-            args.push(arg);
-            arg = "";
-          }
-          continue;
-        }
-        append(c);
-      }
-      if (arg.length > 0) {
-        args.push(arg.trim());
-      }
-      return args;
-    }
-    var ExecState = class _ExecState extends events.EventEmitter {
+    ExecState = class _ExecState extends events.EventEmitter {
       constructor(options, toolPath) {
         super();
         this.processClosed = false;
@@ -21591,21 +21141,21 @@ var require_toolrunner = __commonJS({
         if (this.processClosed) {
           this._setResult();
         } else if (this.processExited) {
-          this.timeout = (0, timers_1.setTimeout)(_ExecState.HandleTimeout, this.delay, this);
+          this.timeout = (0, import_timers.setTimeout)(_ExecState.HandleTimeout, this.delay, this);
         }
       }
       _debug(message) {
         this.emit("debug", message);
       }
       _setResult() {
-        let error;
+        let error2;
         if (this.processExited) {
           if (this.processError) {
-            error = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
+            error2 = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
           } else if (this.processExitCode !== 0 && !this.options.ignoreReturnCode) {
-            error = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
+            error2 = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
           } else if (this.processStderr && this.options.failOnStdErr) {
-            error = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
+            error2 = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
           }
         }
         if (this.timeout) {
@@ -21613,7 +21163,7 @@ var require_toolrunner = __commonJS({
           this.timeout = null;
         }
         this.done = true;
-        this.emit("done", error, this.processExitCode);
+        this.emit("done", error2, this.processExitCode);
       }
       static HandleTimeout(state) {
         if (state.done) {
@@ -21630,53 +21180,62 @@ var require_toolrunner = __commonJS({
 });
 
 // node_modules/@actions/core/node_modules/@actions/exec/lib/exec.js
-var require_exec = __commonJS({
-  "node_modules/@actions/core/node_modules/@actions/exec/lib/exec.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
+function exec(commandLine, args, options) {
+  return __awaiter8(this, void 0, void 0, function* () {
+    const commandArgs = argStringToArray(commandLine);
+    if (commandArgs.length === 0) {
+      throw new Error(`Parameter 'commandLine' cannot be null or empty.`);
+    }
+    const toolPath = commandArgs[0];
+    args = commandArgs.slice(1).concat(args || []);
+    const runner = new ToolRunner(toolPath, args, options);
+    return runner.exec();
+  });
+}
+function getExecOutput(commandLine, args, options) {
+  return __awaiter8(this, void 0, void 0, function* () {
+    var _a, _b;
+    let stdout = "";
+    let stderr = "";
+    const stdoutDecoder = new import_string_decoder.StringDecoder("utf8");
+    const stderrDecoder = new import_string_decoder.StringDecoder("utf8");
+    const originalStdoutListener = (_a = options === null || options === void 0 ? void 0 : options.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
+    const originalStdErrListener = (_b = options === null || options === void 0 ? void 0 : options.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
+    const stdErrListener = (data) => {
+      stderr += stderrDecoder.write(data);
+      if (originalStdErrListener) {
+        originalStdErrListener(data);
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    };
+    const stdOutListener = (data) => {
+      stdout += stdoutDecoder.write(data);
+      if (originalStdoutListener) {
+        originalStdoutListener(data);
+      }
+    };
+    const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
+    const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
+    stdout += stdoutDecoder.end();
+    stderr += stderrDecoder.end();
+    return {
+      exitCode,
+      stdout,
+      stderr
+    };
+  });
+}
+var import_string_decoder, __awaiter8;
+var init_exec = __esm({
+  "node_modules/@actions/core/node_modules/@actions/exec/lib/exec.js"() {
+    import_string_decoder = require("string_decoder");
+    init_toolrunner();
+    __awaiter8 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -21692,111 +21251,47 @@ var require_exec = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.exec = exec;
-    exports2.getExecOutput = getExecOutput;
-    var string_decoder_1 = require("string_decoder");
-    var tr = __importStar(require_toolrunner());
-    function exec(commandLine, args, options) {
-      return __awaiter(this, void 0, void 0, function* () {
-        const commandArgs = tr.argStringToArray(commandLine);
-        if (commandArgs.length === 0) {
-          throw new Error(`Parameter 'commandLine' cannot be null or empty.`);
-        }
-        const toolPath = commandArgs[0];
-        args = commandArgs.slice(1).concat(args || []);
-        const runner = new tr.ToolRunner(toolPath, args, options);
-        return runner.exec();
-      });
-    }
-    function getExecOutput(commandLine, args, options) {
-      return __awaiter(this, void 0, void 0, function* () {
-        var _a, _b;
-        let stdout = "";
-        let stderr = "";
-        const stdoutDecoder = new string_decoder_1.StringDecoder("utf8");
-        const stderrDecoder = new string_decoder_1.StringDecoder("utf8");
-        const originalStdoutListener = (_a = options === null || options === void 0 ? void 0 : options.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
-        const originalStdErrListener = (_b = options === null || options === void 0 ? void 0 : options.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
-        const stdErrListener = (data) => {
-          stderr += stderrDecoder.write(data);
-          if (originalStdErrListener) {
-            originalStdErrListener(data);
-          }
-        };
-        const stdOutListener = (data) => {
-          stdout += stdoutDecoder.write(data);
-          if (originalStdoutListener) {
-            originalStdoutListener(data);
-          }
-        };
-        const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
-        const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
-        stdout += stdoutDecoder.end();
-        stderr += stderrDecoder.end();
-        return {
-          exitCode,
-          stdout,
-          stderr
-        };
-      });
-    }
   }
 });
 
 // node_modules/@actions/core/lib/platform.js
-var require_platform = __commonJS({
-  "node_modules/@actions/core/lib/platform.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
+var platform_exports = {};
+__export(platform_exports, {
+  arch: () => arch,
+  getDetails: () => getDetails,
+  isLinux: () => isLinux,
+  isMacOS: () => isMacOS,
+  isWindows: () => isWindows,
+  platform: () => platform
+});
+function getDetails() {
+  return __awaiter9(this, void 0, void 0, function* () {
+    return Object.assign(Object.assign({}, yield isWindows ? getWindowsInfo() : isMacOS ? getMacOsInfo() : getLinuxInfo()), {
+      platform,
+      arch,
+      isWindows,
+      isMacOS,
+      isLinux
     });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+  });
+}
+var import_os2, __awaiter9, getWindowsInfo, getMacOsInfo, getLinuxInfo, platform, arch, isWindows, isMacOS, isLinux;
+var init_platform = __esm({
+  "node_modules/@actions/core/lib/platform.js"() {
+    import_os2 = __toESM(require("os"), 1);
+    init_exec();
+    __awaiter9 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -21812,24 +21307,16 @@ var require_platform = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    var __importDefault = exports2 && exports2.__importDefault || function(mod) {
-      return mod && mod.__esModule ? mod : { "default": mod };
-    };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.isLinux = exports2.isMacOS = exports2.isWindows = exports2.arch = exports2.platform = void 0;
-    exports2.getDetails = getDetails;
-    var os_1 = __importDefault(require("os"));
-    var exec = __importStar(require_exec());
-    var getWindowsInfo = () => __awaiter(void 0, void 0, void 0, function* () {
-      const { stdout: version } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', void 0, {
+    getWindowsInfo = () => __awaiter9(void 0, void 0, void 0, function* () {
+      const { stdout: version } = yield getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', void 0, {
         silent: true
       });
-      const { stdout: name } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', void 0, {
+      const { stdout: name } = yield getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', void 0, {
         silent: true
       });
       return {
@@ -21837,9 +21324,9 @@ var require_platform = __commonJS({
         version: version.trim()
       };
     });
-    var getMacOsInfo = () => __awaiter(void 0, void 0, void 0, function* () {
+    getMacOsInfo = () => __awaiter9(void 0, void 0, void 0, function* () {
       var _a, _b, _c, _d;
-      const { stdout } = yield exec.getExecOutput("sw_vers", void 0, {
+      const { stdout } = yield getExecOutput("sw_vers", void 0, {
         silent: true
       });
       const version = (_b = (_a = stdout.match(/ProductVersion:\s*(.+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : "";
@@ -21849,8 +21336,8 @@ var require_platform = __commonJS({
         version
       };
     });
-    var getLinuxInfo = () => __awaiter(void 0, void 0, void 0, function* () {
-      const { stdout } = yield exec.getExecOutput("lsb_release", ["-i", "-r", "-s"], {
+    getLinuxInfo = () => __awaiter9(void 0, void 0, void 0, function* () {
+      const { stdout } = yield getExecOutput("lsb_release", ["-i", "-r", "-s"], {
         silent: true
       });
       const [name, version] = stdout.trim().split("\n");
@@ -21859,73 +21346,181 @@ var require_platform = __commonJS({
         version
       };
     });
-    exports2.platform = os_1.default.platform();
-    exports2.arch = os_1.default.arch();
-    exports2.isWindows = exports2.platform === "win32";
-    exports2.isMacOS = exports2.platform === "darwin";
-    exports2.isLinux = exports2.platform === "linux";
-    function getDetails() {
-      return __awaiter(this, void 0, void 0, function* () {
-        return Object.assign(Object.assign({}, yield exports2.isWindows ? getWindowsInfo() : exports2.isMacOS ? getMacOsInfo() : getLinuxInfo()), {
-          platform: exports2.platform,
-          arch: exports2.arch,
-          isWindows: exports2.isWindows,
-          isMacOS: exports2.isMacOS,
-          isLinux: exports2.isLinux
-        });
-      });
-    }
+    platform = import_os2.default.platform();
+    arch = import_os2.default.arch();
+    isWindows = platform === "win32";
+    isMacOS = platform === "darwin";
+    isLinux = platform === "linux";
   }
 });
 
 // node_modules/@actions/core/lib/core.js
-var require_core = __commonJS({
-  "node_modules/@actions/core/lib/core.js"(exports2) {
-    "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-        desc = { enumerable: true, get: function() {
-          return m[k];
-        } };
-      }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
-    });
-    var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
-        };
-        return ownKeys(o);
-      };
-      return function(mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) {
-          for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        }
-        __setModuleDefault(result, mod);
-        return result;
-      };
-    })();
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+var core_exports = {};
+__export(core_exports, {
+  ExitCode: () => ExitCode,
+  addPath: () => addPath,
+  debug: () => debug,
+  endGroup: () => endGroup,
+  error: () => error,
+  exportVariable: () => exportVariable,
+  getBooleanInput: () => getBooleanInput,
+  getIDToken: () => getIDToken,
+  getInput: () => getInput,
+  getMultilineInput: () => getMultilineInput,
+  getState: () => getState,
+  group: () => group,
+  info: () => info,
+  isDebug: () => isDebug,
+  markdownSummary: () => markdownSummary,
+  notice: () => notice,
+  platform: () => platform_exports,
+  saveState: () => saveState,
+  setCommandEcho: () => setCommandEcho,
+  setFailed: () => setFailed,
+  setOutput: () => setOutput,
+  setSecret: () => setSecret,
+  startGroup: () => startGroup,
+  summary: () => summary,
+  toPlatformPath: () => toPlatformPath,
+  toPosixPath: () => toPosixPath,
+  toWin32Path: () => toWin32Path,
+  warning: () => warning
+});
+function exportVariable(name, val) {
+  const convertedVal = toCommandValue(val);
+  process.env[name] = convertedVal;
+  const filePath = process.env["GITHUB_ENV"] || "";
+  if (filePath) {
+    return issueFileCommand("ENV", prepareKeyValueMessage(name, val));
+  }
+  issueCommand("set-env", { name }, convertedVal);
+}
+function setSecret(secret) {
+  issueCommand("add-mask", {}, secret);
+}
+function addPath(inputPath) {
+  const filePath = process.env["GITHUB_PATH"] || "";
+  if (filePath) {
+    issueFileCommand("PATH", inputPath);
+  } else {
+    issueCommand("add-path", {}, inputPath);
+  }
+  process.env["PATH"] = `${inputPath}${path5.delimiter}${process.env["PATH"]}`;
+}
+function getInput(name, options) {
+  const val = process.env[`INPUT_${name.replace(/ /g, "_").toUpperCase()}`] || "";
+  if (options && options.required && !val) {
+    throw new Error(`Input required and not supplied: ${name}`);
+  }
+  if (options && options.trimWhitespace === false) {
+    return val;
+  }
+  return val.trim();
+}
+function getMultilineInput(name, options) {
+  const inputs = getInput(name, options).split("\n").filter((x) => x !== "");
+  if (options && options.trimWhitespace === false) {
+    return inputs;
+  }
+  return inputs.map((input) => input.trim());
+}
+function getBooleanInput(name, options) {
+  const trueValue = ["true", "True", "TRUE"];
+  const falseValue = ["false", "False", "FALSE"];
+  const val = getInput(name, options);
+  if (trueValue.includes(val))
+    return true;
+  if (falseValue.includes(val))
+    return false;
+  throw new TypeError(`Input does not meet YAML 1.2 "Core Schema" specification: ${name}
+Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
+}
+function setOutput(name, value) {
+  const filePath = process.env["GITHUB_OUTPUT"] || "";
+  if (filePath) {
+    return issueFileCommand("OUTPUT", prepareKeyValueMessage(name, value));
+  }
+  process.stdout.write(os5.EOL);
+  issueCommand("set-output", { name }, toCommandValue(value));
+}
+function setCommandEcho(enabled) {
+  issue("echo", enabled ? "on" : "off");
+}
+function setFailed(message) {
+  process.exitCode = ExitCode.Failure;
+  error(message);
+}
+function isDebug() {
+  return process.env["RUNNER_DEBUG"] === "1";
+}
+function debug(message) {
+  issueCommand("debug", {}, message);
+}
+function error(message, properties = {}) {
+  issueCommand("error", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
+function warning(message, properties = {}) {
+  issueCommand("warning", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
+function notice(message, properties = {}) {
+  issueCommand("notice", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
+function info(message) {
+  process.stdout.write(message + os5.EOL);
+}
+function startGroup(name) {
+  issue("group", name);
+}
+function endGroup() {
+  issue("endgroup");
+}
+function group(name, fn) {
+  return __awaiter10(this, void 0, void 0, function* () {
+    startGroup(name);
+    let result;
+    try {
+      result = yield fn();
+    } finally {
+      endGroup();
+    }
+    return result;
+  });
+}
+function saveState(name, value) {
+  const filePath = process.env["GITHUB_STATE"] || "";
+  if (filePath) {
+    return issueFileCommand("STATE", prepareKeyValueMessage(name, value));
+  }
+  issueCommand("save-state", { name }, toCommandValue(value));
+}
+function getState(name) {
+  return process.env[`STATE_${name}`] || "";
+}
+function getIDToken(aud) {
+  return __awaiter10(this, void 0, void 0, function* () {
+    return yield OidcClient.getIDToken(aud);
+  });
+}
+var os5, path5, __awaiter10, ExitCode;
+var init_core = __esm({
+  "node_modules/@actions/core/lib/core.js"() {
+    init_command();
+    init_file_command();
+    init_utils();
+    os5 = __toESM(require("os"), 1);
+    path5 = __toESM(require("path"), 1);
+    init_oidc_utils();
+    init_summary();
+    init_summary();
+    init_path_utils();
+    init_platform();
+    __awaiter10 = function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -21941,179 +21536,15 @@ var require_core = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
-    Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.platform = exports2.toPlatformPath = exports2.toWin32Path = exports2.toPosixPath = exports2.markdownSummary = exports2.summary = exports2.ExitCode = void 0;
-    exports2.exportVariable = exportVariable2;
-    exports2.setSecret = setSecret2;
-    exports2.addPath = addPath;
-    exports2.getInput = getInput2;
-    exports2.getMultilineInput = getMultilineInput;
-    exports2.getBooleanInput = getBooleanInput;
-    exports2.setOutput = setOutput2;
-    exports2.setCommandEcho = setCommandEcho;
-    exports2.setFailed = setFailed2;
-    exports2.isDebug = isDebug;
-    exports2.debug = debug;
-    exports2.error = error;
-    exports2.warning = warning3;
-    exports2.notice = notice;
-    exports2.info = info3;
-    exports2.startGroup = startGroup;
-    exports2.endGroup = endGroup;
-    exports2.group = group;
-    exports2.saveState = saveState;
-    exports2.getState = getState;
-    exports2.getIDToken = getIDToken;
-    var command_1 = require_command();
-    var file_command_1 = require_file_command();
-    var utils_1 = require_utils();
-    var os = __importStar(require("os"));
-    var path = __importStar(require("path"));
-    var oidc_utils_1 = require_oidc_utils();
-    var ExitCode;
     (function(ExitCode2) {
       ExitCode2[ExitCode2["Success"] = 0] = "Success";
       ExitCode2[ExitCode2["Failure"] = 1] = "Failure";
-    })(ExitCode || (exports2.ExitCode = ExitCode = {}));
-    function exportVariable2(name, val) {
-      const convertedVal = (0, utils_1.toCommandValue)(val);
-      process.env[name] = convertedVal;
-      const filePath = process.env["GITHUB_ENV"] || "";
-      if (filePath) {
-        return (0, file_command_1.issueFileCommand)("ENV", (0, file_command_1.prepareKeyValueMessage)(name, val));
-      }
-      (0, command_1.issueCommand)("set-env", { name }, convertedVal);
-    }
-    function setSecret2(secret) {
-      (0, command_1.issueCommand)("add-mask", {}, secret);
-    }
-    function addPath(inputPath) {
-      const filePath = process.env["GITHUB_PATH"] || "";
-      if (filePath) {
-        (0, file_command_1.issueFileCommand)("PATH", inputPath);
-      } else {
-        (0, command_1.issueCommand)("add-path", {}, inputPath);
-      }
-      process.env["PATH"] = `${inputPath}${path.delimiter}${process.env["PATH"]}`;
-    }
-    function getInput2(name, options) {
-      const val = process.env[`INPUT_${name.replace(/ /g, "_").toUpperCase()}`] || "";
-      if (options && options.required && !val) {
-        throw new Error(`Input required and not supplied: ${name}`);
-      }
-      if (options && options.trimWhitespace === false) {
-        return val;
-      }
-      return val.trim();
-    }
-    function getMultilineInput(name, options) {
-      const inputs = getInput2(name, options).split("\n").filter((x) => x !== "");
-      if (options && options.trimWhitespace === false) {
-        return inputs;
-      }
-      return inputs.map((input) => input.trim());
-    }
-    function getBooleanInput(name, options) {
-      const trueValue = ["true", "True", "TRUE"];
-      const falseValue = ["false", "False", "FALSE"];
-      const val = getInput2(name, options);
-      if (trueValue.includes(val))
-        return true;
-      if (falseValue.includes(val))
-        return false;
-      throw new TypeError(`Input does not meet YAML 1.2 "Core Schema" specification: ${name}
-Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
-    }
-    function setOutput2(name, value) {
-      const filePath = process.env["GITHUB_OUTPUT"] || "";
-      if (filePath) {
-        return (0, file_command_1.issueFileCommand)("OUTPUT", (0, file_command_1.prepareKeyValueMessage)(name, value));
-      }
-      process.stdout.write(os.EOL);
-      (0, command_1.issueCommand)("set-output", { name }, (0, utils_1.toCommandValue)(value));
-    }
-    function setCommandEcho(enabled) {
-      (0, command_1.issue)("echo", enabled ? "on" : "off");
-    }
-    function setFailed2(message) {
-      process.exitCode = ExitCode.Failure;
-      error(message);
-    }
-    function isDebug() {
-      return process.env["RUNNER_DEBUG"] === "1";
-    }
-    function debug(message) {
-      (0, command_1.issueCommand)("debug", {}, message);
-    }
-    function error(message, properties = {}) {
-      (0, command_1.issueCommand)("error", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
-    }
-    function warning3(message, properties = {}) {
-      (0, command_1.issueCommand)("warning", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
-    }
-    function notice(message, properties = {}) {
-      (0, command_1.issueCommand)("notice", (0, utils_1.toCommandProperties)(properties), message instanceof Error ? message.toString() : message);
-    }
-    function info3(message) {
-      process.stdout.write(message + os.EOL);
-    }
-    function startGroup(name) {
-      (0, command_1.issue)("group", name);
-    }
-    function endGroup() {
-      (0, command_1.issue)("endgroup");
-    }
-    function group(name, fn) {
-      return __awaiter(this, void 0, void 0, function* () {
-        startGroup(name);
-        let result;
-        try {
-          result = yield fn();
-        } finally {
-          endGroup();
-        }
-        return result;
-      });
-    }
-    function saveState(name, value) {
-      const filePath = process.env["GITHUB_STATE"] || "";
-      if (filePath) {
-        return (0, file_command_1.issueFileCommand)("STATE", (0, file_command_1.prepareKeyValueMessage)(name, value));
-      }
-      (0, command_1.issueCommand)("save-state", { name }, (0, utils_1.toCommandValue)(value));
-    }
-    function getState(name) {
-      return process.env[`STATE_${name}`] || "";
-    }
-    function getIDToken(aud) {
-      return __awaiter(this, void 0, void 0, function* () {
-        return yield oidc_utils_1.OidcClient.getIDToken(aud);
-      });
-    }
-    var summary_1 = require_summary();
-    Object.defineProperty(exports2, "summary", { enumerable: true, get: function() {
-      return summary_1.summary;
-    } });
-    var summary_2 = require_summary();
-    Object.defineProperty(exports2, "markdownSummary", { enumerable: true, get: function() {
-      return summary_2.markdownSummary;
-    } });
-    var path_utils_1 = require_path_utils();
-    Object.defineProperty(exports2, "toPosixPath", { enumerable: true, get: function() {
-      return path_utils_1.toPosixPath;
-    } });
-    Object.defineProperty(exports2, "toWin32Path", { enumerable: true, get: function() {
-      return path_utils_1.toWin32Path;
-    } });
-    Object.defineProperty(exports2, "toPlatformPath", { enumerable: true, get: function() {
-      return path_utils_1.toPlatformPath;
-    } });
-    exports2.platform = __importStar(require_platform());
+    })(ExitCode || (ExitCode = {}));
   }
 });
 
@@ -23775,7 +23206,7 @@ var require_formats = __commonJS({
 });
 
 // node_modules/qs/lib/utils.js
-var require_utils3 = __commonJS({
+var require_utils2 = __commonJS({
   "node_modules/qs/lib/utils.js"(exports2, module2) {
     "use strict";
     var formats = require_formats();
@@ -24199,7 +23630,7 @@ var require_stringify = __commonJS({
   "node_modules/qs/lib/stringify.js"(exports2, module2) {
     "use strict";
     var getSideChannel = require_side_channel();
-    var utils = require_utils3();
+    var utils = require_utils2();
     var formats = require_formats();
     var has = Object.prototype.hasOwnProperty;
     var arrayPrefixGenerators = {
@@ -24496,7 +23927,7 @@ var require_parse2 = __commonJS({
   "node_modules/qs/lib/parse.js"(exports2, module2) {
     "use strict";
     var getSideChannel = require_side_channel();
-    var utils = require_utils3();
+    var utils = require_utils2();
     var has = Object.prototype.hasOwnProperty;
     var isArray = Array.isArray;
     var getPrototypeOf = Object.getPrototypeOf;
@@ -24781,11 +24212,11 @@ var require_parse2 = __commonJS({
         segments[segments.length] = parent;
       }
       var n = key.length;
-      var open = first;
+      var open2 = first;
       var collected = 0;
-      while (open >= 0 && collected < options.depth) {
+      while (open2 >= 0 && collected < options.depth) {
         var level = 1;
-        var i = open + 1;
+        var i = open2 + 1;
         var close = -1;
         while (i < n && close < 0) {
           var cu = key.charCodeAt(i);
@@ -24800,23 +24231,23 @@ var require_parse2 = __commonJS({
           i += 1;
         }
         if (close < 0) {
-          segments[segments.length] = "[" + key.slice(open) + "]";
+          segments[segments.length] = "[" + key.slice(open2) + "]";
           return segments;
         }
-        var seg = key.slice(open, close + 1);
+        var seg = key.slice(open2, close + 1);
         var content = seg.slice(1, -1);
         if (!options.plainObjects && has.call(Object.prototype, content) && !options.allowPrototypes) {
           return;
         }
         segments[segments.length] = seg;
         collected += 1;
-        open = key.indexOf("[", close + 1);
+        open2 = key.indexOf("[", close + 1);
       }
-      if (open >= 0) {
+      if (open2 >= 0) {
         if (options.strictDepth === true) {
           throw new RangeError("Input depth exceeded depth option of " + options.depth + " and strictDepth is true");
         }
-        segments[segments.length] = "[" + key.slice(open) + "]";
+        segments[segments.length] = "[" + key.slice(open2) + "]";
       }
       return segments;
     };
@@ -24903,7 +24334,7 @@ var require_parse2 = __commonJS({
 });
 
 // node_modules/qs/lib/index.js
-var require_lib2 = __commonJS({
+var require_lib = __commonJS({
   "node_modules/qs/lib/index.js"(exports2, module2) {
     "use strict";
     var stringify = require_stringify();
@@ -24921,8 +24352,8 @@ var require_lib2 = __commonJS({
 var require_Util = __commonJS({
   "node_modules/typed-rest-client/Util.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
-      return new (P || (P = Promise))(function(resolve, reject) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -24938,20 +24369,20 @@ var require_Util = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : new P(function(resolve2) {
-            resolve2(result.value);
+          result.done ? resolve2(result.value) : new P(function(resolve3) {
+            resolve3(result.value);
           }).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var qs = require_lib2();
+    var qs = require_lib();
     var url = require("url");
-    var path = require("path");
+    var path6 = require("path");
     var zlib = require("zlib");
     function getUrl(resource, baseUrl, queryParams) {
-      const pathApi = path.posix || path;
+      const pathApi = path6.posix || path6;
       let requestUrl = "";
       if (!baseUrl) {
         requestUrl = resource;
@@ -24988,13 +24419,13 @@ var require_Util = __commonJS({
       return options;
     }
     function decompressGzippedContent(buffer, charset) {
-      return __awaiter(this, void 0, void 0, function* () {
-        return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
-          zlib.gunzip(buffer, function(error, buffer2) {
-            if (error) {
-              reject(error);
+      return __awaiter11(this, void 0, void 0, function* () {
+        return new Promise((resolve2, reject) => __awaiter11(this, void 0, void 0, function* () {
+          zlib.gunzip(buffer, function(error2, buffer2) {
+            if (error2) {
+              reject(error2);
             } else {
-              resolve(buffer2.toString(charset || "utf-8"));
+              resolve2(buffer2.toString(charset || "utf-8"));
             }
           });
         }));
@@ -25027,8 +24458,8 @@ var require_Util = __commonJS({
 var require_HttpClient = __commonJS({
   "node_modules/typed-rest-client/HttpClient.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
-      return new (P || (P = Promise))(function(resolve, reject) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -25044,8 +24475,8 @@ var require_HttpClient = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : new P(function(resolve2) {
-            resolve2(result.value);
+          result.done ? resolve2(result.value) : new P(function(resolve3) {
+            resolve3(result.value);
           }).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
@@ -25053,53 +24484,53 @@ var require_HttpClient = __commonJS({
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     var url = require("url");
-    var http = require("http");
-    var https = require("https");
+    var http2 = require("http");
+    var https2 = require("https");
     var util = require_Util();
-    var fs;
-    var tunnel;
-    var HttpCodes;
-    (function(HttpCodes2) {
-      HttpCodes2[HttpCodes2["OK"] = 200] = "OK";
-      HttpCodes2[HttpCodes2["MultipleChoices"] = 300] = "MultipleChoices";
-      HttpCodes2[HttpCodes2["MovedPermanently"] = 301] = "MovedPermanently";
-      HttpCodes2[HttpCodes2["ResourceMoved"] = 302] = "ResourceMoved";
-      HttpCodes2[HttpCodes2["SeeOther"] = 303] = "SeeOther";
-      HttpCodes2[HttpCodes2["NotModified"] = 304] = "NotModified";
-      HttpCodes2[HttpCodes2["UseProxy"] = 305] = "UseProxy";
-      HttpCodes2[HttpCodes2["SwitchProxy"] = 306] = "SwitchProxy";
-      HttpCodes2[HttpCodes2["TemporaryRedirect"] = 307] = "TemporaryRedirect";
-      HttpCodes2[HttpCodes2["PermanentRedirect"] = 308] = "PermanentRedirect";
-      HttpCodes2[HttpCodes2["BadRequest"] = 400] = "BadRequest";
-      HttpCodes2[HttpCodes2["Unauthorized"] = 401] = "Unauthorized";
-      HttpCodes2[HttpCodes2["PaymentRequired"] = 402] = "PaymentRequired";
-      HttpCodes2[HttpCodes2["Forbidden"] = 403] = "Forbidden";
-      HttpCodes2[HttpCodes2["NotFound"] = 404] = "NotFound";
-      HttpCodes2[HttpCodes2["MethodNotAllowed"] = 405] = "MethodNotAllowed";
-      HttpCodes2[HttpCodes2["NotAcceptable"] = 406] = "NotAcceptable";
-      HttpCodes2[HttpCodes2["ProxyAuthenticationRequired"] = 407] = "ProxyAuthenticationRequired";
-      HttpCodes2[HttpCodes2["RequestTimeout"] = 408] = "RequestTimeout";
-      HttpCodes2[HttpCodes2["Conflict"] = 409] = "Conflict";
-      HttpCodes2[HttpCodes2["Gone"] = 410] = "Gone";
-      HttpCodes2[HttpCodes2["TooManyRequests"] = 429] = "TooManyRequests";
-      HttpCodes2[HttpCodes2["InternalServerError"] = 500] = "InternalServerError";
-      HttpCodes2[HttpCodes2["NotImplemented"] = 501] = "NotImplemented";
-      HttpCodes2[HttpCodes2["BadGateway"] = 502] = "BadGateway";
-      HttpCodes2[HttpCodes2["ServiceUnavailable"] = 503] = "ServiceUnavailable";
-      HttpCodes2[HttpCodes2["GatewayTimeout"] = 504] = "GatewayTimeout";
-    })(HttpCodes = exports2.HttpCodes || (exports2.HttpCodes = {}));
-    var HttpRedirectCodes = [HttpCodes.MovedPermanently, HttpCodes.ResourceMoved, HttpCodes.SeeOther, HttpCodes.TemporaryRedirect, HttpCodes.PermanentRedirect];
-    var HttpResponseRetryCodes = [HttpCodes.BadGateway, HttpCodes.ServiceUnavailable, HttpCodes.GatewayTimeout];
+    var fs3;
+    var tunnel2;
+    var HttpCodes2;
+    (function(HttpCodes3) {
+      HttpCodes3[HttpCodes3["OK"] = 200] = "OK";
+      HttpCodes3[HttpCodes3["MultipleChoices"] = 300] = "MultipleChoices";
+      HttpCodes3[HttpCodes3["MovedPermanently"] = 301] = "MovedPermanently";
+      HttpCodes3[HttpCodes3["ResourceMoved"] = 302] = "ResourceMoved";
+      HttpCodes3[HttpCodes3["SeeOther"] = 303] = "SeeOther";
+      HttpCodes3[HttpCodes3["NotModified"] = 304] = "NotModified";
+      HttpCodes3[HttpCodes3["UseProxy"] = 305] = "UseProxy";
+      HttpCodes3[HttpCodes3["SwitchProxy"] = 306] = "SwitchProxy";
+      HttpCodes3[HttpCodes3["TemporaryRedirect"] = 307] = "TemporaryRedirect";
+      HttpCodes3[HttpCodes3["PermanentRedirect"] = 308] = "PermanentRedirect";
+      HttpCodes3[HttpCodes3["BadRequest"] = 400] = "BadRequest";
+      HttpCodes3[HttpCodes3["Unauthorized"] = 401] = "Unauthorized";
+      HttpCodes3[HttpCodes3["PaymentRequired"] = 402] = "PaymentRequired";
+      HttpCodes3[HttpCodes3["Forbidden"] = 403] = "Forbidden";
+      HttpCodes3[HttpCodes3["NotFound"] = 404] = "NotFound";
+      HttpCodes3[HttpCodes3["MethodNotAllowed"] = 405] = "MethodNotAllowed";
+      HttpCodes3[HttpCodes3["NotAcceptable"] = 406] = "NotAcceptable";
+      HttpCodes3[HttpCodes3["ProxyAuthenticationRequired"] = 407] = "ProxyAuthenticationRequired";
+      HttpCodes3[HttpCodes3["RequestTimeout"] = 408] = "RequestTimeout";
+      HttpCodes3[HttpCodes3["Conflict"] = 409] = "Conflict";
+      HttpCodes3[HttpCodes3["Gone"] = 410] = "Gone";
+      HttpCodes3[HttpCodes3["TooManyRequests"] = 429] = "TooManyRequests";
+      HttpCodes3[HttpCodes3["InternalServerError"] = 500] = "InternalServerError";
+      HttpCodes3[HttpCodes3["NotImplemented"] = 501] = "NotImplemented";
+      HttpCodes3[HttpCodes3["BadGateway"] = 502] = "BadGateway";
+      HttpCodes3[HttpCodes3["ServiceUnavailable"] = 503] = "ServiceUnavailable";
+      HttpCodes3[HttpCodes3["GatewayTimeout"] = 504] = "GatewayTimeout";
+    })(HttpCodes2 = exports2.HttpCodes || (exports2.HttpCodes = {}));
+    var HttpRedirectCodes2 = [HttpCodes2.MovedPermanently, HttpCodes2.ResourceMoved, HttpCodes2.SeeOther, HttpCodes2.TemporaryRedirect, HttpCodes2.PermanentRedirect];
+    var HttpResponseRetryCodes2 = [HttpCodes2.BadGateway, HttpCodes2.ServiceUnavailable, HttpCodes2.GatewayTimeout];
     var NetworkRetryErrors = ["ECONNRESET", "ENOTFOUND", "ESOCKETTIMEDOUT", "ETIMEDOUT", "ECONNREFUSED"];
-    var RetryableHttpVerbs = ["OPTIONS", "GET", "DELETE", "HEAD"];
-    var ExponentialBackoffCeiling = 10;
-    var ExponentialBackoffTimeSlice = 5;
-    var HttpClientResponse = class {
+    var RetryableHttpVerbs2 = ["OPTIONS", "GET", "DELETE", "HEAD"];
+    var ExponentialBackoffCeiling2 = 10;
+    var ExponentialBackoffTimeSlice2 = 5;
+    var HttpClientResponse2 = class {
       constructor(message) {
         this.message = message;
       }
       readBody() {
-        return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+        return new Promise((resolve2, reject) => __awaiter11(this, void 0, void 0, function* () {
           const chunks = [];
           const encodingCharset = util.obtainContentCharset(this);
           const contentEncoding = this.message.headers["content-encoding"] || "";
@@ -25108,13 +24539,13 @@ var require_HttpClient = __commonJS({
             const chunk = typeof data === "string" ? Buffer.from(data, encodingCharset) : data;
             chunks.push(chunk);
           }).on("end", function() {
-            return __awaiter(this, void 0, void 0, function* () {
+            return __awaiter11(this, void 0, void 0, function* () {
               const buffer = Buffer.concat(chunks);
               if (isGzippedEncoded) {
                 const gunzippedBody = yield util.decompressGzippedContent(buffer, encodingCharset);
-                resolve(gunzippedBody);
+                resolve2(gunzippedBody);
               } else {
-                resolve(buffer.toString(encodingCharset));
+                resolve2(buffer.toString(encodingCharset));
               }
             });
           }).on("error", function(err) {
@@ -25123,7 +24554,7 @@ var require_HttpClient = __commonJS({
         }));
       }
     };
-    exports2.HttpClientResponse = HttpClientResponse;
+    exports2.HttpClientResponse = HttpClientResponse2;
     function isHttps(requestUrl) {
       let parsedUrl = url.parse(requestUrl);
       return parsedUrl.protocol === "https:";
@@ -25135,7 +24566,7 @@ var require_HttpClient = __commonJS({
       EnvironmentVariables2["HTTPS_PROXY"] = "HTTPS_PROXY";
       EnvironmentVariables2["NO_PROXY"] = "NO_PROXY";
     })(EnvironmentVariables || (EnvironmentVariables = {}));
-    var HttpClient = class {
+    var HttpClient2 = class {
       constructor(userAgent, handlers, requestOptions) {
         this._ignoreSslError = false;
         this._allowRedirects = true;
@@ -25169,15 +24600,15 @@ var require_HttpClient = __commonJS({
           }
           this._certConfig = requestOptions.cert;
           if (this._certConfig) {
-            fs = require("fs");
-            if (this._certConfig.caFile && fs.existsSync(this._certConfig.caFile)) {
-              this._ca = fs.readFileSync(this._certConfig.caFile, "utf8");
+            fs3 = require("fs");
+            if (this._certConfig.caFile && fs3.existsSync(this._certConfig.caFile)) {
+              this._ca = fs3.readFileSync(this._certConfig.caFile, "utf8");
             }
-            if (this._certConfig.certFile && fs.existsSync(this._certConfig.certFile)) {
-              this._cert = fs.readFileSync(this._certConfig.certFile, "utf8");
+            if (this._certConfig.certFile && fs3.existsSync(this._certConfig.certFile)) {
+              this._cert = fs3.readFileSync(this._certConfig.certFile, "utf8");
             }
-            if (this._certConfig.keyFile && fs.existsSync(this._certConfig.keyFile)) {
-              this._key = fs.readFileSync(this._certConfig.keyFile, "utf8");
+            if (this._certConfig.keyFile && fs3.existsSync(this._certConfig.keyFile)) {
+              this._key = fs3.readFileSync(this._certConfig.keyFile, "utf8");
             }
           }
           if (requestOptions.allowRedirects != null) {
@@ -25230,18 +24661,18 @@ var require_HttpClient = __commonJS({
        * Prefer get, del, post and patch
        */
       request(verb, requestUrl, data, headers) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (this._disposed) {
             throw new Error("Client has already been disposed.");
           }
           let parsedUrl = url.parse(requestUrl);
-          let info3 = this._prepareRequest(verb, parsedUrl, headers);
-          let maxTries = this._allowRetries && RetryableHttpVerbs.indexOf(verb) != -1 ? this._maxRetries + 1 : 1;
+          let info2 = this._prepareRequest(verb, parsedUrl, headers);
+          let maxTries = this._allowRetries && RetryableHttpVerbs2.indexOf(verb) != -1 ? this._maxRetries + 1 : 1;
           let numTries = 0;
           let response;
           while (numTries < maxTries) {
             try {
-              response = yield this.requestRaw(info3, data);
+              response = yield this.requestRaw(info2, data);
             } catch (err) {
               numTries++;
               if (err && err.code && NetworkRetryErrors.indexOf(err.code) > -1 && numTries < maxTries) {
@@ -25250,7 +24681,7 @@ var require_HttpClient = __commonJS({
               }
               throw err;
             }
-            if (response && response.message && response.message.statusCode === HttpCodes.Unauthorized) {
+            if (response && response.message && response.message.statusCode === HttpCodes2.Unauthorized) {
               let authenticationHandler;
               for (let i = 0; i < this.handlers.length; i++) {
                 if (this.handlers[i].canHandleAuthentication(response)) {
@@ -25259,13 +24690,13 @@ var require_HttpClient = __commonJS({
                 }
               }
               if (authenticationHandler) {
-                return authenticationHandler.handleAuthentication(this, info3, data);
+                return authenticationHandler.handleAuthentication(this, info2, data);
               } else {
                 return response;
               }
             }
             let redirectsRemaining = this._maxRedirects;
-            while (HttpRedirectCodes.indexOf(response.message.statusCode) != -1 && this._allowRedirects && redirectsRemaining > 0) {
+            while (HttpRedirectCodes2.indexOf(response.message.statusCode) != -1 && this._allowRedirects && redirectsRemaining > 0) {
               const redirectUrl = response.message.headers["location"];
               if (!redirectUrl) {
                 break;
@@ -25275,11 +24706,11 @@ var require_HttpClient = __commonJS({
                 throw new Error("Redirect from HTTPS to HTTP protocol. This downgrade is not allowed for security reasons. If you want to allow this behavior, set the allowRedirectDowngrade option to true.");
               }
               yield response.readBody();
-              info3 = this._prepareRequest(verb, parsedRedirectUrl, headers);
-              response = yield this.requestRaw(info3, data);
+              info2 = this._prepareRequest(verb, parsedRedirectUrl, headers);
+              response = yield this.requestRaw(info2, data);
               redirectsRemaining--;
             }
-            if (HttpResponseRetryCodes.indexOf(response.message.statusCode) == -1) {
+            if (HttpResponseRetryCodes2.indexOf(response.message.statusCode) == -1) {
               return response;
             }
             numTries += 1;
@@ -25305,15 +24736,15 @@ var require_HttpClient = __commonJS({
        * @param info
        * @param data
        */
-      requestRaw(info3, data) {
-        return new Promise((resolve, reject) => {
+      requestRaw(info2, data) {
+        return new Promise((resolve2, reject) => {
           let callbackForResult = function(err, res) {
             if (err) {
               reject(err);
             }
-            resolve(res);
+            resolve2(res);
           };
-          this.requestRawWithCallback(info3, data, callbackForResult);
+          this.requestRawWithCallback(info2, data, callbackForResult);
         });
       }
       /**
@@ -25322,10 +24753,10 @@ var require_HttpClient = __commonJS({
        * @param data
        * @param onResult
        */
-      requestRawWithCallback(info3, data, onResult) {
+      requestRawWithCallback(info2, data, onResult) {
         let socket;
         if (typeof data === "string") {
-          info3.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
+          info2.options.headers["Content-Length"] = Buffer.byteLength(data, "utf8");
         }
         let callbackCalled = false;
         let handleResult = (err, res) => {
@@ -25334,8 +24765,8 @@ var require_HttpClient = __commonJS({
             onResult(err, res);
           }
         };
-        let req = info3.httpModule.request(info3.options, (msg) => {
-          let res = new HttpClientResponse(msg);
+        let req = info2.httpModule.request(info2.options, (msg) => {
+          let res = new HttpClientResponse2(msg);
           handleResult(null, res);
         });
         req.on("socket", (sock) => {
@@ -25345,7 +24776,7 @@ var require_HttpClient = __commonJS({
           if (socket) {
             socket.destroy();
           }
-          handleResult(new Error("Request timeout: " + info3.options.path), null);
+          handleResult(new Error("Request timeout: " + info2.options.path), null);
         });
         req.on("error", function(err) {
           handleResult(err, null);
@@ -25363,29 +24794,29 @@ var require_HttpClient = __commonJS({
         }
       }
       _prepareRequest(method, requestUrl, headers) {
-        const info3 = {};
-        info3.parsedUrl = requestUrl;
-        const usingSsl = info3.parsedUrl.protocol === "https:";
-        info3.httpModule = usingSsl ? https : http;
+        const info2 = {};
+        info2.parsedUrl = requestUrl;
+        const usingSsl = info2.parsedUrl.protocol === "https:";
+        info2.httpModule = usingSsl ? https2 : http2;
         const defaultPort = usingSsl ? 443 : 80;
-        info3.options = {};
-        info3.options.host = info3.parsedUrl.hostname;
-        info3.options.port = info3.parsedUrl.port ? parseInt(info3.parsedUrl.port) : defaultPort;
-        info3.options.path = (info3.parsedUrl.pathname || "") + (info3.parsedUrl.search || "");
-        info3.options.method = method;
-        info3.options.timeout = this.requestOptions && this.requestOptions.socketTimeout || this._socketTimeout;
-        this._socketTimeout = info3.options.timeout;
-        info3.options.headers = this._mergeHeaders(headers);
+        info2.options = {};
+        info2.options.host = info2.parsedUrl.hostname;
+        info2.options.port = info2.parsedUrl.port ? parseInt(info2.parsedUrl.port) : defaultPort;
+        info2.options.path = (info2.parsedUrl.pathname || "") + (info2.parsedUrl.search || "");
+        info2.options.method = method;
+        info2.options.timeout = this.requestOptions && this.requestOptions.socketTimeout || this._socketTimeout;
+        this._socketTimeout = info2.options.timeout;
+        info2.options.headers = this._mergeHeaders(headers);
         if (this.userAgent != null) {
-          info3.options.headers["user-agent"] = this.userAgent;
+          info2.options.headers["user-agent"] = this.userAgent;
         }
-        info3.options.agent = this._getAgent(info3.parsedUrl);
+        info2.options.agent = this._getAgent(info2.parsedUrl);
         if (this.handlers && !this._isPresigned(url.format(requestUrl))) {
           this.handlers.forEach((handler) => {
-            handler.prepareRequest(info3.options);
+            handler.prepareRequest(info2.options);
           });
         }
-        return info3;
+        return info2;
       }
       _isPresigned(requestUrl) {
         if (this.requestOptions && this.requestOptions.presignedUrlPatterns) {
@@ -25399,11 +24830,11 @@ var require_HttpClient = __commonJS({
         return false;
       }
       _mergeHeaders(headers) {
-        const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
+        const lowercaseKeys2 = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
         if (this.requestOptions && this.requestOptions.headers) {
-          return Object.assign({}, lowercaseKeys(this.requestOptions.headers), lowercaseKeys(headers));
+          return Object.assign({}, lowercaseKeys2(this.requestOptions.headers), lowercaseKeys2(headers));
         }
-        return lowercaseKeys(headers || {});
+        return lowercaseKeys2(headers || {});
       }
       _getAgent(parsedUrl) {
         let agent;
@@ -25421,11 +24852,11 @@ var require_HttpClient = __commonJS({
         const usingSsl = parsedUrl.protocol === "https:";
         let maxSockets = 100;
         if (!!this.requestOptions) {
-          maxSockets = this.requestOptions.maxSockets || http.globalAgent.maxSockets;
+          maxSockets = this.requestOptions.maxSockets || http2.globalAgent.maxSockets;
         }
         if (useProxy) {
-          if (!tunnel) {
-            tunnel = require_tunnel2();
+          if (!tunnel2) {
+            tunnel2 = require_tunnel2();
           }
           const agentOptions = {
             maxSockets,
@@ -25439,20 +24870,20 @@ var require_HttpClient = __commonJS({
           let tunnelAgent;
           const overHttps = proxy.proxyUrl.protocol === "https:";
           if (usingSsl) {
-            tunnelAgent = overHttps ? tunnel.httpsOverHttps : tunnel.httpsOverHttp;
+            tunnelAgent = overHttps ? tunnel2.httpsOverHttps : tunnel2.httpsOverHttp;
           } else {
-            tunnelAgent = overHttps ? tunnel.httpOverHttps : tunnel.httpOverHttp;
+            tunnelAgent = overHttps ? tunnel2.httpOverHttps : tunnel2.httpOverHttp;
           }
           agent = tunnelAgent(agentOptions);
           this._proxyAgent = agent;
         }
         if (this._keepAlive && !agent) {
           const options = { keepAlive: this._keepAlive, maxSockets };
-          agent = usingSsl ? new https.Agent(options) : new http.Agent(options);
+          agent = usingSsl ? new https2.Agent(options) : new http2.Agent(options);
           this._agent = agent;
         }
         if (!agent) {
-          agent = usingSsl ? https.globalAgent : http.globalAgent;
+          agent = usingSsl ? https2.globalAgent : http2.globalAgent;
         }
         if (usingSsl && this._ignoreSslError) {
           agent.options = Object.assign(agent.options || {}, { rejectUnauthorized: false });
@@ -25503,12 +24934,12 @@ var require_HttpClient = __commonJS({
         return bypass;
       }
       _performExponentialBackoff(retryNumber) {
-        retryNumber = Math.min(ExponentialBackoffCeiling, retryNumber);
-        const ms = ExponentialBackoffTimeSlice * Math.pow(2, retryNumber);
-        return new Promise((resolve) => setTimeout(() => resolve(), ms));
+        retryNumber = Math.min(ExponentialBackoffCeiling2, retryNumber);
+        const ms = ExponentialBackoffTimeSlice2 * Math.pow(2, retryNumber);
+        return new Promise((resolve2) => setTimeout(() => resolve2(), ms));
       }
     };
-    exports2.HttpClient = HttpClient;
+    exports2.HttpClient = HttpClient2;
   }
 });
 
@@ -25543,13 +24974,13 @@ var require_RequestClient = __commonJS({
 var require_WebClient = __commonJS({
   "node_modules/azure-actions-webclient/WebClient.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -25565,14 +24996,14 @@ var require_WebClient = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core4 = require_core();
-    var fs = require("fs");
+    var core = (init_core(), __toCommonJS(core_exports));
+    var fs3 = require("fs");
     var RequestClient_1 = require_RequestClient();
     var DEFAULT_RETRIABLE_ERROR_CODES = ["ETIMEDOUT", "ECONNRESET", "ENOTFOUND", "ESOCKETTIMEDOUT", "ECONNREFUSED", "EHOSTUNREACH", "EPIPE", "EA_AGAIN"];
     var DEFAULT_RETRIABLE_STATUS_CODES = [408, 409, 500, 502, 503, 504];
@@ -25583,7 +25014,7 @@ var require_WebClient = __commonJS({
         this._httpClient = RequestClient_1.RequestClient.GetInstance();
       }
       sendRequest(request, options) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let i = 0;
           let retryCount = options && options.retryCount ? options.retryCount : DEFAULT_RETRY_COUNT;
           let retryIntervalInSeconds = options && options.retryIntervalInSeconds ? options.retryIntervalInSeconds : DEFAULT_RETRY_INTERVAL_SECONDS;
@@ -25593,34 +25024,34 @@ var require_WebClient = __commonJS({
           while (true) {
             try {
               if (request.body && typeof request.body !== "string" && !request.body["readable"]) {
-                request.body = fs.createReadStream(request.body["path"]);
+                request.body = fs3.createReadStream(request.body["path"]);
               }
               let response = yield this._sendRequestInternal(request);
               if (retriableStatusCodes.indexOf(response.statusCode) != -1 && ++i < retryCount) {
-                core4.debug(`Encountered a retriable status code: ${response.statusCode}. Message: '${response.statusMessage}'.`);
+                core.debug(`Encountered a retriable status code: ${response.statusCode}. Message: '${response.statusMessage}'.`);
                 yield this._sleep(timeToWait);
                 timeToWait = timeToWait * retryIntervalInSeconds + retryIntervalInSeconds;
                 continue;
               }
               return response;
-            } catch (error) {
-              if (retriableErrorCodes.indexOf(error.code) != -1 && ++i < retryCount) {
-                core4.debug(`Encountered a retriable error:${error.code}. Message: ${error.message}.`);
+            } catch (error2) {
+              if (retriableErrorCodes.indexOf(error2.code) != -1 && ++i < retryCount) {
+                core.debug(`Encountered a retriable error:${error2.code}. Message: ${error2.message}.`);
                 yield this._sleep(timeToWait);
                 timeToWait = timeToWait * retryIntervalInSeconds + retryIntervalInSeconds;
               } else {
-                if (error.code) {
-                  core4.error(error.code);
+                if (error2.code) {
+                  core.error(error2.code);
                 }
-                throw error;
+                throw error2;
               }
             }
           }
         });
       }
       _sendRequestInternal(request) {
-        return __awaiter(this, void 0, void 0, function* () {
-          core4.debug(`[${request.method}] ${request.uri}`);
+        return __awaiter11(this, void 0, void 0, function* () {
+          core.debug(`[${request.method}] ${request.uri}`);
           let response = yield this._httpClient.request(request.method, request.uri, request.body || "", request.headers);
           if (!response) {
             throw new Error(`Unexpected end of request. Http request: [${request.method}] ${request.uri} returned a null Http response.`);
@@ -25629,15 +25060,15 @@ var require_WebClient = __commonJS({
         });
       }
       _toWebResponse(response) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let resBody;
           let body = yield response.readBody();
           if (!!body) {
             try {
               resBody = JSON.parse(body);
-            } catch (error) {
-              core4.debug(`Could not parse response body.`);
-              core4.debug(JSON.stringify(error));
+            } catch (error2) {
+              core.debug(`Could not parse response body.`);
+              core.debug(JSON.stringify(error2));
             }
           }
           return {
@@ -25649,8 +25080,8 @@ var require_WebClient = __commonJS({
         });
       }
       _sleep(sleepDurationInSeconds) {
-        return new Promise((resolve) => {
-          setTimeout(resolve, sleepDurationInSeconds * 1e3);
+        return new Promise((resolve2) => {
+          setTimeout(resolve2, sleepDurationInSeconds * 1e3);
         });
       }
     };
@@ -25662,13 +25093,13 @@ var require_WebClient = __commonJS({
 var require_AzureRestClient = __commonJS({
   "node_modules/azure-actions-webclient/AzureRestClient.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -25684,17 +25115,17 @@ var require_AzureRestClient = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core4 = require_core();
+    var core = (init_core(), __toCommonJS(core_exports));
     var WebClient_1 = require_WebClient();
     var ApiResult = class {
-      constructor(error, result, request, response) {
-        this.error = error;
+      constructor(error2, result, request, response) {
+        this.error = error2;
         this.result = result;
         this.request = request;
         this.response = response;
@@ -25705,16 +25136,16 @@ var require_AzureRestClient = __commonJS({
     };
     exports2.AzureError = AzureError;
     function ToError(response) {
-      let error = new AzureError();
-      error.statusCode = response.statusCode;
-      error.message = response.body;
+      let error2 = new AzureError();
+      error2.statusCode = response.statusCode;
+      error2.message = response.body;
       if (response.body && response.body.error) {
-        error.code = response.body.error.code;
-        error.message = response.body.error.message;
-        error.details = response.body.error.details;
-        core4.error(error.message);
+        error2.code = response.body.error.code;
+        error2.message = response.body.error.message;
+        error2.details = response.body.error.details;
+        core.error(error2.message);
       }
-      return error;
+      return error2;
     }
     exports2.ToError = ToError;
     var ServiceClient = class {
@@ -25746,7 +25177,7 @@ var require_AzureRestClient = __commonJS({
         return requestUri;
       }
       beginRequest(request, tokenArgs) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let token = yield this._authorizer.getToken(false, tokenArgs);
           request.headers = request.headers || {};
           request.headers["Authorization"] = `Bearer ${token}`;
@@ -25762,7 +25193,7 @@ var require_AzureRestClient = __commonJS({
           } catch (exception) {
             let exceptionString = exception.toString();
             if (exceptionString.indexOf("Hostname/IP doesn't match certificates's altnames") != -1 || exceptionString.indexOf("unable to verify the first certificate") != -1 || exceptionString.indexOf("unable to get local issuer certificate") != -1) {
-              core4.warning("You're probably using a self-signed certificate in the SSL certificate validation chain. To resolve them you need to export a variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
+              core.warning("You're probably using a self-signed certificate in the SSL certificate validation chain. To resolve them you need to export a variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
               throw exception;
             }
           }
@@ -25770,7 +25201,7 @@ var require_AzureRestClient = __commonJS({
         });
       }
       accumulateResultFromPagedResult(nextLinkUrl) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let result = [];
           while (!!nextLinkUrl) {
             let nextRequest = {
@@ -25791,7 +25222,7 @@ var require_AzureRestClient = __commonJS({
         });
       }
       getLongRunningOperationResult(response) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let timeoutInMinutes = 2;
           let timeout = (/* @__PURE__ */ new Date()).getTime() + timeoutInMinutes * 60 * 1e3;
           let request = {
@@ -25803,7 +25234,7 @@ var require_AzureRestClient = __commonJS({
           }
           while (true) {
             response = yield this.beginRequest(request);
-            core4.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
+            core.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
             if (response.statusCode === 202 || response.body && (response.body.status == "Accepted" || response.body.status == "Running" || response.body.status == "InProgress")) {
               if (timeout < (/* @__PURE__ */ new Date()).getTime()) {
                 throw new Error(`Async polling request timed out. URI: ${request.uri}`);
@@ -25823,8 +25254,8 @@ var require_AzureRestClient = __commonJS({
         return this._authorizer.getToken();
       }
       _sleep(sleepDurationInSeconds) {
-        return new Promise((resolve) => {
-          setTimeout(resolve, sleepDurationInSeconds * 1e3);
+        return new Promise((resolve2) => {
+          setTimeout(resolve2, sleepDurationInSeconds * 1e3);
         });
       }
     };
@@ -25838,15 +25269,15 @@ var require_ErrorHandlerUtility = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getFormattedError = void 0;
-    function getFormattedError(error) {
-      if (error && error.message) {
-        if (error.statusCode) {
-          var errorMessage = typeof error.message.valueOf() == "string" ? error.message : (error.message.Code || error.message.code) + " - " + (error.message.Message || error.message.message);
-          error.message = `${errorMessage} (CODE: ${error.statusCode})`;
+    function getFormattedError(error2) {
+      if (error2 && error2.message) {
+        if (error2.statusCode) {
+          var errorMessage = typeof error2.message.valueOf() == "string" ? error2.message : (error2.message.Code || error2.message.code) + " - " + (error2.message.Message || error2.message.message);
+          error2.message = `${errorMessage} (CODE: ${error2.statusCode})`;
         }
-        return error.message;
+        return error2.message;
       }
-      return error;
+      return error2;
     }
     exports2.getFormattedError = getFormattedError;
   }
@@ -25856,13 +25287,13 @@ var require_ErrorHandlerUtility = __commonJS({
 var require_azure_app_service = __commonJS({
   "node_modules/azure-actions-appservice-rest/Arm/azure-app-service.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -25878,7 +25309,7 @@ var require_azure_app_service = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -25887,7 +25318,7 @@ var require_azure_app_service = __commonJS({
     exports2.AzureAppService = exports2.WebsiteEnableSyncUpdateSiteKey = void 0;
     var AzureRestClient_1 = require_AzureRestClient();
     var ErrorHandlerUtility_1 = require_ErrorHandlerUtility();
-    var core4 = require_core();
+    var core = (init_core(), __toCommonJS(core_exports));
     exports2.WebsiteEnableSyncUpdateSiteKey = "WEBSITE_ENABLE_SYNC_UPDATE_SITE";
     var AzureAppService3 = class {
       constructor(endpoint, resourceGroup, name, slot, appKind, isConsumptionApp) {
@@ -25899,7 +25330,7 @@ var require_azure_app_service = __commonJS({
         this._isConsumptionApp = isConsumptionApp;
       }
       get(force) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (force || !this._appServiceConfigurationDetails) {
             this._appServiceConfigurationDetails = yield this._get();
           }
@@ -25907,7 +25338,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       restart() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var slotUrl = !!this._slot ? `/slots/${this._slot}` : "";
             var webRequest = {
@@ -25919,7 +25350,7 @@ var require_azure_app_service = __commonJS({
             };
             console.log("Restarting app service: " + this._getFormattedName());
             var response = yield this._client.beginRequest(webRequest);
-            core4.debug(`Restart response: ${JSON.stringify(response)}`);
+            core.debug(`Restart response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               console.log("Deployment passed");
             } else if (response.statusCode == 202) {
@@ -25928,13 +25359,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             console.log("Restarted app service: " + this._getFormattedName());
-          } catch (error) {
-            throw Error("Failed to restart app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to restart app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       getPublishingProfileWithSecrets(force) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (force || !this._appServicePublishingProfile) {
             this._appServicePublishingProfile = yield this._getPublishingProfileWithSecrets();
           }
@@ -25942,7 +25373,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       getPublishingCredentials() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "POST",
@@ -25956,8 +25387,8 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to fetch publishing credentials for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to fetch publishing credentials for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
@@ -25965,7 +25396,7 @@ var require_azure_app_service = __commonJS({
         return this._client.getAccessToken();
       }
       getApplicationSettings(force) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (force || !this._appServiceApplicationSetings) {
             this._appServiceApplicationSetings = yield this._getApplicationSettings();
           }
@@ -25973,7 +25404,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       updateApplicationSettings(applicationSettings) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "PUT",
@@ -25988,18 +25419,18 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update application settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update application settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       patchApplicationSettings(addProperties, deleteProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var applicationSettings = yield this.getApplicationSettings();
           var isNewValueUpdated = false;
           for (var key in addProperties) {
             if (applicationSettings.properties[key] != addProperties[key]) {
-              core4.debug(`Value of ${key} has been changed to ${addProperties[key]}`);
+              core.debug(`Value of ${key} has been changed to ${addProperties[key]}`);
               isNewValueUpdated = true;
             }
             applicationSettings.properties[key] = addProperties[key];
@@ -26007,7 +25438,7 @@ var require_azure_app_service = __commonJS({
           for (var key in deleteProperties) {
             if (key in applicationSettings.properties) {
               delete applicationSettings.properties[key];
-              core4.debug(`Removing app setting : ${key}`);
+              core.debug(`Removing app setting : ${key}`);
               isNewValueUpdated = true;
             }
           }
@@ -26019,7 +25450,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       patchApplicationSettingsSlot(addProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var appSettingsSlotSettings = yield this.getSlotConfigurationNames();
           let appSettingNames = appSettingsSlotSettings.properties.appSettingNames;
           var isNewValueUpdated = false;
@@ -26029,7 +25460,7 @@ var require_azure_app_service = __commonJS({
                 if (appSettingNames.length == 0 || !appSettingNames.includes(addProperties[key].name)) {
                   appSettingNames.push(addProperties[key].name);
                 }
-                core4.debug(`Slot setting updated for key : ${addProperties[key].name}`);
+                core.debug(`Slot setting updated for key : ${addProperties[key].name}`);
                 isNewValueUpdated = true;
               }
             }
@@ -26041,7 +25472,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       syncFunctionTriggersViaHostruntime() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             let i = 0;
             let retryCount = 5;
@@ -26070,13 +25501,13 @@ var require_azure_app_service = __commonJS({
                 throw AzureRestClient_1.ToError(response);
               }
             }
-          } catch (error) {
-            throw Error("Failed to sync triggers via host runtime for function app " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to sync triggers via host runtime for function app " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       getConfiguration() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "GET",
@@ -26090,13 +25521,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       updateConfiguration(applicationSettings) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "PUT",
@@ -26111,13 +25542,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       patchConfiguration(properties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "PATCH",
@@ -26132,13 +25563,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to patch configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to patch configuration settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       getConnectionStrings(force) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (force || !this._appServiceConnectionString) {
             this._appServiceConnectionString = yield this._getConnectionStrings();
           }
@@ -26146,7 +25577,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       getSlotConfigurationNames(force) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (force || !this._appServiceConfigurationSettings) {
             this._appServiceConfigurationSettings = yield this._getSlotConfigurationNames();
           }
@@ -26154,12 +25585,12 @@ var require_azure_app_service = __commonJS({
         });
       }
       patchConnectionString(addProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var connectionStringSettings = yield this.getConnectionStrings();
           var isNewValueUpdated = false;
           for (var key in addProperties) {
             if (JSON.stringify(connectionStringSettings.properties[key]) != JSON.stringify(addProperties[key])) {
-              core4.debug(`Value of ${key} has been changed to ${JSON.stringify(addProperties[key])}`);
+              core.debug(`Value of ${key} has been changed to ${JSON.stringify(addProperties[key])}`);
               isNewValueUpdated = true;
             }
             connectionStringSettings.properties[key] = addProperties[key];
@@ -26171,7 +25602,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       updateConnectionStrings(connectionStringSettings) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var slotUrl = !!this._slot ? `/slots/${this._slot}` : "";
             var httpRequest = {
@@ -26187,13 +25618,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update App service " + this._getFormattedName() + " Connection Strings.\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update App service " + this._getFormattedName() + " Connection Strings.\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       patchConnectionStringSlot(addProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var connectionStringSlotSettings = yield this.getSlotConfigurationNames();
           let connectionStringNames = connectionStringSlotSettings.properties.connectionStringNames;
           var isNewValueUpdated = false;
@@ -26203,7 +25634,7 @@ var require_azure_app_service = __commonJS({
                 if (connectionStringNames.length == 0 || !connectionStringNames.includes(key)) {
                   connectionStringNames.push(key);
                 }
-                core4.debug(`Slot setting updated for key : ${key}`);
+                core.debug(`Slot setting updated for key : ${key}`);
                 isNewValueUpdated = true;
               }
             }
@@ -26214,7 +25645,7 @@ var require_azure_app_service = __commonJS({
         });
       }
       updateSlotConfigSettings(SlotConfigSettings) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "PUT",
@@ -26229,13 +25660,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update App service " + this._getFormattedName() + " Configuration Slot Settings.\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update App service " + this._getFormattedName() + " Configuration Slot Settings.\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       getMetadata() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "POST",
@@ -26249,13 +25680,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get app service Meta data for " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get app service Meta data for " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       updateMetadata(applicationSettings) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "PUT",
@@ -26270,13 +25701,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update app serviceMeta data for " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update app serviceMeta data for " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       patchMetadata(properties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var applicationSettings = yield this.getMetadata();
           for (var key in properties) {
             applicationSettings.properties[key] = properties[key];
@@ -26288,7 +25719,7 @@ var require_azure_app_service = __commonJS({
         return this._slot ? this._slot : "production";
       }
       _getPublishingProfileWithSecrets() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "POST",
@@ -26303,13 +25734,13 @@ var require_azure_app_service = __commonJS({
             }
             var publishingProfile = response.body;
             return publishingProfile;
-          } catch (error) {
-            throw Error("Failed to fetch publishing profile for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to fetch publishing profile for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       _getApplicationSettings() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "POST",
@@ -26323,13 +25754,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get application settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get application settings for app service " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       _getConnectionStrings() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var slotUrl = !!this._slot ? `/slots/${this._slot}` : "";
             var httpRequest = {
@@ -26344,13 +25775,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get App service " + this._getFormattedName() + " Connection Strings.\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get App service " + this._getFormattedName() + " Connection Strings.\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       _getSlotConfigurationNames() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "GET",
@@ -26364,13 +25795,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get App service " + this._getFormattedName() + " Slot Configuration Names.\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get App service " + this._getFormattedName() + " Slot Configuration Names.\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       _get() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "GET",
@@ -26385,8 +25816,8 @@ var require_azure_app_service = __commonJS({
             }
             var appDetails = response.body;
             return appDetails;
-          } catch (error) {
-            throw Error("Failed to fetch app service " + this._getFormattedName() + " details.\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to fetch app service " + this._getFormattedName() + " details.\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
@@ -26397,12 +25828,12 @@ var require_azure_app_service = __commonJS({
         return this._name;
       }
       _sleep(sleepDurationInSeconds) {
-        return new Promise((resolve) => {
-          setTimeout(resolve, sleepDurationInSeconds * 1e3);
+        return new Promise((resolve2) => {
+          setTimeout(resolve2, sleepDurationInSeconds * 1e3);
         });
       }
       updateSiteContainer(containerProperties, siteContainerName) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var slotUrl = !!this._slot ? `/slots/${this._slot}` : "";
             var httpRequest = {
@@ -26420,13 +25851,13 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to update SiteContainer " + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update SiteContainer " + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
       _getAppServiceInstances() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var slotUrl = !!this._slot ? `/slots/${this._slot}` : "";
             var httpRequest = {
@@ -26441,8 +25872,8 @@ var require_azure_app_service = __commonJS({
               throw AzureRestClient_1.ToError(response);
             }
             return response.body;
-          } catch (error) {
-            throw Error("Failed to get app service instances " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get app service instances " + this._getFormattedName() + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
@@ -26455,13 +25886,13 @@ var require_azure_app_service = __commonJS({
 var require_KuduServiceClient = __commonJS({
   "node_modules/azure-actions-appservice-rest/Kudu/KuduServiceClient.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -26477,7 +25908,7 @@ var require_KuduServiceClient = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -26485,7 +25916,7 @@ var require_KuduServiceClient = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.KuduServiceClient = void 0;
     var WebClient_1 = require_WebClient();
-    var core4 = require_core();
+    var core = (init_core(), __toCommonJS(core_exports));
     var KuduServiceClient = class {
       constructor(scmUri, accessToken, accessTokenType, cookie) {
         this._accessToken = accessToken;
@@ -26494,16 +25925,16 @@ var require_KuduServiceClient = __commonJS({
         this._webClient = new WebClient_1.WebClient();
         if (cookie) {
           this._cookie = cookie;
-          core4.debug(`initialized with affinity cookie ${JSON.stringify(this._cookie)}`);
+          core.debug(`initialized with affinity cookie ${JSON.stringify(this._cookie)}`);
         }
       }
       beginRequest(request, reqOptions, contentType) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           request.headers = request.headers || {};
           request.headers["Authorization"] = `${this._accessTokenType} ${this._accessToken}`;
           request.headers["Content-Type"] = contentType || "application/json; charset=utf-8";
           if (!!this._cookie) {
-            core4.debug(`setting affinity cookie ${JSON.stringify(this._cookie)}`);
+            core.debug(`setting affinity cookie ${JSON.stringify(this._cookie)}`);
             request.headers["Cookie"] = this._cookie;
           }
           let retryCount = reqOptions && typeof reqOptions.retryCount === "number" ? reqOptions.retryCount : 5;
@@ -26512,16 +25943,16 @@ var require_KuduServiceClient = __commonJS({
               let httpResponse = yield this._webClient.sendRequest(request, reqOptions);
               if (httpResponse.headers["set-cookie"] && !this._cookie) {
                 this._cookie = httpResponse.headers["set-cookie"];
-                core4.debug(`loaded affinity cookie ${JSON.stringify(this._cookie)}`);
+                core.debug(`loaded affinity cookie ${JSON.stringify(this._cookie)}`);
               }
               return httpResponse;
             } catch (exception) {
               let exceptionString = exception.toString();
               if (exceptionString.indexOf("Hostname/IP doesn't match certificates's altnames") != -1 || exceptionString.indexOf("unable to verify the first certificate") != -1 || exceptionString.indexOf("unable to get local issuer certificate") != -1) {
-                core4.warning("To use a certificate in App Service, the certificate must be signed by a trusted certificate authority. If your web app gives you certificate validation errors, you're probably using a self-signed certificate and to resolve them you need to export variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
+                core.warning("To use a certificate in App Service, the certificate must be signed by a trusted certificate authority. If your web app gives you certificate validation errors, you're probably using a self-signed certificate and to resolve them you need to export variable named ACTIONS_AZURE_REST_IGNORE_SSL_ERRORS to the value true.");
               }
               if (retryCount > 0 && exceptionString.indexOf("Request timeout") != -1 && (!reqOptions || reqOptions.retryRequestTimedout)) {
-                core4.debug("encountered request timedout issue in Kudu. Retrying again");
+                core.debug("encountered request timedout issue in Kudu. Retrying again");
                 retryCount -= 1;
                 continue;
               }
@@ -26546,7 +25977,7 @@ var require_KuduServiceClient = __commonJS({
 });
 
 // node_modules/@actions/io/lib/io-util.js
-var require_io_util2 = __commonJS({
+var require_io_util = __commonJS({
   "node_modules/@actions/io/lib/io-util.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -26572,13 +26003,13 @@ var require_io_util2 = __commonJS({
       __setModuleDefault(result, mod);
       return result;
     };
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -26594,7 +26025,7 @@ var require_io_util2 = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -26602,14 +26033,14 @@ var require_io_util2 = __commonJS({
     var _a;
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getCmdPath = exports2.tryGetExecutablePath = exports2.isRooted = exports2.isDirectory = exports2.exists = exports2.READONLY = exports2.UV_FS_O_EXLOCK = exports2.IS_WINDOWS = exports2.unlink = exports2.symlink = exports2.stat = exports2.rmdir = exports2.rm = exports2.rename = exports2.readlink = exports2.readdir = exports2.open = exports2.mkdir = exports2.lstat = exports2.copyFile = exports2.chmod = void 0;
-    var fs = __importStar(require("fs"));
-    var path = __importStar(require("path"));
-    _a = fs.promises, exports2.chmod = _a.chmod, exports2.copyFile = _a.copyFile, exports2.lstat = _a.lstat, exports2.mkdir = _a.mkdir, exports2.open = _a.open, exports2.readdir = _a.readdir, exports2.readlink = _a.readlink, exports2.rename = _a.rename, exports2.rm = _a.rm, exports2.rmdir = _a.rmdir, exports2.stat = _a.stat, exports2.symlink = _a.symlink, exports2.unlink = _a.unlink;
+    var fs3 = __importStar(require("fs"));
+    var path6 = __importStar(require("path"));
+    _a = fs3.promises, exports2.chmod = _a.chmod, exports2.copyFile = _a.copyFile, exports2.lstat = _a.lstat, exports2.mkdir = _a.mkdir, exports2.open = _a.open, exports2.readdir = _a.readdir, exports2.readlink = _a.readlink, exports2.rename = _a.rename, exports2.rm = _a.rm, exports2.rmdir = _a.rmdir, exports2.stat = _a.stat, exports2.symlink = _a.symlink, exports2.unlink = _a.unlink;
     exports2.IS_WINDOWS = process.platform === "win32";
     exports2.UV_FS_O_EXLOCK = 268435456;
-    exports2.READONLY = fs.constants.O_RDONLY;
-    function exists(fsPath) {
-      return __awaiter(this, void 0, void 0, function* () {
+    exports2.READONLY = fs3.constants.O_RDONLY;
+    function exists2(fsPath) {
+      return __awaiter11(this, void 0, void 0, function* () {
         try {
           yield exports2.stat(fsPath);
         } catch (err) {
@@ -26621,16 +26052,16 @@ var require_io_util2 = __commonJS({
         return true;
       });
     }
-    exports2.exists = exists;
-    function isDirectory(fsPath, useStat = false) {
-      return __awaiter(this, void 0, void 0, function* () {
+    exports2.exists = exists2;
+    function isDirectory2(fsPath, useStat = false) {
+      return __awaiter11(this, void 0, void 0, function* () {
         const stats = useStat ? yield exports2.stat(fsPath) : yield exports2.lstat(fsPath);
         return stats.isDirectory();
       });
     }
-    exports2.isDirectory = isDirectory;
-    function isRooted(p) {
-      p = normalizeSeparators(p);
+    exports2.isDirectory = isDirectory2;
+    function isRooted2(p) {
+      p = normalizeSeparators2(p);
       if (!p) {
         throw new Error('isRooted() parameter "p" cannot be empty');
       }
@@ -26639,9 +26070,9 @@ var require_io_util2 = __commonJS({
       }
       return p.startsWith("/");
     }
-    exports2.isRooted = isRooted;
-    function tryGetExecutablePath(filePath, extensions) {
-      return __awaiter(this, void 0, void 0, function* () {
+    exports2.isRooted = isRooted2;
+    function tryGetExecutablePath2(filePath, extensions) {
+      return __awaiter11(this, void 0, void 0, function* () {
         let stats = void 0;
         try {
           stats = yield exports2.stat(filePath);
@@ -26652,12 +26083,12 @@ var require_io_util2 = __commonJS({
         }
         if (stats && stats.isFile()) {
           if (exports2.IS_WINDOWS) {
-            const upperExt = path.extname(filePath).toUpperCase();
+            const upperExt = path6.extname(filePath).toUpperCase();
             if (extensions.some((validExt) => validExt.toUpperCase() === upperExt)) {
               return filePath;
             }
           } else {
-            if (isUnixExecutable(stats)) {
+            if (isUnixExecutable2(stats)) {
               return filePath;
             }
           }
@@ -26676,11 +26107,11 @@ var require_io_util2 = __commonJS({
           if (stats && stats.isFile()) {
             if (exports2.IS_WINDOWS) {
               try {
-                const directory = path.dirname(filePath);
-                const upperName = path.basename(filePath).toUpperCase();
+                const directory = path6.dirname(filePath);
+                const upperName = path6.basename(filePath).toUpperCase();
                 for (const actualName of yield exports2.readdir(directory)) {
                   if (upperName === actualName.toUpperCase()) {
-                    filePath = path.join(directory, actualName);
+                    filePath = path6.join(directory, actualName);
                     break;
                   }
                 }
@@ -26689,7 +26120,7 @@ var require_io_util2 = __commonJS({
               }
               return filePath;
             } else {
-              if (isUnixExecutable(stats)) {
+              if (isUnixExecutable2(stats)) {
                 return filePath;
               }
             }
@@ -26698,8 +26129,8 @@ var require_io_util2 = __commonJS({
         return "";
       });
     }
-    exports2.tryGetExecutablePath = tryGetExecutablePath;
-    function normalizeSeparators(p) {
+    exports2.tryGetExecutablePath = tryGetExecutablePath2;
+    function normalizeSeparators2(p) {
       p = p || "";
       if (exports2.IS_WINDOWS) {
         p = p.replace(/\//g, "\\");
@@ -26707,7 +26138,7 @@ var require_io_util2 = __commonJS({
       }
       return p.replace(/\/\/+/g, "/");
     }
-    function isUnixExecutable(stats) {
+    function isUnixExecutable2(stats) {
       return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && stats.uid === process.getuid();
     }
     function getCmdPath() {
@@ -26722,13 +26153,13 @@ var require_io_util2 = __commonJS({
 var require_azure_app_kudu_service = __commonJS({
   "node_modules/azure-actions-appservice-rest/Kudu/azure-app-kudu-service.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -26744,17 +26175,17 @@ var require_azure_app_kudu_service = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.Kudu = exports2.KUDU_DEPLOYMENT_CONSTANTS = void 0;
-    var fs = require("fs");
+    var fs3 = require("fs");
     var KuduServiceClient_1 = require_KuduServiceClient();
-    var io_util_1 = require_io_util2();
-    var core4 = require_core();
+    var io_util_1 = require_io_util();
+    var core = (init_core(), __toCommonJS(core_exports));
     exports2.KUDU_DEPLOYMENT_CONSTANTS = {
       SUCCESS: 4,
       FAILED: 3
@@ -26770,7 +26201,7 @@ var require_azure_app_kudu_service = __commonJS({
        * Uses /api/deployments?warmup=true with retry logic.
        */
       warmup() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var httpRequest = {
             method: "GET",
             uri: this._client.getRequestUri(`/api/deployments`, ["warmup=true"])
@@ -26778,7 +26209,7 @@ var require_azure_app_kudu_service = __commonJS({
           const maxRetries = 2;
           for (let attempt = 1; attempt <= maxRetries; attempt++) {
             try {
-              core4.debug(`Kudu warmup attempt ${attempt}/${maxRetries}`);
+              core.debug(`Kudu warmup attempt ${attempt}/${maxRetries}`);
               let webRequestOptions = {
                 retriableErrorCodes: [],
                 retriableStatusCodes: [],
@@ -26787,19 +26218,19 @@ var require_azure_app_kudu_service = __commonJS({
               };
               var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
               if (response.statusCode >= 200 && response.statusCode < 300) {
-                core4.debug("Kudu warmup successful");
+                core.debug("Kudu warmup successful");
                 return;
               }
-              core4.debug(`Kudu warmup returned status ${response.statusCode}`);
-            } catch (error) {
-              core4.debug(`Kudu warmup attempt ${attempt} failed: ${error}`);
+              core.debug(`Kudu warmup returned status ${response.statusCode}`);
+            } catch (error2) {
+              core.debug(`Kudu warmup attempt ${attempt} failed: ${error2}`);
             }
           }
-          core4.debug("Kudu warmup failed after all retries, proceeding without warmup");
+          core.debug("Kudu warmup failed after all retries, proceeding without warmup");
         });
       }
       updateDeployment(requestBody) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var httpRequest = {
             method: "PUT",
             body: JSON.stringify(requestBody),
@@ -26808,19 +26239,19 @@ var require_azure_app_kudu_service = __commonJS({
           try {
             let webRequestOptions = { retriableErrorCodes: [], retriableStatusCodes: null, retryCount: 5, retryIntervalInSeconds: 5, retryRequestTimedout: true };
             var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
-            core4.debug(`updateDeployment. Data: ${JSON.stringify(response)}`);
+            core.debug(`updateDeployment. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               console.log("Successfully updated deployment History at " + response.body.url);
               return response.body.id;
             }
             throw response;
-          } catch (error) {
-            throw Error("Failed to update deployment history.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to update deployment history.\n" + this._getFormattedError(error2));
           }
         });
       }
       getAppSettings() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var httpRequest = {
             method: "GET",
             uri: this._client.getRequestUri(`/api/settings`)
@@ -26829,37 +26260,37 @@ var require_azure_app_kudu_service = __commonJS({
             var response = yield this._client.beginRequest(httpRequest);
             var responseBody = JSON.stringify(response.body);
             var appSettingsMap = JSON.parse(responseBody);
-            core4.debug(`App settings: ${Object.keys(appSettingsMap)}`);
+            core.debug(`App settings: ${Object.keys(appSettingsMap)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
             throw response;
-          } catch (error) {
-            throw Error("Failed to fetch Kudu App Settings.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to fetch Kudu App Settings.\n" + this._getFormattedError(error2));
           }
         });
       }
       getAppRuntime() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var httpRequest = {
             method: "GET",
             uri: this._client.getRequestUri(`/diagnostics/runtime`)
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`getAppRuntime. Data: ${JSON.stringify(response)}`);
+            core.debug(`getAppRuntime. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
             throw response;
-          } catch (error) {
-            core4.debug("Failed to fetch Kudu App Runtime diagnostics.\n" + this._getFormattedError(error));
-            throw Error(error);
+          } catch (error2) {
+            core.debug("Failed to fetch Kudu App Runtime diagnostics.\n" + this._getFormattedError(error2));
+            throw Error(error2);
           }
         });
       }
       runCommand(physicalPath, command) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var httpRequest = {
             method: "POST",
             uri: this._client.getRequestUri(`/api/command`),
@@ -26873,22 +26304,22 @@ var require_azure_app_kudu_service = __commonJS({
             })
           };
           try {
-            core4.debug("Executing Script on Kudu. Command: " + command);
+            core.debug("Executing Script on Kudu. Command: " + command);
             let webRequestOptions = { retriableErrorCodes: null, retriableStatusCodes: null, retryCount: 5, retryIntervalInSeconds: 5, retryRequestTimedout: false };
             var response = yield this._client.beginRequest(httpRequest, webRequestOptions);
-            core4.debug(`runCommand. Data: ${JSON.stringify(response)}`);
+            core.debug(`runCommand. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return;
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error(error.toString());
+          } catch (error2) {
+            throw Error(error2.toString());
           }
         });
       }
       extractZIP(webPackage, physicalPath) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           physicalPath = physicalPath.replace(/[\\]/g, "/");
           physicalPath = physicalPath[0] == "/" ? physicalPath.slice(1) : physicalPath;
           var httpRequest = {
@@ -26898,55 +26329,55 @@ var require_azure_app_kudu_service = __commonJS({
               "Content-Type": "multipart/form-data",
               "If-Match": "*"
             },
-            body: fs.createReadStream(webPackage)
+            body: fs3.createReadStream(webPackage)
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`extractZIP. Data: ${JSON.stringify(response)}`);
+            core.debug(`extractZIP. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return;
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error("Failed to deploy App Service package using kudu service.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to deploy App Service package using kudu service.\n" + this._getFormattedError(error2));
           }
         });
       }
       zipDeploy(webPackage, queryParameters) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let httpRequest = {
             method: "POST",
             uri: this._client.getRequestUri(`/api/zipdeploy`, queryParameters),
-            body: fs.createReadStream(webPackage)
+            body: fs3.createReadStream(webPackage)
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core4.debug(`ZIP Deploy response: ${JSON.stringify(response)}`);
+            core.debug(`ZIP Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core4.debug("Deployment passed");
+              core.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core4.debug(`Polling for ZIP Deploy URL: ${pollableURL}`);
+                core.debug(`Polling for ZIP Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core4.debug("zip deploy returned 202 without pollable URL.");
+                core.debug("zip deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
               throw response;
             }
-          } catch (error) {
-            const deploymentError = new Error("Failed to deploy web package to App Service.\n" + this._getFormattedError(error));
-            deploymentError.statusCode = error.statusCode;
+          } catch (error2) {
+            const deploymentError = new Error("Failed to deploy web package to App Service.\n" + this._getFormattedError(error2));
+            deploymentError.statusCode = error2.statusCode;
             throw deploymentError;
           }
         });
       }
       imageDeploy(headers) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           const _Error = "Error";
           let httpRequest = {
             method: "POST",
@@ -26954,7 +26385,7 @@ var require_azure_app_kudu_service = __commonJS({
             headers
           };
           let response = yield this._client.beginRequest(httpRequest, null);
-          core4.debug(`Image Deploy response: ${JSON.stringify(response)}`);
+          core.debug(`Image Deploy response: ${JSON.stringify(response)}`);
           if (response.statusCode == 200) {
             if (!!response.body && typeof response.body === "object" && _Error in response.body) {
               throw response.body[_Error];
@@ -26962,107 +26393,107 @@ var require_azure_app_kudu_service = __commonJS({
           } else {
             throw JSON.stringify(response);
           }
-          core4.debug("Deployment passed");
+          core.debug("Deployment passed");
         });
       }
       warDeploy(webPackage, queryParameters) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let httpRequest = {
             method: "POST",
             uri: this._client.getRequestUri(`/api/wardeploy`, queryParameters),
-            body: fs.createReadStream(webPackage)
+            body: fs3.createReadStream(webPackage)
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core4.debug(`War Deploy response: ${JSON.stringify(response)}`);
+            core.debug(`War Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core4.debug("Deployment passed");
+              core.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core4.debug(`Polling for War Deploy URL: ${pollableURL}`);
+                core.debug(`Polling for War Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core4.debug("war deploy returned 202 without pollable URL.");
+                core.debug("war deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error("Failed to deploy web package to App Service.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to deploy web package to App Service.\n" + this._getFormattedError(error2));
           }
         });
       }
       oneDeploy(webPackage, queryParameters) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let httpRequest = {
             method: "POST",
             uri: this._client.getRequestUri(`/api/publish`, queryParameters),
-            body: fs.createReadStream(webPackage)
+            body: fs3.createReadStream(webPackage)
           };
           try {
             let response = yield this._client.beginRequest(httpRequest, null, "application/octet-stream");
-            core4.debug(`One Deploy response: ${JSON.stringify(response)}`);
+            core.debug(`One Deploy response: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
-              core4.debug("Deployment passed");
+              core.debug("Deployment passed");
               return null;
             } else if (response.statusCode == 202) {
               let pollableURL = response.headers.location;
               if (!!pollableURL) {
-                core4.debug(`Polling for One Deploy URL: ${pollableURL}`);
+                core.debug(`Polling for One Deploy URL: ${pollableURL}`);
                 return yield this._getDeploymentDetailsFromPollURL(pollableURL);
               } else {
-                core4.debug("One Deploy returned 202 without pollable URL.");
+                core.debug("One Deploy returned 202 without pollable URL.");
                 return null;
               }
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error("Failed to deploy web package using OneDeploy to App Service.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to deploy web package using OneDeploy to App Service.\n" + this._getFormattedError(error2));
           }
         });
       }
       getDeploymentDetails(deploymentID) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "GET",
               uri: this._client.getRequestUri(`/api/deployments/${deploymentID}`)
             };
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`getDeploymentDetails. Data: ${JSON.stringify(response)}`);
+            core.debug(`getDeploymentDetails. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
             throw response;
-          } catch (error) {
-            throw Error("Failed to gte deployment logs.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to gte deployment logs.\n" + this._getFormattedError(error2));
           }
         });
       }
       getDeploymentLogs(log_url) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var httpRequest = {
               method: "GET",
               uri: log_url
             };
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`getDeploymentLogs. Data: ${JSON.stringify(response)}`);
+            core.debug(`getDeploymentLogs. Data: ${JSON.stringify(response)}`);
             if (response.statusCode == 200) {
               return response.body;
             }
             throw response;
-          } catch (error) {
-            throw Error("Failed to gte deployment logs.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to gte deployment logs.\n" + this._getFormattedError(error2));
           }
         });
       }
       getFileContent(physicalPath, fileName) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           physicalPath = physicalPath.replace(/[\\]/g, "/");
           physicalPath = physicalPath[0] == "/" ? physicalPath.slice(1) : physicalPath;
           var httpRequest = {
@@ -27074,7 +26505,7 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`getFileContent. Status code: ${response.statusCode} - ${response.statusMessage}`);
+            core.debug(`getFileContent. Status code: ${response.statusCode} - ${response.statusMessage}`);
             if ([200, 201, 204].indexOf(response.statusCode) != -1) {
               return response.body;
             } else if (response.statusCode === 404) {
@@ -27082,13 +26513,13 @@ var require_azure_app_kudu_service = __commonJS({
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error("Failed to get file content " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get file content " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error2));
           }
         });
       }
       uploadFile(physicalPath, fileName, filePath) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           physicalPath = physicalPath.replace(/[\\]/g, "/");
           physicalPath = physicalPath[0] == "/" ? physicalPath.slice(1) : physicalPath;
           if (!(yield io_util_1.exists(filePath))) {
@@ -27100,23 +26531,23 @@ var require_azure_app_kudu_service = __commonJS({
             headers: {
               "If-Match": "*"
             },
-            body: fs.createReadStream(filePath)
+            body: fs3.createReadStream(filePath)
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`uploadFile. Data: ${JSON.stringify(response)}`);
+            core.debug(`uploadFile. Data: ${JSON.stringify(response)}`);
             if ([200, 201, 204].indexOf(response.statusCode) != -1) {
               return response.body;
             }
             throw response;
-          } catch (error) {
-            throw Error("Failed to upload file " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to upload file " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error2));
             ;
           }
         });
       }
       deleteFile(physicalPath, fileName) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           physicalPath = physicalPath.replace(/[\\]/g, "/");
           physicalPath = physicalPath[0] == "/" ? physicalPath.slice(1) : physicalPath;
           var httpRequest = {
@@ -27128,20 +26559,20 @@ var require_azure_app_kudu_service = __commonJS({
           };
           try {
             var response = yield this._client.beginRequest(httpRequest);
-            core4.debug(`deleteFile. Data: ${JSON.stringify(response)}`);
+            core.debug(`deleteFile. Data: ${JSON.stringify(response)}`);
             if ([200, 201, 204, 404].indexOf(response.statusCode) != -1) {
               return;
             } else {
               throw response;
             }
-          } catch (error) {
-            throw Error("Failed to delete file " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to delete file " + physicalPath + fileName + " from Kudu.\n" + this._getFormattedError(error2));
             ;
           }
         });
       }
       _getDeploymentDetailsFromPollURL(pollURL) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let httpRequest = {
             method: "GET",
             uri: pollURL,
@@ -27151,11 +26582,11 @@ var require_azure_app_kudu_service = __commonJS({
             let response = yield this._client.beginRequest(httpRequest);
             if (response.statusCode == 200 || response.statusCode == 202) {
               var result = response.body;
-              core4.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
+              core.debug(`POLL URL RESULT: ${JSON.stringify(response)}`);
               if (result.status == exports2.KUDU_DEPLOYMENT_CONSTANTS.SUCCESS || result.status == exports2.KUDU_DEPLOYMENT_CONSTANTS.FAILED) {
                 return result;
               } else {
-                core4.debug(`Deployment status: ${result.status} '${result.status_text}'. retry after 5 seconds`);
+                core.debug(`Deployment status: ${result.status} '${result.status_text}'. retry after 5 seconds`);
                 yield this._sleep(5);
                 continue;
               }
@@ -27165,20 +26596,20 @@ var require_azure_app_kudu_service = __commonJS({
           }
         });
       }
-      _getFormattedError(error) {
-        if (error && error.statusCode) {
-          return `${error.statusMessage} (CODE: ${error.statusCode})`;
-        } else if (error && error.message) {
-          if (error.statusCode) {
-            error.message = `${typeof error.message.valueOf() == "string" ? error.message : error.message.Code + " - " + error.message.Message} (CODE: ${error.statusCode})`;
+      _getFormattedError(error2) {
+        if (error2 && error2.statusCode) {
+          return `${error2.statusMessage} (CODE: ${error2.statusCode})`;
+        } else if (error2 && error2.message) {
+          if (error2.statusCode) {
+            error2.message = `${typeof error2.message.valueOf() == "string" ? error2.message : error2.message.Code + " - " + error2.message.Message} (CODE: ${error2.statusCode})`;
           }
-          return error.message;
+          return error2.message;
         }
-        return error;
+        return error2;
       }
       _sleep(sleepDurationInSeconds) {
-        return new Promise((resolve) => {
-          setTimeout(resolve, sleepDurationInSeconds * 1e3);
+        return new Promise((resolve2) => {
+          setTimeout(resolve2, sleepDurationInSeconds * 1e3);
         });
       }
     };
@@ -27412,19 +26843,19 @@ var require_q = __commonJS({
         };
       }
       var STACK_JUMP_SEPARATOR = "From previous event:";
-      function makeStackTraceLong(error, promise2) {
-        if (hasStacks && promise2.stack && typeof error === "object" && error !== null && error.stack) {
+      function makeStackTraceLong(error2, promise2) {
+        if (hasStacks && promise2.stack && typeof error2 === "object" && error2 !== null && error2.stack) {
           var stacks = [];
           for (var p = promise2; !!p; p = p.source) {
-            if (p.stack && (!error.__minimumStackCounter__ || error.__minimumStackCounter__ > p.stackCounter)) {
-              object_defineProperty(error, "__minimumStackCounter__", { value: p.stackCounter, configurable: true });
+            if (p.stack && (!error2.__minimumStackCounter__ || error2.__minimumStackCounter__ > p.stackCounter)) {
+              object_defineProperty(error2, "__minimumStackCounter__", { value: p.stackCounter, configurable: true });
               stacks.unshift(p.stack);
             }
           }
-          stacks.unshift(error.stack);
+          stacks.unshift(error2.stack);
           var concatedStacks = stacks.join("\n" + STACK_JUMP_SEPARATOR + "\n");
           var stack = filterStackString(concatedStacks);
-          object_defineProperty(error, "stack", { value: stack, configurable: true });
+          object_defineProperty(error2, "stack", { value: stack, configurable: true });
         }
       }
       function filterStackString(stackString) {
@@ -27511,7 +26942,7 @@ var require_q = __commonJS({
         var messages = [], progressListeners = [], resolvedPromise;
         var deferred = object_create(defer.prototype);
         var promise2 = object_create(Promise2.prototype);
-        promise2.promiseDispatch = function(resolve, op, operands) {
+        promise2.promiseDispatch = function(resolve2, op, operands) {
           var args = array_slice(arguments);
           if (messages) {
             messages.push(args);
@@ -27594,9 +27025,9 @@ var require_q = __commonJS({
       }
       defer.prototype.makeNodeResolver = function() {
         var self2 = this;
-        return function(error, value) {
-          if (error) {
-            self2.reject(error);
+        return function(error2, value) {
+          if (error2) {
+            self2.reject(error2);
           } else if (arguments.length > 2) {
             self2.resolve(array_slice(arguments, 1));
           } else {
@@ -27642,9 +27073,9 @@ var require_q = __commonJS({
       };
       Q.race = race;
       function race(answerPs) {
-        return promise(function(resolve, reject2) {
+        return promise(function(resolve2, reject2) {
           for (var i = 0, len = answerPs.length; i < len; i++) {
-            Q(answerPs[i]).then(resolve, reject2);
+            Q(answerPs[i]).then(resolve2, reject2);
           }
         });
       }
@@ -27666,7 +27097,7 @@ var require_q = __commonJS({
           };
         }
         var promise2 = object_create(Promise2.prototype);
-        promise2.promiseDispatch = function(resolve, op, args) {
+        promise2.promiseDispatch = function(resolve2, op, args) {
           var result;
           try {
             if (descriptor[op]) {
@@ -27677,8 +27108,8 @@ var require_q = __commonJS({
           } catch (exception) {
             result = reject(exception);
           }
-          if (resolve) {
-            resolve(result);
+          if (resolve2) {
+            resolve2(result);
           }
         };
         promise2.inspect = inspect;
@@ -28000,8 +27431,8 @@ var require_q = __commonJS({
           return callback();
         };
       }
-      Q.spawn = spawn;
-      function spawn(makeGenerator) {
+      Q.spawn = spawn2;
+      function spawn2(makeGenerator) {
         Q.done(Q.async(makeGenerator)());
       }
       Q["return"] = _return;
@@ -28105,22 +27536,22 @@ var require_q = __commonJS({
         return this.dispatch("keys", []);
       };
       Q.all = all;
-      function all(promises) {
-        return when(promises, function(promises2) {
+      function all(promises3) {
+        return when(promises3, function(promises4) {
           var pendingCount = 0;
           var deferred = defer();
-          array_reduce(promises2, function(undefined2, promise2, index) {
+          array_reduce(promises4, function(undefined2, promise2, index) {
             var snapshot;
             if (isPromise(promise2) && (snapshot = promise2.inspect()).state === "fulfilled") {
-              promises2[index] = snapshot.value;
+              promises4[index] = snapshot.value;
             } else {
               ++pendingCount;
               when(
                 promise2,
                 function(value) {
-                  promises2[index] = value;
+                  promises4[index] = value;
                   if (--pendingCount === 0) {
-                    deferred.resolve(promises2);
+                    deferred.resolve(promises4);
                   }
                 },
                 deferred.reject,
@@ -28131,7 +27562,7 @@ var require_q = __commonJS({
             }
           }, void 0);
           if (pendingCount === 0) {
-            deferred.resolve(promises2);
+            deferred.resolve(promises4);
           }
           return deferred.promise;
         });
@@ -28140,14 +27571,14 @@ var require_q = __commonJS({
         return all(this);
       };
       Q.any = any;
-      function any(promises) {
-        if (promises.length === 0) {
+      function any(promises3) {
+        if (promises3.length === 0) {
           return Q.resolve();
         }
         var deferred = Q.defer();
         var pendingCount = 0;
-        array_reduce(promises, function(prev, current, index) {
-          var promise2 = promises[index];
+        array_reduce(promises3, function(prev, current, index) {
+          var promise2 = promises3[index];
           pendingCount++;
           when(promise2, onFulfilled, onRejected, onProgress);
           function onFulfilled(result) {
@@ -28174,13 +27605,13 @@ var require_q = __commonJS({
         return any(this);
       };
       Q.allResolved = deprecate(allResolved, "allResolved", "allSettled");
-      function allResolved(promises) {
-        return when(promises, function(promises2) {
-          promises2 = array_map(promises2, Q);
-          return when(all(array_map(promises2, function(promise2) {
+      function allResolved(promises3) {
+        return when(promises3, function(promises4) {
+          promises4 = array_map(promises4, Q);
+          return when(all(array_map(promises4, function(promise2) {
             return when(promise2, noop, noop);
           })), function() {
-            return promises2;
+            return promises4;
           });
         });
       }
@@ -28188,12 +27619,12 @@ var require_q = __commonJS({
         return allResolved(this);
       };
       Q.allSettled = allSettled;
-      function allSettled(promises) {
-        return Q(promises).allSettled();
+      function allSettled(promises3) {
+        return Q(promises3).allSettled();
       }
       Promise2.prototype.allSettled = function() {
-        return this.then(function(promises) {
-          return all(array_map(promises, function(promise2) {
+        return this.then(function(promises3) {
+          return all(array_map(promises3, function(promise2) {
             promise2 = Q(promise2);
             function regardless() {
               return promise2.inspect();
@@ -28241,13 +27672,13 @@ var require_q = __commonJS({
         return Q(object).done(fulfilled, rejected, progress2);
       };
       Promise2.prototype.done = function(fulfilled, rejected, progress2) {
-        var onUnhandledError = function(error) {
+        var onUnhandledError = function(error2) {
           Q.nextTick(function() {
-            makeStackTraceLong(error, promise2);
+            makeStackTraceLong(error2, promise2);
             if (Q.onerror) {
-              Q.onerror(error);
+              Q.onerror(error2);
             } else {
-              throw error;
+              throw error2;
             }
           });
         };
@@ -28257,17 +27688,17 @@ var require_q = __commonJS({
         }
         promise2.then(void 0, onUnhandledError);
       };
-      Q.timeout = function(object, ms, error) {
-        return Q(object).timeout(ms, error);
+      Q.timeout = function(object, ms, error2) {
+        return Q(object).timeout(ms, error2);
       };
-      Promise2.prototype.timeout = function(ms, error) {
+      Promise2.prototype.timeout = function(ms, error2) {
         var deferred = defer();
         var timeoutId = setTimeout(function() {
-          if (!error || "string" === typeof error) {
-            error = new Error(error || "Timed out after " + ms + " ms");
-            error.code = "ETIMEDOUT";
+          if (!error2 || "string" === typeof error2) {
+            error2 = new Error(error2 || "Timed out after " + ms + " ms");
+            error2.code = "ETIMEDOUT";
           }
-          deferred.reject(error);
+          deferred.reject(error2);
         }, ms);
         this.then(function(value) {
           clearTimeout(timeoutId);
@@ -28391,9 +27822,9 @@ var require_q = __commonJS({
             Q.nextTick(function() {
               nodeback(null, value);
             });
-          }, function(error) {
+          }, function(error2) {
             Q.nextTick(function() {
-              nodeback(error);
+              nodeback(error2);
             });
           });
         } else {
@@ -28593,8 +28024,8 @@ var require_XMLDOMErrorHandler = __commonJS({
       module2.exports = XMLDOMErrorHandler = (function() {
         function XMLDOMErrorHandler2() {
         }
-        XMLDOMErrorHandler2.prototype.handleError = function(error) {
-          throw new Error(error);
+        XMLDOMErrorHandler2.prototype.handleError = function(error2) {
+          throw new Error(error2);
         };
         return XMLDOMErrorHandler2;
       })();
@@ -28864,17 +28295,17 @@ var require_XMLNamedNodeMap = __commonJS({
 var require_XMLElement = __commonJS({
   "node_modules/xmlbuilder/lib/XMLElement.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLAttribute, XMLElement, XMLNamedNodeMap, XMLNode, getValue, isFunction, isObject, ref, extend = function(child, parent) {
+      var NodeType, XMLAttribute, XMLElement, XMLNamedNodeMap, XMLNode, getValue, isFunction, isObject, ref, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       ref = require_Utility(), isObject = ref.isObject, isFunction = ref.isFunction, getValue = ref.getValue;
       XMLNode = require_XMLNode();
@@ -28884,7 +28315,7 @@ var require_XMLElement = __commonJS({
       module2.exports = XMLElement = (function(superClass) {
         extend(XMLElement2, superClass);
         function XMLElement2(parent, name, attributes) {
-          var child, j, len, ref1;
+          var child2, j, len, ref1;
           XMLElement2.__super__.constructor.call(this, parent);
           if (name == null) {
             throw new Error("Missing element name. " + this.debugInfo());
@@ -28903,9 +28334,9 @@ var require_XMLElement = __commonJS({
             if (parent.children) {
               ref1 = parent.children;
               for (j = 0, len = ref1.length; j < len; j++) {
-                child = ref1[j];
-                if (child.type === NodeType.DocType) {
-                  child.name = this.name;
+                child2 = ref1[j];
+                if (child2.type === NodeType.DocType) {
+                  child2.name = this.name;
                   break;
                 }
               }
@@ -28969,9 +28400,9 @@ var require_XMLElement = __commonJS({
             clonedSelf.attribs[attName] = att.clone();
           }
           clonedSelf.children = [];
-          this.children.forEach(function(child) {
+          this.children.forEach(function(child2) {
             var clonedChild;
-            clonedChild = child.clone();
+            clonedChild = child2.clone();
             clonedChild.parent = clonedSelf;
             return clonedSelf.children.push(clonedChild);
           });
@@ -29131,17 +28562,17 @@ var require_XMLElement = __commonJS({
 var require_XMLCharacterData = __commonJS({
   "node_modules/xmlbuilder/lib/XMLCharacterData.js"(exports2, module2) {
     (function() {
-      var XMLCharacterData, XMLNode, extend = function(child, parent) {
+      var XMLCharacterData, XMLNode, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLNode = require_XMLNode();
       module2.exports = XMLCharacterData = (function(superClass) {
@@ -29208,17 +28639,17 @@ var require_XMLCharacterData = __commonJS({
 var require_XMLCData = __commonJS({
   "node_modules/xmlbuilder/lib/XMLCData.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLCData, XMLCharacterData, extend = function(child, parent) {
+      var NodeType, XMLCData, XMLCharacterData, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLCharacterData = require_XMLCharacterData();
@@ -29249,17 +28680,17 @@ var require_XMLCData = __commonJS({
 var require_XMLComment = __commonJS({
   "node_modules/xmlbuilder/lib/XMLComment.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLCharacterData, XMLComment, extend = function(child, parent) {
+      var NodeType, XMLCharacterData, XMLComment, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLCharacterData = require_XMLCharacterData();
@@ -29290,17 +28721,17 @@ var require_XMLComment = __commonJS({
 var require_XMLDeclaration = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDeclaration.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDeclaration, XMLNode, isObject, extend = function(child, parent) {
+      var NodeType, XMLDeclaration, XMLNode, isObject, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       isObject = require_Utility().isObject;
       XMLNode = require_XMLNode();
@@ -29338,17 +28769,17 @@ var require_XMLDeclaration = __commonJS({
 var require_XMLDTDAttList = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDTDAttList.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDTDAttList, XMLNode, extend = function(child, parent) {
+      var NodeType, XMLDTDAttList, XMLNode, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLNode = require_XMLNode();
       NodeType = require_NodeType();
@@ -29399,17 +28830,17 @@ var require_XMLDTDAttList = __commonJS({
 var require_XMLDTDEntity = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDTDEntity.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDTDEntity, XMLNode, isObject, extend = function(child, parent) {
+      var NodeType, XMLDTDEntity, XMLNode, isObject, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       isObject = require_Utility().isObject;
       XMLNode = require_XMLNode();
@@ -29495,17 +28926,17 @@ var require_XMLDTDEntity = __commonJS({
 var require_XMLDTDElement = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDTDElement.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDTDElement, XMLNode, extend = function(child, parent) {
+      var NodeType, XMLDTDElement, XMLNode, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLNode = require_XMLNode();
       NodeType = require_NodeType();
@@ -29539,17 +28970,17 @@ var require_XMLDTDElement = __commonJS({
 var require_XMLDTDNotation = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDTDNotation.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDTDNotation, XMLNode, extend = function(child, parent) {
+      var NodeType, XMLDTDNotation, XMLNode, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLNode = require_XMLNode();
       NodeType = require_NodeType();
@@ -29595,17 +29026,17 @@ var require_XMLDTDNotation = __commonJS({
 var require_XMLDocType = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDocType.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDocType, XMLNamedNodeMap, XMLNode, isObject, extend = function(child, parent) {
+      var NodeType, XMLDTDAttList, XMLDTDElement, XMLDTDEntity, XMLDTDNotation, XMLDocType, XMLNamedNodeMap, XMLNode, isObject, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       isObject = require_Utility().isObject;
       XMLNode = require_XMLNode();
@@ -29618,15 +29049,15 @@ var require_XMLDocType = __commonJS({
       module2.exports = XMLDocType = (function(superClass) {
         extend(XMLDocType2, superClass);
         function XMLDocType2(parent, pubID, sysID) {
-          var child, i, len, ref, ref1, ref2;
+          var child2, i, len, ref, ref1, ref2;
           XMLDocType2.__super__.constructor.call(this, parent);
           this.type = NodeType.DocType;
           if (parent.children) {
             ref = parent.children;
             for (i = 0, len = ref.length; i < len; i++) {
-              child = ref[i];
-              if (child.type === NodeType.Element) {
-                this.name = child.name;
+              child2 = ref[i];
+              if (child2.type === NodeType.Element) {
+                this.name = child2.name;
                 break;
               }
             }
@@ -29647,13 +29078,13 @@ var require_XMLDocType = __commonJS({
         }
         Object.defineProperty(XMLDocType2.prototype, "entities", {
           get: function() {
-            var child, i, len, nodes, ref;
+            var child2, i, len, nodes, ref;
             nodes = {};
             ref = this.children;
             for (i = 0, len = ref.length; i < len; i++) {
-              child = ref[i];
-              if (child.type === NodeType.EntityDeclaration && !child.pe) {
-                nodes[child.name] = child;
+              child2 = ref[i];
+              if (child2.type === NodeType.EntityDeclaration && !child2.pe) {
+                nodes[child2.name] = child2;
               }
             }
             return new XMLNamedNodeMap(nodes);
@@ -29661,13 +29092,13 @@ var require_XMLDocType = __commonJS({
         });
         Object.defineProperty(XMLDocType2.prototype, "notations", {
           get: function() {
-            var child, i, len, nodes, ref;
+            var child2, i, len, nodes, ref;
             nodes = {};
             ref = this.children;
             for (i = 0, len = ref.length; i < len; i++) {
-              child = ref[i];
-              if (child.type === NodeType.NotationDeclaration) {
-                nodes[child.name] = child;
+              child2 = ref[i];
+              if (child2.type === NodeType.NotationDeclaration) {
+                nodes[child2.name] = child2;
               }
             }
             return new XMLNamedNodeMap(nodes);
@@ -29689,33 +29120,33 @@ var require_XMLDocType = __commonJS({
           }
         });
         XMLDocType2.prototype.element = function(name, value) {
-          var child;
-          child = new XMLDTDElement(this, name, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLDTDElement(this, name, value);
+          this.children.push(child2);
           return this;
         };
         XMLDocType2.prototype.attList = function(elementName, attributeName, attributeType, defaultValueType, defaultValue) {
-          var child;
-          child = new XMLDTDAttList(this, elementName, attributeName, attributeType, defaultValueType, defaultValue);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLDTDAttList(this, elementName, attributeName, attributeType, defaultValueType, defaultValue);
+          this.children.push(child2);
           return this;
         };
         XMLDocType2.prototype.entity = function(name, value) {
-          var child;
-          child = new XMLDTDEntity(this, false, name, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLDTDEntity(this, false, name, value);
+          this.children.push(child2);
           return this;
         };
         XMLDocType2.prototype.pEntity = function(name, value) {
-          var child;
-          child = new XMLDTDEntity(this, true, name, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLDTDEntity(this, true, name, value);
+          this.children.push(child2);
           return this;
         };
         XMLDocType2.prototype.notation = function(name, value) {
-          var child;
-          child = new XMLDTDNotation(this, name, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLDTDNotation(this, name, value);
+          this.children.push(child2);
           return this;
         };
         XMLDocType2.prototype.toString = function(options) {
@@ -29764,17 +29195,17 @@ var require_XMLDocType = __commonJS({
 var require_XMLRaw = __commonJS({
   "node_modules/xmlbuilder/lib/XMLRaw.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLNode, XMLRaw, extend = function(child, parent) {
+      var NodeType, XMLNode, XMLRaw, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLNode = require_XMLNode();
@@ -29804,17 +29235,17 @@ var require_XMLRaw = __commonJS({
 var require_XMLText = __commonJS({
   "node_modules/xmlbuilder/lib/XMLText.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLCharacterData, XMLText, extend = function(child, parent) {
+      var NodeType, XMLCharacterData, XMLText, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLCharacterData = require_XMLCharacterData();
@@ -29874,17 +29305,17 @@ var require_XMLText = __commonJS({
 var require_XMLProcessingInstruction = __commonJS({
   "node_modules/xmlbuilder/lib/XMLProcessingInstruction.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLCharacterData, XMLProcessingInstruction, extend = function(child, parent) {
+      var NodeType, XMLCharacterData, XMLProcessingInstruction, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLCharacterData = require_XMLCharacterData();
@@ -29927,17 +29358,17 @@ var require_XMLProcessingInstruction = __commonJS({
 var require_XMLDummy = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDummy.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDummy, XMLNode, extend = function(child, parent) {
+      var NodeType, XMLDummy, XMLNode, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLNode = require_XMLNode();
       NodeType = require_NodeType();
@@ -30105,14 +29536,14 @@ var require_XMLNode = __commonJS({
         });
         Object.defineProperty(XMLNode2.prototype, "textContent", {
           get: function() {
-            var child, j, len, ref2, str;
+            var child2, j, len, ref2, str;
             if (this.nodeType === NodeType.Element || this.nodeType === NodeType.DocumentFragment) {
               str = "";
               ref2 = this.children;
               for (j = 0, len = ref2.length; j < len; j++) {
-                child = ref2[j];
-                if (child.textContent) {
-                  str += child.textContent;
+                child2 = ref2[j];
+                if (child2.textContent) {
+                  str += child2.textContent;
                 }
               }
               return str;
@@ -30125,7 +29556,7 @@ var require_XMLNode = __commonJS({
           }
         });
         XMLNode2.prototype.setParent = function(parent) {
-          var child, j, len, ref2, results;
+          var child2, j, len, ref2, results;
           this.parent = parent;
           if (parent) {
             this.options = parent.options;
@@ -30134,8 +29565,8 @@ var require_XMLNode = __commonJS({
           ref2 = this.children;
           results = [];
           for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
-            results.push(child.setParent(this));
+            child2 = ref2[j];
+            results.push(child2.setParent(this));
           }
           return results;
         };
@@ -30218,7 +29649,7 @@ var require_XMLNode = __commonJS({
           return lastChild;
         };
         XMLNode2.prototype.insertBefore = function(name, attributes, text) {
-          var child, i, newChild, refChild, removed;
+          var child2, i, newChild, refChild, removed;
           if (name != null ? name.type : void 0) {
             newChild = name;
             refChild = attributes;
@@ -30238,21 +29669,21 @@ var require_XMLNode = __commonJS({
             }
             i = this.parent.children.indexOf(this);
             removed = this.parent.children.splice(i);
-            child = this.parent.element(name, attributes, text);
+            child2 = this.parent.element(name, attributes, text);
             Array.prototype.push.apply(this.parent.children, removed);
-            return child;
+            return child2;
           }
         };
         XMLNode2.prototype.insertAfter = function(name, attributes, text) {
-          var child, i, removed;
+          var child2, i, removed;
           if (this.isRoot) {
             throw new Error("Cannot insert elements at root level. " + this.debugInfo(name));
           }
           i = this.parent.children.indexOf(this);
           removed = this.parent.children.splice(i + 1);
-          child = this.parent.element(name, attributes, text);
+          child2 = this.parent.element(name, attributes, text);
           Array.prototype.push.apply(this.parent.children, removed);
-          return child;
+          return child2;
         };
         XMLNode2.prototype.remove = function() {
           var i, ref2;
@@ -30264,7 +29695,7 @@ var require_XMLNode = __commonJS({
           return this.parent;
         };
         XMLNode2.prototype.node = function(name, attributes, text) {
-          var child, ref2;
+          var child2, ref2;
           if (name != null) {
             name = getValue(name);
           }
@@ -30273,60 +29704,60 @@ var require_XMLNode = __commonJS({
           if (!isObject(attributes)) {
             ref2 = [attributes, text], text = ref2[0], attributes = ref2[1];
           }
-          child = new XMLElement(this, name, attributes);
+          child2 = new XMLElement(this, name, attributes);
           if (text != null) {
-            child.text(text);
+            child2.text(text);
           }
-          this.children.push(child);
-          return child;
+          this.children.push(child2);
+          return child2;
         };
         XMLNode2.prototype.text = function(value) {
-          var child;
+          var child2;
           if (isObject(value)) {
             this.element(value);
           }
-          child = new XMLText(this, value);
-          this.children.push(child);
+          child2 = new XMLText(this, value);
+          this.children.push(child2);
           return this;
         };
         XMLNode2.prototype.cdata = function(value) {
-          var child;
-          child = new XMLCData(this, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLCData(this, value);
+          this.children.push(child2);
           return this;
         };
         XMLNode2.prototype.comment = function(value) {
-          var child;
-          child = new XMLComment(this, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLComment(this, value);
+          this.children.push(child2);
           return this;
         };
         XMLNode2.prototype.commentBefore = function(value) {
-          var child, i, removed;
+          var child2, i, removed;
           i = this.parent.children.indexOf(this);
           removed = this.parent.children.splice(i);
-          child = this.parent.comment(value);
+          child2 = this.parent.comment(value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
         XMLNode2.prototype.commentAfter = function(value) {
-          var child, i, removed;
+          var child2, i, removed;
           i = this.parent.children.indexOf(this);
           removed = this.parent.children.splice(i + 1);
-          child = this.parent.comment(value);
+          child2 = this.parent.comment(value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
         XMLNode2.prototype.raw = function(value) {
-          var child;
-          child = new XMLRaw(this, value);
-          this.children.push(child);
+          var child2;
+          child2 = new XMLRaw(this, value);
+          this.children.push(child2);
           return this;
         };
         XMLNode2.prototype.dummy = function() {
-          var child;
-          child = new XMLDummy(this);
-          return child;
+          var child2;
+          child2 = new XMLDummy(this);
+          return child2;
         };
         XMLNode2.prototype.instruction = function(target, value) {
           var insTarget, insValue, instruction, j, len;
@@ -30357,18 +29788,18 @@ var require_XMLNode = __commonJS({
           return this;
         };
         XMLNode2.prototype.instructionBefore = function(target, value) {
-          var child, i, removed;
+          var child2, i, removed;
           i = this.parent.children.indexOf(this);
           removed = this.parent.children.splice(i);
-          child = this.parent.instruction(target, value);
+          child2 = this.parent.instruction(target, value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
         XMLNode2.prototype.instructionAfter = function(target, value) {
-          var child, i, removed;
+          var child2, i, removed;
           i = this.parent.children.indexOf(this);
           removed = this.parent.children.splice(i + 1);
-          child = this.parent.instruction(target, value);
+          child2 = this.parent.instruction(target, value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
@@ -30386,21 +29817,21 @@ var require_XMLNode = __commonJS({
           return doc.root() || doc;
         };
         XMLNode2.prototype.dtd = function(pubID, sysID) {
-          var child, doc, doctype, i, j, k, len, len1, ref2, ref3;
+          var child2, doc, doctype, i, j, k, len, len1, ref2, ref3;
           doc = this.document();
           doctype = new XMLDocType(doc, pubID, sysID);
           ref2 = doc.children;
           for (i = j = 0, len = ref2.length; j < len; i = ++j) {
-            child = ref2[i];
-            if (child.type === NodeType.DocType) {
+            child2 = ref2[i];
+            if (child2.type === NodeType.DocType) {
               doc.children[i] = doctype;
               return doctype;
             }
           }
           ref3 = doc.children;
           for (i = k = 0, len1 = ref3.length; k < len1; i = ++k) {
-            child = ref3[i];
-            if (child.isRoot) {
+            child2 = ref3[i];
+            if (child2.isRoot) {
               doc.children.splice(i, 0, doctype);
               return doctype;
             }
@@ -30619,14 +30050,14 @@ var require_XMLNode = __commonJS({
           return other === this || this.isDescendant(other);
         };
         XMLNode2.prototype.isDescendant = function(node) {
-          var child, isDescendantChild, j, len, ref2;
+          var child2, isDescendantChild, j, len, ref2;
           ref2 = this.children;
           for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
-            if (node === child) {
+            child2 = ref2[j];
+            if (node === child2) {
               return true;
             }
-            isDescendantChild = child.isDescendant(node);
+            isDescendantChild = child2.isDescendant(node);
             if (isDescendantChild) {
               return true;
             }
@@ -30673,15 +30104,15 @@ var require_XMLNode = __commonJS({
           }
         };
         XMLNode2.prototype.foreachTreeNode = function(node, func) {
-          var child, j, len, ref2, res;
+          var child2, j, len, ref2, res;
           node || (node = this.document());
           ref2 = node.children;
           for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
-            if (res = func(child)) {
+            child2 = ref2[j];
+            if (res = func(child2)) {
               return res;
             } else {
-              res = this.foreachTreeNode(child, func);
+              res = this.foreachTreeNode(child2, func);
               if (res) {
                 return res;
               }
@@ -31052,7 +30483,7 @@ var require_XMLWriterBase = __commonJS({
           return r;
         };
         XMLWriterBase2.prototype.docType = function(node, options, level) {
-          var child, i, len, r, ref;
+          var child2, i, len, r, ref;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
@@ -31069,8 +30500,8 @@ var require_XMLWriterBase = __commonJS({
             options.state = WriterState.InsideTag;
             ref = node.children;
             for (i = 0, len = ref.length; i < len; i++) {
-              child = ref[i];
-              r += this.writeChildNode(child, options, level + 1);
+              child2 = ref[i];
+              r += this.writeChildNode(child2, options, level + 1);
             }
             options.state = WriterState.CloseTag;
             r += "]";
@@ -31083,7 +30514,7 @@ var require_XMLWriterBase = __commonJS({
           return r;
         };
         XMLWriterBase2.prototype.element = function(node, options, level) {
-          var att, child, childNodeCount, firstChildNode, i, j, len, len1, name, prettySuppressed, r, ref, ref1, ref2;
+          var att, child2, childNodeCount, firstChildNode, i, j, len, len1, name, prettySuppressed, r, ref, ref1, ref2;
           level || (level = 0);
           prettySuppressed = false;
           r = "";
@@ -31123,8 +30554,8 @@ var require_XMLWriterBase = __commonJS({
             if (options.dontPrettyTextNodes) {
               ref1 = node.children;
               for (i = 0, len = ref1.length; i < len; i++) {
-                child = ref1[i];
-                if ((child.type === NodeType.Text || child.type === NodeType.Raw) && child.value != null) {
+                child2 = ref1[i];
+                if ((child2.type === NodeType.Text || child2.type === NodeType.Raw) && child2.value != null) {
                   options.suppressPrettyCount++;
                   prettySuppressed = true;
                   break;
@@ -31135,8 +30566,8 @@ var require_XMLWriterBase = __commonJS({
             options.state = WriterState.InsideTag;
             ref2 = node.children;
             for (j = 0, len1 = ref2.length; j < len1; j++) {
-              child = ref2[j];
-              r += this.writeChildNode(child, options, level + 1);
+              child2 = ref2[j];
+              r += this.writeChildNode(child2, options, level + 1);
             }
             options.state = WriterState.CloseTag;
             r += this.indent(node, options, level) + "</" + node.name + ">";
@@ -31322,17 +30753,17 @@ var require_XMLWriterBase = __commonJS({
 var require_XMLStringWriter = __commonJS({
   "node_modules/xmlbuilder/lib/XMLStringWriter.js"(exports2, module2) {
     (function() {
-      var XMLStringWriter, XMLWriterBase, extend = function(child, parent) {
+      var XMLStringWriter, XMLWriterBase, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       XMLWriterBase = require_XMLWriterBase();
       module2.exports = XMLStringWriter = (function(superClass) {
@@ -31341,13 +30772,13 @@ var require_XMLStringWriter = __commonJS({
           XMLStringWriter2.__super__.constructor.call(this, options);
         }
         XMLStringWriter2.prototype.document = function(doc, options) {
-          var child, i, len, r, ref;
+          var child2, i, len, r, ref;
           options = this.filterOptions(options);
           r = "";
           ref = doc.children;
           for (i = 0, len = ref.length; i < len; i++) {
-            child = ref[i];
-            r += this.writeChildNode(child, options, 0);
+            child2 = ref[i];
+            r += this.writeChildNode(child2, options, 0);
           }
           if (options.pretty && r.slice(-options.newline.length) === options.newline) {
             r = r.slice(0, -options.newline.length);
@@ -31364,17 +30795,17 @@ var require_XMLStringWriter = __commonJS({
 var require_XMLDocument = __commonJS({
   "node_modules/xmlbuilder/lib/XMLDocument.js"(exports2, module2) {
     (function() {
-      var NodeType, XMLDOMConfiguration, XMLDOMImplementation, XMLDocument, XMLNode, XMLStringWriter, XMLStringifier, isPlainObject, extend = function(child, parent) {
+      var NodeType, XMLDOMConfiguration, XMLDOMImplementation, XMLDocument, XMLNode, XMLStringWriter, XMLStringifier, isPlainObject, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       isPlainObject = require_Utility().isPlainObject;
       XMLDOMImplementation = require_XMLDOMImplementation();
@@ -31403,12 +30834,12 @@ var require_XMLDocument = __commonJS({
         });
         Object.defineProperty(XMLDocument2.prototype, "doctype", {
           get: function() {
-            var child, i, len, ref;
+            var child2, i, len, ref;
             ref = this.children;
             for (i = 0, len = ref.length; i < len; i++) {
-              child = ref[i];
-              if (child.type === NodeType.DocType) {
-                return child;
+              child2 = ref[i];
+              if (child2.type === NodeType.DocType) {
+                return child2;
               }
             }
             return null;
@@ -31620,7 +31051,7 @@ var require_XMLDocumentCB = __commonJS({
           this.root = null;
         }
         XMLDocumentCB2.prototype.createChildNode = function(node) {
-          var att, attName, attributes, child, i, len, ref1, ref2;
+          var att, attName, attributes, child2, i, len, ref1, ref2;
           switch (node.type) {
             case NodeType.CData:
               this.cdata(node.value);
@@ -31655,9 +31086,9 @@ var require_XMLDocumentCB = __commonJS({
           }
           ref2 = node.children;
           for (i = 0, len = ref2.length; i < len; i++) {
-            child = ref2[i];
-            this.createChildNode(child);
-            if (child.type === NodeType.Element) {
+            child2 = ref2[i];
+            this.createChildNode(child2);
+            if (child2.type === NodeType.Element) {
               this.up();
             }
           }
@@ -31693,7 +31124,7 @@ var require_XMLDocumentCB = __commonJS({
           return this;
         };
         XMLDocumentCB2.prototype.element = function(name, attributes, text) {
-          var child, i, len, oldValidationFlag, ref1, root;
+          var child2, i, len, oldValidationFlag, ref1, root;
           if (this.currentNode && this.currentNode.type === NodeType.DocType) {
             this.dtdElement.apply(this, arguments);
           } else {
@@ -31705,9 +31136,9 @@ var require_XMLDocumentCB = __commonJS({
               this.options.noValidation = oldValidationFlag;
               ref1 = root.children;
               for (i = 0, len = ref1.length; i < len; i++) {
-                child = ref1[i];
-                this.createChildNode(child);
-                if (child.type === NodeType.Element) {
+                child2 = ref1[i];
+                this.createChildNode(child2);
+                if (child2.type === NodeType.Element) {
                   this.up();
                 }
               }
@@ -32037,17 +31468,17 @@ var require_XMLDocumentCB = __commonJS({
 var require_XMLStreamWriter = __commonJS({
   "node_modules/xmlbuilder/lib/XMLStreamWriter.js"(exports2, module2) {
     (function() {
-      var NodeType, WriterState, XMLStreamWriter, XMLWriterBase, extend = function(child, parent) {
+      var NodeType, WriterState, XMLStreamWriter, XMLWriterBase, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       NodeType = require_NodeType();
       XMLWriterBase = require_XMLWriterBase();
@@ -32066,18 +31497,18 @@ var require_XMLStreamWriter = __commonJS({
           }
         };
         XMLStreamWriter2.prototype.document = function(doc, options) {
-          var child, i, j, k, len, len1, ref, ref1, results;
+          var child2, i, j, k, len, len1, ref, ref1, results;
           ref = doc.children;
           for (i = j = 0, len = ref.length; j < len; i = ++j) {
-            child = ref[i];
-            child.isLastRootNode = i === doc.children.length - 1;
+            child2 = ref[i];
+            child2.isLastRootNode = i === doc.children.length - 1;
           }
           options = this.filterOptions(options);
           ref1 = doc.children;
           results = [];
           for (k = 0, len1 = ref1.length; k < len1; k++) {
-            child = ref1[k];
-            results.push(this.writeChildNode(child, options, 0));
+            child2 = ref1[k];
+            results.push(this.writeChildNode(child2, options, 0));
           }
           return results;
         };
@@ -32094,7 +31525,7 @@ var require_XMLStreamWriter = __commonJS({
           return this.stream.write(XMLStreamWriter2.__super__.declaration.call(this, node, options, level));
         };
         XMLStreamWriter2.prototype.docType = function(node, options, level) {
-          var child, j, len, ref;
+          var child2, j, len, ref;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
@@ -32111,8 +31542,8 @@ var require_XMLStreamWriter = __commonJS({
             options.state = WriterState.InsideTag;
             ref = node.children;
             for (j = 0, len = ref.length; j < len; j++) {
-              child = ref[j];
-              this.writeChildNode(child, options, level + 1);
+              child2 = ref[j];
+              this.writeChildNode(child2, options, level + 1);
             }
             options.state = WriterState.CloseTag;
             this.stream.write("]");
@@ -32124,7 +31555,7 @@ var require_XMLStreamWriter = __commonJS({
           return this.closeNode(node, options, level);
         };
         XMLStreamWriter2.prototype.element = function(node, options, level) {
-          var att, child, childNodeCount, firstChildNode, j, len, name, prettySuppressed, ref, ref1;
+          var att, child2, childNodeCount, firstChildNode, j, len, name, prettySuppressed, ref, ref1;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
@@ -32163,8 +31594,8 @@ var require_XMLStreamWriter = __commonJS({
             options.state = WriterState.InsideTag;
             ref1 = node.children;
             for (j = 0, len = ref1.length; j < len; j++) {
-              child = ref1[j];
-              this.writeChildNode(child, options, level + 1);
+              child2 = ref1[j];
+              this.writeChildNode(child2, options, level + 1);
             }
             options.state = WriterState.CloseTag;
             this.stream.write(this.indent(node, options, level) + "</" + node.name + ">");
@@ -32201,7 +31632,7 @@ var require_XMLStreamWriter = __commonJS({
 });
 
 // node_modules/xmlbuilder/lib/index.js
-var require_lib3 = __commonJS({
+var require_lib2 = __commonJS({
   "node_modules/xmlbuilder/lib/index.js"(exports2, module2) {
     (function() {
       var NodeType, WriterState, XMLDOMImplementation, XMLDocument, XMLDocumentCB, XMLStreamWriter, XMLStringWriter, assign, isFunction, ref;
@@ -32260,7 +31691,7 @@ var require_builder = __commonJS({
     (function() {
       "use strict";
       var builder, defaults, escapeCDATA, requiresCDATA, wrapCDATA, hasProp = {}.hasOwnProperty;
-      builder = require_lib3();
+      builder = require_lib2();
       defaults = require_defaults().defaults;
       requiresCDATA = function(entry) {
         return typeof entry === "string" && (entry.indexOf("&") >= 0 || entry.indexOf(">") >= 0 || entry.indexOf("<") >= 0);
@@ -32299,7 +31730,7 @@ var require_builder = __commonJS({
           }
           render = /* @__PURE__ */ (function(_this) {
             return function(element, obj) {
-              var attr, child, entry, index, key, value;
+              var attr, child2, entry, index, key, value;
               if (typeof obj !== "object") {
                 if (_this.options.cdata && requiresCDATA(obj)) {
                   element.raw(wrapCDATA(obj));
@@ -32309,33 +31740,33 @@ var require_builder = __commonJS({
               } else if (Array.isArray(obj)) {
                 for (index in obj) {
                   if (!hasProp.call(obj, index)) continue;
-                  child = obj[index];
-                  for (key in child) {
-                    entry = child[key];
+                  child2 = obj[index];
+                  for (key in child2) {
+                    entry = child2[key];
                     element = render(element.ele(key), entry).up();
                   }
                 }
               } else {
                 for (key in obj) {
                   if (!hasProp.call(obj, key)) continue;
-                  child = obj[key];
+                  child2 = obj[key];
                   if (key === attrkey) {
-                    if (typeof child === "object") {
-                      for (attr in child) {
-                        value = child[attr];
+                    if (typeof child2 === "object") {
+                      for (attr in child2) {
+                        value = child2[attr];
                         element = element.att(attr, value);
                       }
                     }
                   } else if (key === charkey) {
-                    if (_this.options.cdata && requiresCDATA(child)) {
-                      element = element.raw(wrapCDATA(child));
+                    if (_this.options.cdata && requiresCDATA(child2)) {
+                      element = element.raw(wrapCDATA(child2));
                     } else {
-                      element = element.txt(child);
+                      element = element.txt(child2);
                     }
-                  } else if (Array.isArray(child)) {
-                    for (index in child) {
-                      if (!hasProp.call(child, index)) continue;
-                      entry = child[index];
+                  } else if (Array.isArray(child2)) {
+                    for (index in child2) {
+                      if (!hasProp.call(child2, index)) continue;
+                      entry = child2[index];
                       if (typeof entry === "string") {
                         if (_this.options.cdata && requiresCDATA(entry)) {
                           element = element.ele(key).raw(wrapCDATA(entry)).up();
@@ -32346,16 +31777,16 @@ var require_builder = __commonJS({
                         element = render(element.ele(key), entry).up();
                       }
                     }
-                  } else if (typeof child === "object") {
-                    element = render(element.ele(key), child).up();
+                  } else if (typeof child2 === "object") {
+                    element = render(element.ele(key), child2).up();
                   } else {
-                    if (typeof child === "string" && _this.options.cdata && requiresCDATA(child)) {
-                      element = element.ele(key).raw(wrapCDATA(child)).up();
+                    if (typeof child2 === "string" && _this.options.cdata && requiresCDATA(child2)) {
+                      element = element.ele(key).raw(wrapCDATA(child2)).up();
                     } else {
-                      if (child == null) {
-                        child = "";
+                      if (child2 == null) {
+                        child2 = "";
                       }
-                      element = element.ele(key, child.toString()).up();
+                      element = element.ele(key, child2.toString()).up();
                     }
                   }
                 }
@@ -32484,7 +31915,7 @@ var require_sax = __commonJS({
                 parser.script = "";
                 break;
               default:
-                error(parser, "Max buffer length exceeded: " + buffers[i]);
+                error2(parser, "Max buffer length exceeded: " + buffers[i]);
             }
           }
           maxActual = Math.max(maxActual, len);
@@ -32994,7 +32425,7 @@ var require_sax = __commonJS({
         if (opt.normalize) text = text.replace(/\s+/g, " ");
         return text;
       }
-      function error(parser, er) {
+      function error2(parser, er) {
         closeText(parser);
         if (parser.trackPosition) {
           er += "\nLine: " + parser.line + "\nColumn: " + parser.column + "\nChar: " + parser.c;
@@ -33007,7 +32438,7 @@ var require_sax = __commonJS({
       function end(parser) {
         if (parser.sawRoot && !parser.closedRoot) strictFail(parser, "Unclosed root tag");
         if (parser.state !== S.BEGIN && parser.state !== S.BEGIN_WHITESPACE && parser.state !== S.TEXT) {
-          error(parser, "Unexpected end");
+          error2(parser, "Unexpected end");
         }
         closeText(parser);
         parser.c = "";
@@ -33021,7 +32452,7 @@ var require_sax = __commonJS({
           throw new Error("bad call to strictFail");
         }
         if (parser.strict) {
-          error(parser, message);
+          error2(parser, message);
         }
       }
       function newTag(parser) {
@@ -33260,7 +32691,7 @@ var require_sax = __commonJS({
           throw this.error;
         }
         if (parser.closed) {
-          return error(
+          return error2(
             parser,
             "Cannot write after close. Assign an onready handler."
           );
@@ -33860,24 +33291,24 @@ var require_parser = __commonJS({
   "node_modules/xml2js/lib/parser.js"(exports2) {
     (function() {
       "use strict";
-      var bom, defaults, defineProperty, events, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn, me) {
+      var bom, defaults, defineProperty, events2, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn, me) {
         return function() {
           return fn.apply(me, arguments);
         };
-      }, extend = function(child, parent) {
+      }, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       sax = require_sax();
-      events = require("events");
+      events2 = require("events");
       bom = require_bom();
       processors = require_processors();
       setImmediate2 = require("timers").setImmediate;
@@ -33983,11 +33414,11 @@ var require_parser = __commonJS({
           });
           this.saxParser.errThrown = false;
           this.saxParser.onerror = /* @__PURE__ */ (function(_this) {
-            return function(error) {
+            return function(error2) {
               _this.saxParser.resume();
               if (!_this.saxParser.errThrown) {
                 _this.saxParser.errThrown = true;
-                return _this.emit("error", error);
+                return _this.emit("error", error2);
               }
             };
           })(this);
@@ -34203,19 +33634,19 @@ var require_parser = __commonJS({
         };
         Parser.prototype.parseStringPromise = function(str) {
           return new Promise(/* @__PURE__ */ (function(_this) {
-            return function(resolve, reject) {
+            return function(resolve2, reject) {
               return _this.parseString(str, function(err, value) {
                 if (err) {
                   return reject(err);
                 } else {
-                  return resolve(value);
+                  return resolve2(value);
                 }
               });
             };
           })(this));
         };
         return Parser;
-      })(events);
+      })(events2);
       exports2.parseString = function(str, a, b) {
         var cb, options, parser;
         if (b != null) {
@@ -34251,17 +33682,17 @@ var require_xml2js = __commonJS({
   "node_modules/xml2js/lib/xml2js.js"(exports2) {
     (function() {
       "use strict";
-      var builder, defaults, parser, processors, extend = function(child, parent) {
+      var builder, defaults, parser, processors, extend = function(child2, parent) {
         for (var key in parent) {
-          if (hasProp.call(parent, key)) child[key] = parent[key];
+          if (hasProp.call(parent, key)) child2[key] = parent[key];
         }
         function ctor() {
-          this.constructor = child;
+          this.constructor = child2;
         }
         ctor.prototype = parent.prototype;
-        child.prototype = new ctor();
-        child.__super__ = parent.prototype;
-        return child;
+        child2.prototype = new ctor();
+        child2.__super__ = parent.prototype;
+        return child2;
       }, hasProp = {}.hasOwnProperty;
       defaults = require_defaults();
       builder = require_builder();
@@ -34288,13 +33719,13 @@ var require_xml2js = __commonJS({
 var require_AzureAppServiceUtility = __commonJS({
   "node_modules/azure-actions-appservice-rest/Utilities/AzureAppServiceUtility.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -34310,7 +33741,7 @@ var require_AzureAppServiceUtility = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -34320,7 +33751,7 @@ var require_AzureAppServiceUtility = __commonJS({
     var WebClient_1 = require_WebClient();
     var azure_app_kudu_service_1 = require_azure_app_kudu_service();
     var Q = require_q();
-    var core4 = require_core();
+    var core = (init_core(), __toCommonJS(core_exports));
     var parseString = require_xml2js().parseString;
     var AzureAppServiceUtility2 = class {
       constructor(appService) {
@@ -34328,12 +33759,12 @@ var require_AzureAppServiceUtility = __commonJS({
         this._webClient = new WebClient_1.WebClient();
       }
       getWebDeployPublishingProfile() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var publishingProfile = yield this._appService.getPublishingProfileWithSecrets();
           var defer = Q.defer();
-          parseString(publishingProfile, (error, result) => {
-            if (!!error) {
-              defer.reject(error);
+          parseString(publishingProfile, (error2, result) => {
+            if (!!error2) {
+              defer.reject(error2);
             }
             var publishProfile = result && result.publishData && result.publishData.publishProfile ? result.publishData.publishProfile : null;
             if (publishProfile) {
@@ -34349,29 +33780,29 @@ var require_AzureAppServiceUtility = __commonJS({
         });
       }
       getApplicationURL(virtualApplication) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let webDeployProfile = yield this.getWebDeployPublishingProfile();
           return (yield webDeployProfile.destinationAppUrl) + (virtualApplication ? "/" + virtualApplication : "");
         });
       }
       pingApplication() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           try {
             var applicationUrl = yield this.getApplicationURL();
             if (!applicationUrl) {
-              core4.debug("Application Url not found.");
+              core.debug("Application Url not found.");
               return;
             }
             yield this.pingApplicationWithUrl(applicationUrl);
-          } catch (error) {
-            core4.debug("Unable to ping App Service. Error: ${error}");
+          } catch (error2) {
+            core.debug("Unable to ping App Service. Error: ${error}");
           }
         });
       }
       pingApplicationWithUrl(applicationUrl) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (!applicationUrl) {
-            core4.debug("Application Url empty.");
+            core.debug("Application Url empty.");
             return;
           }
           try {
@@ -34381,9 +33812,9 @@ var require_AzureAppServiceUtility = __commonJS({
             };
             let webRequestOptions = { retriableErrorCodes: [], retriableStatusCodes: [], retryCount: 1, retryIntervalInSeconds: 5, retryRequestTimedout: true };
             var response = yield this._webClient.sendRequest(webRequest, webRequestOptions);
-            core4.debug(`App Service status Code: '${response.statusCode}'. Status Message: '${response.statusMessage}'`);
-          } catch (error) {
-            core4.debug(`Unable to ping App Service. Error: ${error}`);
+            core.debug(`App Service status Code: '${response.statusCode}'. Status Message: '${response.statusMessage}'`);
+          } catch (error2) {
+            core.debug(`Unable to ping App Service. Error: ${error2}`);
           }
         });
       }
@@ -34392,7 +33823,7 @@ var require_AzureAppServiceUtility = __commonJS({
        * @param warmupInstanceId Optional instance ID to pin all requests to a single instance (ARRAffinity cookie)
        */
       getKuduService(warmupInstanceId) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           const cookie = warmupInstanceId ? [`ARRAffinity=${warmupInstanceId}`, `ARRAffinitySameSite=${warmupInstanceId}`] : void 0;
           try {
             const token = yield this._appService.getAccessToken();
@@ -34418,7 +33849,7 @@ var require_AzureAppServiceUtility = __commonJS({
         });
       }
       updateConfigurationSettings(properties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           for (var property in properties) {
             if (!!properties[property] && properties[property].value !== void 0) {
               properties[property] = properties[property].value;
@@ -34430,7 +33861,7 @@ var require_AzureAppServiceUtility = __commonJS({
         });
       }
       updateAndMonitorAppSettings(addProperties, deleteProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var appSettingsProperties = {};
           for (var property in addProperties) {
             appSettingsProperties[addProperties[property].name] = addProperties[property].value;
@@ -34450,7 +33881,7 @@ var require_AzureAppServiceUtility = __commonJS({
         });
       }
       updateConnectionStrings(addProperties) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var connectionStringProperties = {};
           for (var property in addProperties) {
             if (!addProperties[property].type) {
@@ -34473,7 +33904,7 @@ var require_AzureAppServiceUtility = __commonJS({
       }
       // Method to get app service instances
       getAppserviceInstances() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           return yield this._appService._getAppServiceInstances();
         });
       }
@@ -34486,13 +33917,13 @@ var require_AzureAppServiceUtility = __commonJS({
 var require_azure_arm_resource = __commonJS({
   "node_modules/azure-actions-appservice-rest/Arm/azure-arm-resource.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -34508,7 +33939,7 @@ var require_azure_arm_resource = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -34522,7 +33953,7 @@ var require_azure_arm_resource = __commonJS({
         this._client = new AzureRestClient_1.ServiceClient(endpoint, 30);
       }
       getResources(resourceType, resourceName, resourceGroupName) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var queryParameters = `$filter=resourceType EQ '${encodeURIComponent(resourceType)}' AND name EQ '${encodeURIComponent(resourceName)}'`;
           if (!!resourceGroupName) {
             queryParameters = queryParameters + `AND resourceGroup EQ '${encodeURIComponent(resourceGroupName)}'`;
@@ -34546,8 +33977,8 @@ var require_azure_arm_resource = __commonJS({
               result = result.concat(nextResult.result);
             }
             return result;
-          } catch (error) {
-            throw Error("Failed to get resource ID for resource type " + resourceType + " and resource name " + resourceName + ".\n" + ErrorHandlerUtility_1.getFormattedError(error));
+          } catch (error2) {
+            throw Error("Failed to get resource ID for resource type " + resourceType + " and resource name " + resourceName + ".\n" + ErrorHandlerUtility_1.getFormattedError(error2));
           }
         });
       }
@@ -34560,13 +33991,13 @@ var require_azure_arm_resource = __commonJS({
 var require_AzureResourceFilterUtility = __commonJS({
   "node_modules/azure-actions-appservice-rest/Utilities/AzureResourceFilterUtility.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -34582,7 +34013,7 @@ var require_AzureResourceFilterUtility = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -34592,7 +34023,7 @@ var require_AzureResourceFilterUtility = __commonJS({
     var azure_arm_resource_1 = require_azure_arm_resource();
     var AzureResourceFilterUtility2 = class {
       static getAppDetails(endpoint, resourceName, resourceGroupName, slotName) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           var azureResources = new azure_arm_resource_1.Resources(endpoint);
           var resourceType = "Microsoft.Web/Sites";
           if (!!slotName && slotName.toLowerCase() !== "production") {
@@ -34622,7 +34053,7 @@ var require_AzureResourceFilterUtility = __commonJS({
 });
 
 // node_modules/@actions/io/lib/io.js
-var require_io2 = __commonJS({
+var require_io = __commonJS({
   "node_modules/@actions/io/lib/io.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -34648,13 +34079,13 @@ var require_io2 = __commonJS({
       __setModuleDefault(result, mod);
       return result;
     };
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -34670,7 +34101,7 @@ var require_io2 = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -34678,16 +34109,16 @@ var require_io2 = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.findInPath = exports2.which = exports2.mkdirP = exports2.rmRF = exports2.mv = exports2.cp = void 0;
     var assert_1 = require("assert");
-    var path = __importStar(require("path"));
-    var ioUtil = __importStar(require_io_util2());
+    var path6 = __importStar(require("path"));
+    var ioUtil = __importStar(require_io_util());
     function cp(source, dest, options = {}) {
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         const { force, recursive, copySourceDirectory } = readCopyOptions(options);
         const destStat = (yield ioUtil.exists(dest)) ? yield ioUtil.stat(dest) : null;
         if (destStat && destStat.isFile() && !force) {
           return;
         }
-        const newDest = destStat && destStat.isDirectory() && copySourceDirectory ? path.join(dest, path.basename(source)) : dest;
+        const newDest = destStat && destStat.isDirectory() && copySourceDirectory ? path6.join(dest, path6.basename(source)) : dest;
         if (!(yield ioUtil.exists(source))) {
           throw new Error(`no such file or directory: ${source}`);
         }
@@ -34699,20 +34130,20 @@ var require_io2 = __commonJS({
             yield cpDirRecursive(source, newDest, 0, force);
           }
         } else {
-          if (path.relative(source, newDest) === "") {
+          if (path6.relative(source, newDest) === "") {
             throw new Error(`'${newDest}' and '${source}' are the same file`);
           }
-          yield copyFile(source, newDest, force);
+          yield copyFile2(source, newDest, force);
         }
       });
     }
     exports2.cp = cp;
     function mv(source, dest, options = {}) {
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         if (yield ioUtil.exists(dest)) {
           let destExists = true;
           if (yield ioUtil.isDirectory(dest)) {
-            dest = path.join(dest, path.basename(source));
+            dest = path6.join(dest, path6.basename(source));
             destExists = yield ioUtil.exists(dest);
           }
           if (destExists) {
@@ -34723,13 +34154,13 @@ var require_io2 = __commonJS({
             }
           }
         }
-        yield mkdirP(path.dirname(dest));
+        yield mkdirP(path6.dirname(dest));
         yield ioUtil.rename(source, dest);
       });
     }
     exports2.mv = mv;
     function rmRF(inputPath) {
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         if (ioUtil.IS_WINDOWS) {
           if (/[*"<>|]/.test(inputPath)) {
             throw new Error('File path must not contain `*`, `"`, `<`, `>` or `|` on Windows');
@@ -34749,19 +34180,19 @@ var require_io2 = __commonJS({
     }
     exports2.rmRF = rmRF;
     function mkdirP(fsPath) {
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         assert_1.ok(fsPath, "a path argument must be provided");
         yield ioUtil.mkdir(fsPath, { recursive: true });
       });
     }
     exports2.mkdirP = mkdirP;
-    function which(tool, check) {
-      return __awaiter(this, void 0, void 0, function* () {
+    function which2(tool, check) {
+      return __awaiter11(this, void 0, void 0, function* () {
         if (!tool) {
           throw new Error("parameter 'tool' is required");
         }
         if (check) {
-          const result = yield which(tool, false);
+          const result = yield which2(tool, false);
           if (!result) {
             if (ioUtil.IS_WINDOWS) {
               throw new Error(`Unable to locate executable file: ${tool}. Please verify either the file path exists or the file can be found within a directory specified by the PATH environment variable. Also verify the file has a valid extension for an executable file.`);
@@ -34771,22 +34202,22 @@ var require_io2 = __commonJS({
           }
           return result;
         }
-        const matches = yield findInPath(tool);
+        const matches = yield findInPath2(tool);
         if (matches && matches.length > 0) {
           return matches[0];
         }
         return "";
       });
     }
-    exports2.which = which;
-    function findInPath(tool) {
-      return __awaiter(this, void 0, void 0, function* () {
+    exports2.which = which2;
+    function findInPath2(tool) {
+      return __awaiter11(this, void 0, void 0, function* () {
         if (!tool) {
           throw new Error("parameter 'tool' is required");
         }
         const extensions = [];
         if (ioUtil.IS_WINDOWS && process.env["PATHEXT"]) {
-          for (const extension of process.env["PATHEXT"].split(path.delimiter)) {
+          for (const extension of process.env["PATHEXT"].split(path6.delimiter)) {
             if (extension) {
               extensions.push(extension);
             }
@@ -34799,12 +34230,12 @@ var require_io2 = __commonJS({
           }
           return [];
         }
-        if (tool.includes(path.sep)) {
+        if (tool.includes(path6.sep)) {
           return [];
         }
         const directories = [];
         if (process.env.PATH) {
-          for (const p of process.env.PATH.split(path.delimiter)) {
+          for (const p of process.env.PATH.split(path6.delimiter)) {
             if (p) {
               directories.push(p);
             }
@@ -34812,7 +34243,7 @@ var require_io2 = __commonJS({
         }
         const matches = [];
         for (const directory of directories) {
-          const filePath = yield ioUtil.tryGetExecutablePath(path.join(directory, tool), extensions);
+          const filePath = yield ioUtil.tryGetExecutablePath(path6.join(directory, tool), extensions);
           if (filePath) {
             matches.push(filePath);
           }
@@ -34820,7 +34251,7 @@ var require_io2 = __commonJS({
         return matches;
       });
     }
-    exports2.findInPath = findInPath;
+    exports2.findInPath = findInPath2;
     function readCopyOptions(options) {
       const force = options.force == null ? true : options.force;
       const recursive = Boolean(options.recursive);
@@ -34828,7 +34259,7 @@ var require_io2 = __commonJS({
       return { force, recursive, copySourceDirectory };
     }
     function cpDirRecursive(sourceDir, destDir, currentDepth, force) {
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         if (currentDepth >= 255)
           return;
         currentDepth++;
@@ -34841,14 +34272,14 @@ var require_io2 = __commonJS({
           if (srcFileStat.isDirectory()) {
             yield cpDirRecursive(srcFile, destFile, currentDepth, force);
           } else {
-            yield copyFile(srcFile, destFile, force);
+            yield copyFile2(srcFile, destFile, force);
           }
         }
         yield ioUtil.chmod(destDir, (yield ioUtil.stat(sourceDir)).mode);
       });
     }
-    function copyFile(srcFile, destFile, force) {
-      return __awaiter(this, void 0, void 0, function* () {
+    function copyFile2(srcFile, destFile, force) {
+      return __awaiter11(this, void 0, void 0, function* () {
         if ((yield ioUtil.lstat(srcFile)).isSymbolicLink()) {
           try {
             yield ioUtil.lstat(destFile);
@@ -34870,7 +34301,7 @@ var require_io2 = __commonJS({
 });
 
 // node_modules/@actions/exec/lib/toolrunner.js
-var require_toolrunner2 = __commonJS({
+var require_toolrunner = __commonJS({
   "node_modules/@actions/exec/lib/toolrunner.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -34896,13 +34327,13 @@ var require_toolrunner2 = __commonJS({
       __setModuleDefault(result, mod);
       return result;
     };
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -34918,22 +34349,22 @@ var require_toolrunner2 = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.argStringToArray = exports2.ToolRunner = void 0;
-    var os = __importStar(require("os"));
-    var events = __importStar(require("events"));
-    var child = __importStar(require("child_process"));
-    var path = __importStar(require("path"));
-    var io = __importStar(require_io2());
-    var ioUtil = __importStar(require_io_util2());
+    var os6 = __importStar(require("os"));
+    var events2 = __importStar(require("events"));
+    var child2 = __importStar(require("child_process"));
+    var path6 = __importStar(require("path"));
+    var io = __importStar(require_io());
+    var ioUtil = __importStar(require_io_util());
     var timers_1 = require("timers");
-    var IS_WINDOWS = process.platform === "win32";
-    var ToolRunner = class extends events.EventEmitter {
+    var IS_WINDOWS3 = process.platform === "win32";
+    var ToolRunner2 = class extends events2.EventEmitter {
       constructor(toolPath, args, options) {
         super();
         if (!toolPath) {
@@ -34952,7 +34383,7 @@ var require_toolrunner2 = __commonJS({
         const toolPath = this._getSpawnFileName();
         const args = this._getSpawnArgs(options);
         let cmd = noPrefix ? "" : "[command]";
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS3) {
           if (this._isCmdFile()) {
             cmd += toolPath;
             for (const a of args) {
@@ -34980,12 +34411,12 @@ var require_toolrunner2 = __commonJS({
       _processLineBuffer(data, strBuffer, onLine) {
         try {
           let s = strBuffer + data.toString();
-          let n = s.indexOf(os.EOL);
+          let n = s.indexOf(os6.EOL);
           while (n > -1) {
             const line = s.substring(0, n);
             onLine(line);
-            s = s.substring(n + os.EOL.length);
-            n = s.indexOf(os.EOL);
+            s = s.substring(n + os6.EOL.length);
+            n = s.indexOf(os6.EOL);
           }
           return s;
         } catch (err) {
@@ -34994,7 +34425,7 @@ var require_toolrunner2 = __commonJS({
         }
       }
       _getSpawnFileName() {
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS3) {
           if (this._isCmdFile()) {
             return process.env["COMSPEC"] || "cmd.exe";
           }
@@ -35002,7 +34433,7 @@ var require_toolrunner2 = __commonJS({
         return this.toolPath;
       }
       _getSpawnArgs(options) {
-        if (IS_WINDOWS) {
+        if (IS_WINDOWS3) {
           if (this._isCmdFile()) {
             let argline = `/D /S /C "${this._windowsQuoteCmdArg(this.toolPath)}`;
             for (const a of this.args) {
@@ -35141,12 +34572,12 @@ var require_toolrunner2 = __commonJS({
        * @returns   number
        */
       exec() {
-        return __awaiter(this, void 0, void 0, function* () {
-          if (!ioUtil.isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS && this.toolPath.includes("\\"))) {
-            this.toolPath = path.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
+        return __awaiter11(this, void 0, void 0, function* () {
+          if (!ioUtil.isRooted(this.toolPath) && (this.toolPath.includes("/") || IS_WINDOWS3 && this.toolPath.includes("\\"))) {
+            this.toolPath = path6.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
           }
           this.toolPath = yield io.which(this.toolPath, true);
-          return new Promise((resolve, reject) => __awaiter(this, void 0, void 0, function* () {
+          return new Promise((resolve2, reject) => __awaiter11(this, void 0, void 0, function* () {
             this._debug(`exec tool: ${this.toolPath}`);
             this._debug("arguments:");
             for (const arg of this.args) {
@@ -35154,9 +34585,9 @@ var require_toolrunner2 = __commonJS({
             }
             const optionsNonNull = this._cloneExecOptions(this.options);
             if (!optionsNonNull.silent && optionsNonNull.outStream) {
-              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os.EOL);
+              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os6.EOL);
             }
-            const state = new ExecState(optionsNonNull, this.toolPath);
+            const state = new ExecState2(optionsNonNull, this.toolPath);
             state.on("debug", (message) => {
               this._debug(message);
             });
@@ -35164,7 +34595,7 @@ var require_toolrunner2 = __commonJS({
               return reject(new Error(`The cwd: ${this.options.cwd} does not exist!`));
             }
             const fileName = this._getSpawnFileName();
-            const cp = child.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
+            const cp = child2.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
             let stdbuffer = "";
             if (cp.stdout) {
               cp.stdout.on("data", (data) => {
@@ -35218,7 +34649,7 @@ var require_toolrunner2 = __commonJS({
               this._debug(`STDIO streams have closed for tool '${this.toolPath}'`);
               state.CheckComplete();
             });
-            state.on("done", (error, exitCode) => {
+            state.on("done", (error2, exitCode) => {
               if (stdbuffer.length > 0) {
                 this.emit("stdline", stdbuffer);
               }
@@ -35226,10 +34657,10 @@ var require_toolrunner2 = __commonJS({
                 this.emit("errline", errbuffer);
               }
               cp.removeAllListeners();
-              if (error) {
-                reject(error);
+              if (error2) {
+                reject(error2);
               } else {
-                resolve(exitCode);
+                resolve2(exitCode);
               }
             });
             if (this.options.input) {
@@ -35242,8 +34673,8 @@ var require_toolrunner2 = __commonJS({
         });
       }
     };
-    exports2.ToolRunner = ToolRunner;
-    function argStringToArray(argString) {
+    exports2.ToolRunner = ToolRunner2;
+    function argStringToArray2(argString) {
       const args = [];
       let inQuotes = false;
       let escaped = false;
@@ -35287,8 +34718,8 @@ var require_toolrunner2 = __commonJS({
       }
       return args;
     }
-    exports2.argStringToArray = argStringToArray;
-    var ExecState = class _ExecState extends events.EventEmitter {
+    exports2.argStringToArray = argStringToArray2;
+    var ExecState2 = class _ExecState extends events2.EventEmitter {
       constructor(options, toolPath) {
         super();
         this.processClosed = false;
@@ -35322,14 +34753,14 @@ var require_toolrunner2 = __commonJS({
         this.emit("debug", message);
       }
       _setResult() {
-        let error;
+        let error2;
         if (this.processExited) {
           if (this.processError) {
-            error = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
+            error2 = new Error(`There was an error when attempting to execute the process '${this.toolPath}'. This may indicate the process failed to start. Error: ${this.processError}`);
           } else if (this.processExitCode !== 0 && !this.options.ignoreReturnCode) {
-            error = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
+            error2 = new Error(`The process '${this.toolPath}' failed with exit code ${this.processExitCode}`);
           } else if (this.processStderr && this.options.failOnStdErr) {
-            error = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
+            error2 = new Error(`The process '${this.toolPath}' failed because one or more lines were written to the STDERR stream`);
           }
         }
         if (this.timeout) {
@@ -35337,7 +34768,7 @@ var require_toolrunner2 = __commonJS({
           this.timeout = null;
         }
         this.done = true;
-        this.emit("done", error, this.processExitCode);
+        this.emit("done", error2, this.processExitCode);
       }
       static HandleTimeout(state) {
         if (state.done) {
@@ -35354,7 +34785,7 @@ var require_toolrunner2 = __commonJS({
 });
 
 // node_modules/@actions/exec/lib/exec.js
-var require_exec2 = __commonJS({
+var require_exec = __commonJS({
   "node_modules/@actions/exec/lib/exec.js"(exports2) {
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
@@ -35380,13 +34811,13 @@ var require_exec2 = __commonJS({
       __setModuleDefault(result, mod);
       return result;
     };
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -35402,7 +34833,7 @@ var require_exec2 = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
@@ -35410,9 +34841,9 @@ var require_exec2 = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getExecOutput = exports2.exec = void 0;
     var string_decoder_1 = require("string_decoder");
-    var tr = __importStar(require_toolrunner2());
-    function exec(commandLine, args, options) {
-      return __awaiter(this, void 0, void 0, function* () {
+    var tr = __importStar(require_toolrunner());
+    function exec2(commandLine, args, options) {
+      return __awaiter11(this, void 0, void 0, function* () {
         const commandArgs = tr.argStringToArray(commandLine);
         if (commandArgs.length === 0) {
           throw new Error(`Parameter 'commandLine' cannot be null or empty.`);
@@ -35423,10 +34854,10 @@ var require_exec2 = __commonJS({
         return runner.exec();
       });
     }
-    exports2.exec = exec;
-    function getExecOutput(commandLine, args, options) {
+    exports2.exec = exec2;
+    function getExecOutput2(commandLine, args, options) {
       var _a, _b;
-      return __awaiter(this, void 0, void 0, function* () {
+      return __awaiter11(this, void 0, void 0, function* () {
         let stdout = "";
         let stderr = "";
         const stdoutDecoder = new string_decoder_1.StringDecoder("utf8");
@@ -35446,7 +34877,7 @@ var require_exec2 = __commonJS({
           }
         };
         const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
-        const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
+        const exitCode = yield exec2(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
         stdout += stdoutDecoder.end();
         stderr += stderrDecoder.end();
         return {
@@ -35456,7 +34887,7 @@ var require_exec2 = __commonJS({
         };
       });
     }
-    exports2.getExecOutput = getExecOutput;
+    exports2.getExecOutput = getExecOutput2;
   }
 });
 
@@ -35464,13 +34895,13 @@ var require_exec2 = __commonJS({
 var require_AzureCLIAuthorizer = __commonJS({
   "node_modules/azure-actions-webclient/Authorizer/AzureCLIAuthorizer.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -35486,15 +34917,15 @@ var require_AzureCLIAuthorizer = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core4 = require_core();
-    var exec = require_exec2();
-    var io = require_io2();
+    var core = (init_core(), __toCommonJS(core_exports));
+    var exec2 = require_exec();
+    var io = require_io();
     var AzureCLIAuthorizer = class _AzureCLIAuthorizer {
       constructor() {
         this._token = "";
@@ -35503,7 +34934,7 @@ var require_AzureCLIAuthorizer = __commonJS({
         this._cloudEndpoints = {};
       }
       static getAuthorizer() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (!this._authorizer) {
             this._authorizer = new _AzureCLIAuthorizer();
             yield this._authorizer._initialize();
@@ -35524,28 +34955,28 @@ var require_AzureCLIAuthorizer = __commonJS({
         return this._cloudEndpoints[endpointName];
       }
       getToken(force, args) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (!this._token || force) {
             try {
               let azAccessToken = JSON.parse(yield _AzureCLIAuthorizer.executeAzCliCommand("account get-access-token", !!args ? args : []));
-              core4.setSecret(azAccessToken);
+              core.setSecret(azAccessToken);
               this._token = azAccessToken["accessToken"];
-            } catch (error) {
+            } catch (error2) {
               console.log("Failed to fetch Azure access token");
-              throw error;
+              throw error2;
             }
           }
           return this._token;
         });
       }
       static executeAzCliCommand(command, args) {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let azCliPath = yield _AzureCLIAuthorizer._getAzCliPath();
           let stdout = "";
           let stderr = "";
           try {
-            core4.debug(`"${azCliPath}" ${command}`);
-            yield exec.exec(`"${azCliPath}" ${command}`, args, {
+            core.debug(`"${azCliPath}" ${command}`);
+            yield exec2.exec(`"${azCliPath}" ${command}`, args, {
               silent: true,
               listeners: {
                 stdout: (data) => {
@@ -35556,14 +34987,14 @@ var require_AzureCLIAuthorizer = __commonJS({
                 }
               }
             });
-          } catch (error) {
+          } catch (error2) {
             throw new Error(stderr);
           }
           return stdout;
         });
       }
       static _getAzCliPath() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           if (!this._azCliPath) {
             this._azCliPath = yield io.which("az", true);
           }
@@ -35571,7 +35002,7 @@ var require_AzureCLIAuthorizer = __commonJS({
         });
       }
       _initialize() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter11(this, void 0, void 0, function* () {
           let azAccountDetails = JSON.parse(yield _AzureCLIAuthorizer.executeAzCliCommand("account show"));
           let azCloudDetails = JSON.parse(yield _AzureCLIAuthorizer.executeAzCliCommand("cloud show"));
           this._subscriptionId = azAccountDetails["id"];
@@ -35588,13 +35019,13 @@ var require_AzureCLIAuthorizer = __commonJS({
 var require_AuthorizerFactory = __commonJS({
   "node_modules/azure-actions-webclient/AuthorizerFactory.js"(exports2) {
     "use strict";
-    var __awaiter = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
+    var __awaiter11 = exports2 && exports2.__awaiter || function(thisArg, _arguments, P, generator) {
       function adopt(value) {
-        return value instanceof P ? value : new P(function(resolve) {
-          resolve(value);
+        return value instanceof P ? value : new P(function(resolve2) {
+          resolve2(value);
         });
       }
-      return new (P || (P = Promise))(function(resolve, reject) {
+      return new (P || (P = Promise))(function(resolve2, reject) {
         function fulfilled(value) {
           try {
             step(generator.next(value));
@@ -35610,22 +35041,22 @@ var require_AuthorizerFactory = __commonJS({
           }
         }
         function step(result) {
-          result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+          result.done ? resolve2(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    var core4 = require_core();
+    var core = (init_core(), __toCommonJS(core_exports));
     var AzureCLIAuthorizer_1 = require_AzureCLIAuthorizer();
     var AuthorizerFactory2 = class {
       static getAuthorizer() {
-        return __awaiter(this, void 0, void 0, function* () {
-          core4.debug("try-get AzureCLIAuthorizer");
+        return __awaiter11(this, void 0, void 0, function* () {
+          core.debug("try-get AzureCLIAuthorizer");
           try {
             return yield AzureCLIAuthorizer_1.AzureCLIAuthorizer.getAuthorizer();
-          } catch (error) {
-            core4.debug(error);
+          } catch (error2) {
+            core.debug(error2);
             throw new Error("No credentials found. Add an Azure login action before this action. For more details refer https://github.com/azure/login");
           }
         });
@@ -35641,11 +35072,11 @@ __export(main_exports, {
   main: () => main
 });
 module.exports = __toCommonJS(main_exports);
-var core3 = __toESM(require_core());
-var crypto = __toESM(require("crypto"));
+init_core();
+var crypto2 = __toESM(require("crypto"));
 
 // src/Utils.ts
-var core = __toESM(require_core());
+init_core();
 var EXPECTED_SHAPE = {
   list: 'a JSON array of objects that each have a "name" and a "value", like [{"name": "KEY", "value": "text"}]',
   object: 'a JSON object with key-value pairs, like {"alwaysOn": "true"}'
@@ -35655,7 +35086,7 @@ var Utils = class _Utils {
   static validateSettings(customSettings, maskInputs, treatEmptyAsNotSet, inputName = "settings", shape = "list") {
     let customParsedSettings = _Utils.parseJson(customSettings, inputName, shape);
     if (customParsedSettings === null) {
-      core.warning(`The input '${inputName}' is null, so there is nothing to set.`);
+      warning(`The input '${inputName}' is null, so there is nothing to set.`);
       return customParsedSettings;
     }
     customParsedSettings = _Utils.checkShape(customParsedSettings, inputName, shape);
@@ -35673,8 +35104,8 @@ var Utils = class _Utils {
   static parseJson(content, inputName, shape) {
     try {
       return JSON.parse(content);
-    } catch (error) {
-      const position = /at position \d+( \(line \d+ column \d+\))?$/.exec(error.message);
+    } catch (error2) {
+      const position = /at position \d+( \(line \d+ column \d+\))?$/.exec(error2.message);
       throw new Error(`The input '${inputName}' is not valid JSON${position ? ` (problem ${position[0]})` : ""}. Expected ${EXPECTED_SHAPE[shape]}.`);
     }
   }
@@ -35719,14 +35150,14 @@ var Utils = class _Utils {
   }
   static maskValues(jsonContent) {
     for (let i = 0; i < Object.keys(jsonContent).length; i++) {
-      core.setSecret(jsonContent[i].value);
+      setSecret(jsonContent[i].value);
     }
   }
   static filterEmptyValues(jsonContent) {
     return jsonContent.filter((item) => {
       const value = item.value;
       if (value === null || value === void 0 || String(value).trim() === "") {
-        core.info(`Skipping setting '${item.name}' because its value is empty or blank.`);
+        info(`Skipping setting '${item.name}' because its value is empty or blank.`);
         return false;
       }
       return true;
@@ -35737,7 +35168,7 @@ var Utils = class _Utils {
     return Object.fromEntries(Object.entries(jsonContent).filter(([name, setting]) => {
       const value = _Utils.unwrapValue(setting);
       if (value === null || value === void 0 || typeof value === "string" && value.trim() === "") {
-        core.info(`Skipping setting '${name}' because its value is empty or blank.`);
+        info(`Skipping setting '${name}' because its value is empty or blank.`);
         return false;
       }
       return true;
@@ -35757,7 +35188,7 @@ var Utils = class _Utils {
 };
 
 // src/DryRun.ts
-var core2 = __toESM(require_core());
+init_core();
 var import_util = require("util");
 var import_azure_app_service = __toESM(require_azure_app_service());
 function getOwn(properties, name) {
@@ -35873,34 +35304,34 @@ function escapeHtml(text) {
 }
 async function reportPreviews(previews) {
   const heading = "Dry run: nothing was written to Azure";
-  core2.info(heading);
-  core2.summary.addHeading(heading, 2);
+  info(heading);
+  summary.addHeading(heading, 2);
   for (const { title, rows, notes } of previews) {
-    core2.info(`${title}:`);
-    core2.summary.addHeading(title, 3);
+    info(`${title}:`);
+    summary.addHeading(title, 3);
     if (rows.length === 0) {
-      core2.info("  nothing to set");
-      core2.summary.addRaw("Nothing to set.", true);
+      info("  nothing to set");
+      summary.addRaw("Nothing to set.", true);
     } else {
       const hasSlotSetting = rows.some((row) => row.slotSetting !== void 0);
       for (const row of rows) {
-        core2.info(`  ${row.change.padEnd(9)} ${toSingleLine(row.name)}${hasSlotSetting ? ` (slot setting: ${row.slotSetting})` : ""}`);
+        info(`  ${row.change.padEnd(9)} ${toSingleLine(row.name)}${hasSlotSetting ? ` (slot setting: ${row.slotSetting})` : ""}`);
       }
-      core2.summary.addTable([
+      summary.addTable([
         ["Name", "Change", ...hasSlotSetting ? ["Slot setting"] : []].map((data) => ({ data, header: true })),
         ...rows.map((row) => [escapeHtml(toSingleLine(row.name)), row.change, ...hasSlotSetting ? [row.slotSetting] : []])
       ]);
     }
     for (const note of notes) {
-      core2.info(`  Note: ${note}`);
-      core2.summary.addRaw(`Note: ${note}`, true);
-      core2.summary.addEOL();
+      info(`  Note: ${note}`);
+      summary.addRaw(`Note: ${note}`, true);
+      summary.addEOL();
     }
   }
   try {
-    await core2.summary.write();
-  } catch (error) {
-    core2.warning("Could not write the job summary. The preview is in the log.");
+    await summary.write();
+  } catch (error2) {
+    warning("Could not write the job summary. The preview is in the log.");
   }
 }
 
@@ -35912,18 +35343,18 @@ var import_AuthorizerFactory = __toESM(require_AuthorizerFactory());
 var prefix = !!process.env.AZURE_HTTP_USER_AGENT ? `${process.env.AZURE_HTTP_USER_AGENT}` : "";
 async function main() {
   try {
-    let usrAgentRepo = crypto.createHash("sha256").update(`${process.env.GITHUB_REPOSITORY}`).digest("hex");
+    let usrAgentRepo = crypto2.createHash("sha256").update(`${process.env.GITHUB_REPOSITORY}`).digest("hex");
     let actionName = "AzureAppServiceSettings";
     let userAgentString = (!!prefix ? `${prefix}+` : "") + `GITHUBACTIONS_${actionName}_${usrAgentRepo}`;
-    core3.exportVariable("AZURE_HTTP_USER_AGENT", userAgentString);
-    let webAppName = core3.getInput("app-name", { required: true });
-    let slotName = core3.getInput("slot-name", { required: false });
-    let AppSettings = core3.getInput("app-settings-json", { required: false });
-    let ConnectionStrings = core3.getInput("connection-strings-json", { required: false });
-    let ConfigurationSettings = core3.getInput("general-settings-json", { required: false });
-    const maskInputs = core3.getInput("mask-inputs", { required: false }).toLowerCase();
-    const treatEmptyAsNotSet = core3.getInput("treat-empty-as-not-set", { required: false });
-    const dryRun = Utils.parseDryRun(core3.getInput("dry-run", { required: false }));
+    exportVariable("AZURE_HTTP_USER_AGENT", userAgentString);
+    let webAppName = getInput("app-name", { required: true });
+    let slotName = getInput("slot-name", { required: false });
+    let AppSettings = getInput("app-settings-json", { required: false });
+    let ConnectionStrings = getInput("connection-strings-json", { required: false });
+    let ConfigurationSettings = getInput("general-settings-json", { required: false });
+    const maskInputs = getInput("mask-inputs", { required: false }).toLowerCase();
+    const treatEmptyAsNotSet = getInput("treat-empty-as-not-set", { required: false });
+    const dryRun = Utils.parseDryRun(getInput("dry-run", { required: false }));
     let applicationURL;
     const parseAppSettings = () => Utils.validateSettings(AppSettings, maskInputs, treatEmptyAsNotSet, "app-settings-json");
     const parseConnectionStrings = () => Utils.validateSettings(ConnectionStrings, maskInputs, treatEmptyAsNotSet, "connection-strings-json");
@@ -35958,12 +35389,12 @@ async function main() {
       }
     }
     applicationURL = await appServiceUtility.getApplicationURL();
-    core3.setOutput("webapp-url", applicationURL);
-  } catch (error) {
-    console.log(JSON.stringify(error));
-    core3.setFailed(error);
+    setOutput("webapp-url", applicationURL);
+  } catch (error2) {
+    console.log(JSON.stringify(error2));
+    setFailed(error2);
   } finally {
-    core3.exportVariable("AZURE_HTTP_USER_AGENT", prefix);
+    exportVariable("AZURE_HTTP_USER_AGENT", prefix);
   }
 }
 main();
