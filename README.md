@@ -93,7 +93,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.1.0
+    - uses: devops-actions/azure-appservice-settings@v3.0.0
       id: settings
       with:
         app-name: 'my-app'
@@ -197,7 +197,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.1.0
+    - uses: devops-actions/azure-appservice-settings@v3.0.0
       with:
         app-name: 'my-app'
         slot-name: 'staging'  # Optional and needed only if the settings have to be configured on the specific deployment slot
@@ -232,7 +232,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.1.0
+    - uses: devops-actions/azure-appservice-settings@v3.0.0
       with:
         app-name: 'my-app'
         mask-inputs: false
