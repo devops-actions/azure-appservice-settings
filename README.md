@@ -93,7 +93,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.0.0
+    - uses: devops-actions/azure-appservice-settings@v2.1.0
       id: settings
       with:
         app-name: 'my-app'
@@ -197,7 +197,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.0.0
+    - uses: devops-actions/azure-appservice-settings@v2.1.0
       with:
         app-name: 'my-app'
         slot-name: 'staging'  # Optional and needed only if the settings have to be configured on the specific deployment slot
@@ -232,7 +232,7 @@ jobs:
         tenant-id: ${{ secrets.AZURE_TENANT_ID }}
         subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-    - uses: devops-actions/azure-appservice-settings@v2.0.0
+    - uses: devops-actions/azure-appservice-settings@v2.1.0
       with:
         app-name: 'my-app'
         mask-inputs: false
@@ -256,7 +256,7 @@ Set `dry-run: true` to see what a run would do, without writing anything to Azur
         dry-run: true
 ```
 
-> **Important:** `dry-run` is not in v2.0.0 or older. Those versions only warn about an unknown input and still write the settings. Use a newer release.
+> **Important:** `dry-run` is not in v2.0.0 or older. Those versions only warn about an unknown input and still write the settings. Use v2.1.0 or later.
 
 The log and the job summary list each setting with what would happen: `add`, `change`, `remove` or `unchanged`. They show names only, never values. For example:
 
